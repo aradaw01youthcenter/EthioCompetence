@@ -30,3 +30,11 @@ Foundation files are committed to this feature branch. This is not an end-to-end
 - Trusted server-side functions must own progress writes and unlock decisions. Keep service-role credentials server-only; do not expose them in mobile bundles.
 - This migration is additive and uses `DROP POLICY IF EXISTS`; review migration history/schema and apply it once through the normal Supabase migration pipeline. It has not been applied to a live project by this change.
 - Still required: implement authenticated, rate-limited, idempotent server grading/submission and transactional unlock; add cross-user/RLS integration tests and Android build CI. This follow-up closes the direct client-write path but is not a complete grading backend.
+
+
+## Trusted grading implementation branch
+- Added Supabase Edge Function `submit-section-quiz`: validates the bearer session, derives the learner identity from Supabase Auth (never request body), and calls a privileged database RPC.
+- Added a transactionally scored RPC: validates published section, active question membership and submitted choice IDs against prompt choices; compares selections to private answer-key IDs; computes score server-side with strict `>70%`; writes attempt and pass progress atomically.
+- Submission UUID is unique per learner and payload-hash checked; advisory locking serializes submissions per learner to make duplicate handling and rolling 10-minute limit robust under concurrent requests. Limit: 8 new submissions per 10 minutes; exact replay is idempotent.
+- Edge Function uses service-role credentials only in server environment and does not return answer keys or raw database errors. Deploy the function with JWT verification enabled; keep `SUPABASE_SERVICE_ROLE_KEY` exclusively in Supabase function secrets.
+- This branch is source-reviewed only. No Supabase CLI/runtime/database is connected here, so SQL compilation, Edge Function deploy, integration tests, live RLS verification and Android build remain **unverified**. Before production, run migration in staging, test string and array choice representations, and validate question choice JSON against actual imported framework data.
