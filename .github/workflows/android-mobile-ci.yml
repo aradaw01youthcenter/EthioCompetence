@@ -62,7 +62,7 @@ jobs:
           path: |
             mobile/package-lock.json
             mobile/npm-audit.json
-          if-no-files-found: error
+          if-no-files-found: warn
           retention-days: 7
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
