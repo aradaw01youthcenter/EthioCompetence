@@ -44,7 +44,7 @@ declare
   v_attempt_id uuid;
 begin
   if p_user_id is null or p_section_id is null or p_submission_key is null
-     or jsonb_typeof(p_answers) <> 'object' then
+     or p_answers is null or jsonb_typeof(p_answers) <> 'object' then
     raise exception 'invalid_submission' using errcode='22023';
   end if;
 
@@ -94,7 +94,11 @@ begin
     end if;
 
     select array_agg(x order by x) into v_correct_ids
-    from (select distinct value #>> '{}' as x from jsonb_array_elements(v_key)) t;
+    from (select distinct coalesce(value->>'id',value->>'choice_id',value #>> '{}') as x
+          from jsonb_array_elements(v_key)) t;
+    if coalesce(array_length(v_correct_ids,1),0)=0 then
+      raise exception 'answer_key_empty_or_invalid' using errcode='22023';
+    end if;
 
     if jsonb_typeof(v_selected)='array' then
       select array_agg(x order by x) into v_selected_ids
@@ -115,7 +119,7 @@ begin
     select array_agg(distinct coalesce(c->>'id',c->>'choice_id',c #>> '{}') order by coalesce(c->>'id',c->>'choice_id',c #>> '{}'))
       into v_valid_ids from jsonb_array_elements(v_question.choices) c;
 
-    if not (v_selected_ids <@ v_valid_ids) then
+    if v_valid_ids is null or not (v_selected_ids <@ v_valid_ids) then
       raise exception 'choice_not_in_question' using errcode='22023';
     end if;
 
