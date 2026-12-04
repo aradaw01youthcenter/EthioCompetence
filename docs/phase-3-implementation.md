@@ -1,0 +1,25 @@
+# Phase 3 — Study Engine (Android-first)
+
+This branch adds a reviewable foundation for the framework catalog, answer-key isolation, learner progress and annotation anchoring. The original single-file HTML baseline is untouched.
+
+## Included
+- Versioned framework-section and competency catalog tables.
+- Separate client-readable quiz prompts from private answer-key records.
+- RLS for published catalog and owner-scoped progress/annotations/attempt reads.
+- TypeScript helpers for the exclusive >70% pass threshold, offline progress merge, and annotation excerpt relocation.
+
+## Security boundary
+There is intentionally no client write policy for quiz attempts and no client policy for answer keys. A trusted Supabase Edge Function/API must authenticate the user, select the attempt's question IDs, validate selected choices against private answer keys, compute score server-side, append an attempt, and set unlocks transactionally. Do not accept client-supplied score, pass flag, entitlement, or unlock state. Add rate limiting and idempotency before production.
+
+## Offline policy
+Cache only published framework data and prompt/choice payloads in SQLite. Queue progress and annotation mutations locally. Merge completed block IDs as a set; use latest timestamp for reading position; preserve concurrent note edits as conflicts rather than silently dropping content. Offline quiz results remain provisional until trusted verification.
+
+## Verification required
+1. Review migration against existing schema and roles before applying.
+2. Implement and test server grading/unlock endpoint.
+3. Add durable SQLite sync queue, retries/backoff and connectivity handling.
+4. Test cross-user RLS denial, answer-key access denial, 70% fail versus 80% pass, duplicate submissions, offline reconnect, duplicate excerpts and changed content hashes.
+5. Run lint, typecheck, unit tests and Android EAS build; record real CI outcomes.
+
+## Honest status
+Foundation files are committed to this feature branch. This is not an end-to-end runnable Android app yet: inspected root paths did not reveal README, package.json, app.json or app.config.ts; no Supabase migration has been applied and no Android build has run. Do not merge until integration and CI verification are complete.
