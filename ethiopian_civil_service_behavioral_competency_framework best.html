@@ -1,0 +1,3401 @@
+<!DOCTYPE html>
+<html lang="am" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#7A2822" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="description" content="የኢትዮጵያ ፌደራል ሲቪል ሰርቪስ ኮሚሽን - የመንግስት ሠራተኞች የባህርያዊ ብቃት ማዕቀፍ (መስከረም 2017)" />
+  <title>የባህርያዊ ብቃት ማዕቀፍ — ማንበቢያ | የኢትዮጵያ ፌደራል ሲቪል ሰርቪስ ኮሚሽን</title>
+
+  <!-- Inline Web App Manifest for PWA / PWABuilder / TWA APK Readiness -->
+  <link rel="manifest" id="pwa-manifest" />
+
+  <!-- Google Fonts: Noto Sans Ethiopic & Noto Serif Ethiopic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;500;600;700;800&family=Noto+Serif+Ethiopic:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Apply saved theme & font preferences before first paint to prevent flash -->
+  <script>
+    (function () {
+      try {
+        var m = JSON.parse(localStorage.getItem("reader.theme") || '"system"');
+        var d = m === "dark" || (m === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.classList.toggle("dark", d);
+        var sz = Number(JSON.parse(localStorage.getItem("reader.fontSize") || "18"));
+        if (!isNaN(sz) && sz >= 14 && sz <= 26) {
+          document.documentElement.style.setProperty("--reader-font-px", sz + "px");
+        }
+        var st = JSON.parse(localStorage.getItem("reader.fontStyle") || '"serif"');
+        if (st === "sans") {
+          document.documentElement.classList.add("font-mode-sans");
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans Ethiopic"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            serif: ['"Noto Serif Ethiopic"', 'Georgia', 'serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Theme Tokens matching src/styles.css & src/lib/theme.ts */
+    :root {
+      --bg-page: #FAF6EE;
+      --bg-card: #FDFBF7;
+      --bg-secondary: #F2EAE0;
+      --text-main: #3B2B1E;
+      --text-muted: #756150;
+      --color-primary: #7A2822;
+      --color-primary-fg: #FAF6EE;
+      --color-accent: #D49B35;
+      --color-accent-ink: #221C16;
+      --border-color: #E5D8C5;
+      --reader-font-px: 18px;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    html.dark {
+      color-scheme: dark;
+      --bg-page: #1B140E;
+      --bg-card: #251C14;
+      --bg-secondary: #32261C;
+      --text-main: #F3ECE2;
+      --text-muted: #C2B09E;
+      --color-primary: #E3B86A;
+      --color-primary-fg: #1B140E;
+      --color-accent: #D49B35;
+      --color-accent-ink: #1B140E;
+      --border-color: #453528;
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+      border-color: var(--border-color);
+    }
+
+    *:focus-visible {
+      outline: 2px solid var(--color-accent);
+      outline-offset: 2px;
+    }
+
+    html, body {
+      height: 100dvh;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: "Noto Sans Ethiopic", ui-sans-serif, system-ui, sans-serif;
+      line-height: 1.7;
+      overscroll-behavior-y: none;
+    }
+
+    html.font-mode-sans .ethiopic-prose,
+    html.font-mode-sans .ethiopic-heading {
+      font-family: "Noto Sans Ethiopic", ui-sans-serif, system-ui, sans-serif;
+    }
+
+    .ethiopic-heading {
+      font-family: "Noto Serif Ethiopic", Georgia, serif;
+      line-height: 1.45;
+    }
+
+    .ethiopic-prose {
+      font-family: "Noto Serif Ethiopic", Georgia, serif;
+      line-height: 1.85;
+    }
+
+    .app-scroll {
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-color) transparent;
+    }
+
+    .app-scroll::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+
+    .app-scroll::-webkit-scrollbar-thumb {
+      background: var(--border-color);
+      border-radius: 9999px;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .ethio-ribbon {
+      background: linear-gradient(90deg, #078930 0%, #078930 33.3%, #FCDD09 33.3%, #FCDD09 66.6%, #DA121A 66.6%, #DA121A 100%);
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="flex justify-center" style="background-color: var(--bg-page); color: var(--text-main);">
+
+  <!-- Mobile-First App Shell -->
+  <div id="app-shell" class="relative w-full max-w-lg h-[100dvh] flex flex-col shadow-2xl overflow-hidden border-x"
+    style="background-color: var(--bg-page); border-color: var(--border-color);">
+
+    <!-- Top Ethiopian Tricolor Accent Bar -->
+    <div class="ethio-ribbon h-1 w-full shrink-0"></div>
+
+    <!-- Main Scrollable Viewport -->
+    <main id="main-viewport" class="flex-1 app-scroll px-4 pt-3 pb-24 space-y-4">
+      <!-- Rendered dynamically -->
+    </main>
+
+    <!-- 5-Slot Bottom Navigation Bar (መነሻ, ዳሽቦርድ, ብቃት, የተቀመጡ, ማውጫ) -->
+    <nav id="bottom-nav" class="border-t px-2 pt-1.5 shrink-0 z-20"
+      style="background-color: var(--bg-card); border-color: var(--border-color); padding-bottom: max(0.5rem, var(--safe-bottom));">
+      <div class="grid grid-cols-5 gap-1">
+        <button onclick="navigateScreen('home')" id="nav-home"
+          class="min-h-[46px] relative flex flex-col items-center justify-center gap-1 rounded-xl px-1 py-1.5 text-[11px] transition"
+          style="color: var(--color-primary);">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+          </svg>
+          <span>መነሻ</span>
+        </button>
+
+        <button onclick="navigateScreen('dashboard')" id="nav-dashboard"
+          class="min-h-[46px] relative flex flex-col items-center justify-center gap-1 rounded-xl px-1 py-1.5 text-[11px] transition"
+          style="color: var(--text-muted);">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h4a1 1 0 011 1v5a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM14 5a1 1 0 011-1h4a1 1 0 011 1v2a1 1 0 01-1 1h-4a1 1 0 01-1-1V5zM4 15a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1v-4zM14 12a1 1 0 011-1h4a1 1 0 011 1v7a1 1 0 01-1 1h-4a1 1 0 01-1-1v-7z" />
+          </svg>
+          <span>ዳሽቦርድ</span>
+        </button>
+
+        <button onclick="navigateScreen('competency')" id="nav-competency"
+          class="min-h-[46px] relative flex flex-col items-center justify-center gap-1 rounded-xl px-1 py-1.5 text-[11px] transition"
+          style="color: var(--text-muted);">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+          </svg>
+          <span>ብቃት</span>
+        </button>
+
+        <button onclick="navigateScreen('myspace')" id="nav-myspace"
+          class="min-h-[46px] relative flex flex-col items-center justify-center gap-1 rounded-xl px-1 py-1.5 text-[11px] transition"
+          style="color: var(--text-muted);">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+          </svg>
+          <span>የተቀመጡ</span>
+          <span id="nav-saved-badge" class="hidden absolute right-[18%] top-1 min-w-4 rounded-full px-1 text-center text-[10px] font-extrabold leading-4 tabular-nums"
+            style="background-color: var(--color-primary); color: var(--color-primary-fg);">0</span>
+        </button>
+
+        <button onclick="openMenuSheet()" id="nav-menu"
+          class="min-h-[46px] relative flex flex-col items-center justify-center gap-1 rounded-xl px-1 py-1.5 text-[11px] transition"
+          style="color: var(--text-muted);">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <span>ማውጫ</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Bottom Sheet Menu Drawer (ማውጫ) -->
+    <div id="menu-sheet" class="fixed inset-0 z-40 hidden flex justify-center items-end">
+      <div onclick="closeMenuSheet()" class="absolute inset-0 bg-black/65"></div>
+      <div class="relative w-full max-w-lg max-h-[88dvh] rounded-t-2xl border-t flex flex-col overflow-hidden shadow-2xl"
+        style="background-color: var(--bg-card); border-color: var(--border-color);">
+        <div class="px-4 py-3.5 border-b flex items-center justify-between shrink-0" style="border-color: var(--border-color);">
+          <div class="w-8"></div>
+          <h2 class="ethiopic-heading text-base font-bold text-center" style="color: var(--text-main);">ማውጫ</h2>
+          <button onclick="closeMenuSheet()" aria-label="ዝጋ"
+            class="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-xl border text-sm font-bold"
+            style="background-color: var(--bg-secondary); border-color: var(--border-color);">✕</button>
+        </div>
+
+        <div class="p-4 app-scroll space-y-4 pb-8">
+          <!-- 6 Quick Action Tiles matching screenshot -->
+          <div class="grid grid-cols-2 gap-2.5">
+            <button onclick="closeMenuSheet(); navigateScreen('home'); focusSearchBar();"
+              class="min-h-[48px] flex items-center gap-2.5 rounded-xl border p-3 text-left text-xs sm:text-sm font-semibold transition"
+              style="background-color: var(--bg-page); border-color: var(--border-color);">
+              <svg class="w-4 h-4 shrink-0" style="color: var(--text-muted);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+              </svg>
+              <span>ፈልግ</span>
+            </button>
+
+            <button onclick="closeMenuSheet(); state.mySpaceSubTab = 'saved'; navigateScreen('myspace');"
+              class="min-h-[48px] flex items-center gap-2.5 rounded-xl border p-3 text-left text-xs sm:text-sm font-semibold transition"
+              style="background-color: var(--bg-page); border-color: var(--border-color);">
+              <svg class="w-4 h-4 shrink-0" style="color: var(--text-muted);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+              </svg>
+              <span>የተቀመጡ</span>
+            </button>
+
+            <button onclick="closeMenuSheet(); navigateScreen('dashboard');"
+              class="min-h-[48px] flex items-center gap-2.5 rounded-xl border p-3 text-left text-xs sm:text-sm font-semibold transition"
+              style="background-color: var(--bg-page); border-color: var(--border-color);">
+              <svg class="w-4 h-4 shrink-0" style="color: var(--text-muted);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h4a1 1 0 011 1v5a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM14 5a1 1 0 011-1h4a1 1 0 011 1v2a1 1 0 01-1 1h-4a1 1 0 01-1-1V5zM4 15a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1v-4zM14 12a1 1 0 011-1h4a1 1 0 011 1v7a1 1 0 01-1 1h-4a1 1 0 01-1-1v-7z" />
+              </svg>
+              <span>ዳሽቦርድ</span>
+            </button>
+
+            <button onclick="closeMenuSheet(); navigateScreen('competency');"
+              class="min-h-[48px] flex items-center gap-2.5 rounded-xl border p-3 text-left text-xs sm:text-sm font-semibold transition"
+              style="background-color: var(--bg-page); border-color: var(--border-color);">
+              <svg class="w-4 h-4 shrink-0" style="color: var(--text-muted);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+              </svg>
+              <span>የብቃት ግምገማ</span>
+            </button>
+
+            <button onclick="closeMenuSheet(); openProfileModal();"
+              class="min-h-[48px] flex items-center gap-2.5 rounded-xl border p-3 text-left text-xs sm:text-sm font-semibold transition"
+              style="background-color: var(--bg-page); border-color: var(--border-color);">
+              <svg class="w-4 h-4 shrink-0" style="color: var(--text-muted);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+              </svg>
+              <span>የግል መረጃ</span>
+            </button>
+
+            <button onclick="closeMenuSheet(); openAboutModal();"
+              class="min-h-[48px] flex items-center gap-2.5 rounded-xl border p-3 text-left text-xs sm:text-sm font-semibold transition"
+              style="background-color: var(--bg-page); border-color: var(--border-color);">
+              <svg class="w-4 h-4 shrink-0" style="color: var(--text-muted);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span>ስለ መተግበሪያው</span>
+            </button>
+          </div>
+
+          <!-- ቅንብሮች (Settings matching screenshot) -->
+          <div class="space-y-3.5 pt-1">
+            <p class="text-xs font-bold" style="color: var(--text-muted);">ቅንብሮች</p>
+
+            <!-- የቀለም ሁነታ -->
+            <div>
+              <span class="block text-xs font-semibold mb-2">የቀለም ሁነታ</span>
+              <div class="grid grid-cols-3 gap-2">
+                <button onclick="setThemePref('light')" id="sheet-theme-light"
+                  class="min-h-[60px] flex flex-col items-center justify-center gap-1 rounded-xl border text-xs font-semibold transition">
+                  <span>☀️</span>
+                  <span>ብርሃን</span>
+                </button>
+                <button onclick="setThemePref('dark')" id="sheet-theme-dark"
+                  class="min-h-[60px] flex flex-col items-center justify-center gap-1 rounded-xl border text-xs font-semibold transition">
+                  <span>🌙</span>
+                  <span>ጨለማ</span>
+                </button>
+                <button onclick="setThemePref('system')" id="sheet-theme-system"
+                  class="min-h-[60px] flex flex-col items-center justify-center gap-1 rounded-xl border text-xs font-semibold transition">
+                  <span>🖥️</span>
+                  <span>ስርዓት</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- የፊደል መጠን -->
+            <div>
+              <span class="block text-xs font-semibold mb-2">የፊደል መጠን</span>
+              <div class="min-h-[48px] flex items-center justify-between rounded-xl border px-4 py-2"
+                style="background-color: var(--bg-page); border-color: var(--border-color);">
+                <button onclick="stepFontSize(-1)" aria-label="የፊደል መጠን ቀንስ"
+                  class="min-h-[38px] min-w-[44px] flex items-center justify-center rounded-lg text-lg font-bold hover:opacity-80">−</button>
+                <span id="sheet-font-size-val" class="text-sm font-bold tabular-nums">18</span>
+                <button onclick="stepFontSize(1)" aria-label="የፊደል መጠን ጨምር"
+                  class="min-h-[38px] min-w-[44px] flex items-center justify-center rounded-lg text-lg font-bold hover:opacity-80">+</button>
+              </div>
+            </div>
+
+            <!-- የፊደል አይነት -->
+            <div>
+              <span class="block text-xs font-semibold mb-2">የፊደል አይነት</span>
+              <div class="grid grid-cols-2 gap-2">
+                <button onclick="setFontStylePref('serif')" id="sheet-font-serif"
+                  class="min-h-[62px] flex items-center justify-center gap-2 rounded-xl border px-3 py-2 text-xs font-bold transition">
+                  <span class="font-serif text-base">T</span>
+                  <span>የመጽሐፍ ፊደል</span>
+                </button>
+                <button onclick="setFontStylePref('sans')" id="sheet-font-sans"
+                  class="min-h-[62px] flex items-center justify-center gap-2 rounded-xl border px-3 py-2 text-xs font-bold transition">
+                  <span class="font-sans text-base">T</span>
+                  <span>ቀላል ፊደል</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Competency Detail Full-Screen Slide-Up Drawer -->
+    <div id="competency-drawer" class="fixed inset-0 z-40 hidden flex justify-center">
+      <div id="drawer-backdrop" onclick="closeCompetencyDrawer()" class="absolute inset-0 bg-black/65 transition-opacity"></div>
+      <div id="drawer-panel" class="relative w-full max-w-lg h-[100dvh] flex flex-col shadow-2xl overflow-hidden"
+        style="background-color: var(--bg-page);">
+        <div class="px-4 py-3 border-b flex items-center justify-between gap-2 shrink-0"
+          style="background-color: var(--bg-card); border-color: var(--border-color);">
+          <button onclick="closeCompetencyDrawer()"
+            class="min-h-[42px] px-3 rounded-xl border flex items-center gap-1 text-xs font-bold active:scale-95 transition"
+            style="background-color: var(--bg-secondary); border-color: var(--border-color);">
+            <span>‹</span>
+            <span>ተመለስ</span>
+          </button>
+          <span id="drawer-cluster-pill" class="px-2.5 py-1 rounded-full text-[11px] font-bold border"
+            style="background-color: var(--bg-secondary); color: var(--color-primary); border-color: var(--border-color);">ጥቅል ምድብ</span>
+          <button id="drawer-bookmark-btn" onclick="toggleCurrentDrawerBookmark()" aria-label="አስቀምጥ"
+            class="min-h-[42px] min-w-[42px] flex items-center justify-center rounded-xl border active:scale-95 transition"
+            style="background-color: var(--bg-secondary); border-color: var(--border-color);">
+            <svg id="drawer-bookmark-icon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+            </svg>
+          </button>
+        </div>
+
+        <div id="drawer-body" class="flex-1 app-scroll px-4 pt-4 pb-16 space-y-4"></div>
+      </div>
+    </div>
+
+    <!-- Glossary Modal (27 Terms) -->
+    <div id="glossary-modal" class="fixed inset-0 z-50 hidden flex justify-center items-end sm:items-center p-0 sm:p-4">
+      <div onclick="closeGlossaryModal()" class="absolute inset-0 bg-black/65"></div>
+      <div class="relative w-full max-w-lg h-[88dvh] sm:h-auto sm:max-h-[85dvh] rounded-t-2xl sm:rounded-2xl border shadow-2xl flex flex-col overflow-hidden"
+        style="background-color: var(--bg-card); border-color: var(--border-color);">
+        <div class="px-4 py-3 border-b flex items-center justify-between shrink-0" style="border-color: var(--border-color);">
+          <div>
+            <h2 class="ethiopic-heading text-base font-bold">መዝገበ ቃላት (27 የቁልፍ ቃላት)</h2>
+            <p class="text-[11px]" style="color: var(--text-muted);">የባህርያዊ ብቃት ማዕቀፍ ቁልፍ ጽንሰ-ሀሳቦች</p>
+          </div>
+          <button onclick="closeGlossaryModal()" class="min-h-[38px] px-3 rounded-xl border text-xs font-bold"
+            style="background-color: var(--bg-secondary); border-color: var(--border-color);">ዝጋ</button>
+        </div>
+        <div class="px-4 py-2.5 border-b shrink-0" style="border-color: var(--border-color);">
+          <input id="glossary-filter-input" type="search" oninput="renderGlossaryModalList(this.value)"
+            placeholder="ቃል ወይም ትርጉም ይፈልጉ..."
+            class="min-h-[42px] w-full px-3 py-2 rounded-xl border text-xs outline-none"
+            style="background-color: var(--bg-page); border-color: var(--border-color); color: var(--text-main);" />
+        </div>
+        <div id="glossary-modal-list" class="flex-1 app-scroll p-4 space-y-2.5"></div>
+      </div>
+    </div>
+
+    <!-- Personal Info Modal (የግል መረጃ) -->
+    <div id="profile-modal" class="fixed inset-0 z-50 hidden flex justify-center items-end sm:items-center p-0 sm:p-4">
+      <div onclick="closeProfileModal()" class="absolute inset-0 bg-black/65"></div>
+      <div class="relative w-full max-w-lg max-h-[88dvh] rounded-t-2xl sm:rounded-2xl border shadow-2xl flex flex-col overflow-hidden"
+        style="background-color: var(--bg-card); border-color: var(--border-color);">
+        <div class="px-4 py-3.5 border-b flex items-center justify-between shrink-0" style="border-color: var(--border-color);">
+          <h2 class="ethiopic-heading text-base font-bold">የግል መረጃ</h2>
+          <button onclick="closeProfileModal()" class="min-h-[38px] px-3 rounded-xl border text-xs font-bold"
+            style="background-color: var(--bg-secondary); border-color: var(--border-color);">ዝጋ</button>
+        </div>
+        <div class="p-4 app-scroll space-y-3.5 text-xs">
+          <div>
+            <label class="block font-bold mb-1">ስም / Your name</label>
+            <input id="modal-profile-name" type="text"
+              class="min-h-[44px] w-full px-3 py-2 rounded-xl border outline-none"
+              style="background-color: var(--bg-page); border-color: var(--border-color); color: var(--text-main);" />
+          </div>
+          <div>
+            <label class="block font-bold mb-1">የአጠቃቀም መደብ / Role</label>
+            <select id="modal-profile-role"
+              class="min-h-[44px] w-full px-3 py-2 rounded-xl border outline-none"
+              style="background-color: var(--bg-page); border-color: var(--border-color); color: var(--text-main);">
+              <option value="Both / exploring">Both / exploring</option>
+              <option value="Civil Servant">Civil Servant (የመንግስት ሠራተኛ)</option>
+              <option value="Manager / Leader">Manager / Leader (የሥራ መሪ)</option>
+              <option value="HR Assessor">HR Assessor (መዛኝ / የሰው ሀብት)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold mb-1">ዕለታዊ የጥናት ግብ / Daily study target</label>
+            <select id="modal-profile-target"
+              class="min-h-[44px] w-full px-3 py-2 rounded-xl border outline-none"
+              style="background-color: var(--bg-page); border-color: var(--border-color); color: var(--text-main);">
+              <option value="10">10 minutes per day</option>
+              <option value="20">20 minutes per day</option>
+              <option value="30">30 minutes per day</option>
+              <option value="45">45 minutes per day</option>
+            </select>
+          </div>
+          <div class="flex gap-2 pt-2">
+            <button onclick="saveProfileFromModal()"
+              class="min-h-[44px] flex-1 rounded-xl font-bold text-xs transition"
+              style="background-color: var(--color-accent); color: var(--color-accent-ink);">
+              አስቀምጥ
+            </button>
+            <button onclick="reopenOnboardingWizard()"
+              class="min-h-[44px] px-3.5 rounded-xl border font-semibold text-xs"
+              style="background-color: var(--bg-page); border-color: var(--border-color);">
+              Onboarding እንደገና ክፈት
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- About & Data Safeguards Modal (ስለ መተግበሪያው) -->
+    <div id="about-modal" class="fixed inset-0 z-50 hidden flex justify-center items-end sm:items-center p-0 sm:p-4">
+      <div onclick="closeAboutModal()" class="absolute inset-0 bg-black/65"></div>
+      <div class="relative w-full max-w-lg max-h-[88dvh] rounded-t-2xl sm:rounded-2xl border shadow-2xl flex flex-col overflow-hidden"
+        style="background-color: var(--bg-card); border-color: var(--border-color);">
+        <div class="px-4 py-3.5 border-b flex items-center justify-between shrink-0" style="border-color: var(--border-color);">
+          <h2 class="ethiopic-heading text-base font-bold">ስለ መተግበሪያው</h2>
+          <button onclick="closeAboutModal()" class="min-h-[38px] px-3 rounded-xl border text-xs font-bold"
+            style="background-color: var(--bg-secondary); border-color: var(--border-color);">ዝጋ</button>
+        </div>
+
+        <div class="p-4 app-scroll space-y-4 text-xs leading-relaxed pb-8">
+          <div class="p-3.5 rounded-xl border space-y-1.5" style="background-color: var(--bg-page); border-color: var(--border-color);">
+            <p class="ethiopic-heading text-sm font-bold" style="color: var(--color-primary);">የመንግስት ሠራተኞች የባህርያዊ ብቃት ማዕቀፍ</p>
+            <p style="color: var(--text-muted);">የኢፌዴሪ የሲቪል ሰርቪስ ኮሚሽን · መስከረም 2017</p>
+            <p style="color: var(--text-muted);">ሁሉም የግል መገለጫዎች፣ ማስታወሻዎች፣ ዕልባቶችና የራስ-ምዘና ውጤቶች በመሣሪያዎ ውስጥ በአካባቢ (localStorage) ይቀመጣሉ።</p>
+          </div>
+
+          <!-- Offline Data Backup & Restore (JSON Export / Import) -->
+          <div class="p-3.5 rounded-xl border space-y-2.5" style="background-color: var(--bg-page); border-color: var(--color-accent);">
+            <p class="font-bold text-xs" style="color: var(--color-primary);">💾 የውሂብ ምትኬ እና መልሶ ማግኛ (Backup & Restore)</p>
+            <p class="text-[11px]" style="color: var(--text-muted);">ማስታወሻዎችዎን፣ የተቀመጡ ብቃቶችንና የራስ-ምዘና ነጥቦችን በ JSON ፋይል ያስቀምጡ ወይም መልሰው ይጫኑ።</p>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <button onclick="exportUserDataJson()"
+                class="min-h-[44px] rounded-xl font-bold text-xs px-3 py-2 transition"
+                style="background-color: var(--color-accent); color: var(--color-accent-ink);">
+                ምትኬ አውርድ (JSON)
+              </button>
+              <label class="min-h-[44px] rounded-xl border font-bold text-xs px-3 py-2 flex items-center justify-center cursor-pointer transition"
+                style="background-color: var(--bg-card); border-color: var(--border-color);">
+                <span>ከፋይል መልስ</span>
+                <input type="file" accept=".json,application/json" onchange="importUserDataJson(event)" class="hidden" />
+              </label>
+            </div>
+          </div>
+
+          <!-- Android APK / PWA Guide -->
+          <div class="p-3.5 rounded-xl border space-y-2" style="background-color: var(--bg-page); border-color: var(--border-color);">
+            <p class="font-bold text-xs">📱 Android APK / PWA መመሪያ</p>
+            <div class="bg-stone-950 text-amber-300 font-mono text-[11px] p-2.5 rounded-xl overflow-x-auto">
+              <pre id="capacitor-cmd">npm init -y && npm i @capacitor/core @capacitor/cli @capacitor/android
+npx cap init "Behavioral Competency" "et.gov.csc.bcf" --web-dir=.
+npx cap add android && npx cap copy && npx cap open android</pre>
+            </div>
+            <button onclick="copyCapacitorCmd()"
+              class="min-h-[44px] w-full rounded-xl font-bold text-xs transition"
+              style="background-color: var(--color-primary); color: var(--color-primary-fg);">
+              የ Capacitor ትዕዛዝ ቅዳ
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification Banner -->
+    <div id="toast-msg" role="status" aria-live="polite"
+      class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-50 text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg border max-w-[90vw] text-center"
+      style="background-color: var(--bg-card); color: var(--text-main); border-color: var(--color-accent);">
+      መልዕክት
+    </div>
+
+  </div>
+
+  <!-- Application Data & Logic -->
+  <script>
+    // =========================================================================
+    // 1. INLINE WEB APP MANIFEST FOR PWA / APK PACKAGING
+    // =========================================================================
+    (function registerInlineManifest() {
+      try {
+        const manifest = {
+          name: "የመንግስት ሠራተኞች የባህርያዊ ብቃት ማዕቀፍ",
+          short_name: "ባህርያዊ ብቃት",
+          description: "የኢፌዴሪ የሲቪል ሰርቪስ ኮሚሽን · የመንግስት ሠራተኞች የባህርያዊ ብቃት ማዕቀፍ (መስከረም 2017)",
+          start_url: "./index.html",
+          display: "standalone",
+          orientation: "portrait",
+          background_color: "#1B140E",
+          theme_color: "#7A2822",
+          lang: "am"
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: "application/json" });
+        const manifestEl = document.getElementById("pwa-manifest");
+        if (manifestEl) {
+          manifestEl.setAttribute("href", URL.createObjectURL(blob));
+        }
+      } catch (e) {
+        // Ignore manifest errors in restricted sandbox contexts
+      }
+    })();
+
+    // =========================================================================
+    // 2. COMPLETE BEHAVIORAL COMPETENCY FRAMEWORK DATASET (መስከረም 2017)
+    // =========================================================================
+    const CLUSTERS = {
+      work: {
+        id: "work",
+        name: "ሥራ",
+        en: "Work",
+        badgeStyle: "background-color: color-mix(in srgb, var(--color-primary) 14%, transparent); color: var(--color-primary); border-color: color-mix(in srgb, var(--color-primary) 30%, transparent);",
+        description: "ስትራቴጂያዊ አስተሳሰብን፣ ለውጥና ፈጠራን፣ ችግር ፈቺነትና ውሳኔ አሰጣጥንና ሙያዊ ብቃትን የሚመለከቱ 4 ዋና ብቃቶች።"
+      },
+      people: {
+        id: "people",
+        name: "ሰው",
+        en: "People",
+        badgeStyle: "background-color: rgba(16, 185, 129, 0.16); color: #059669; border-color: rgba(16, 185, 129, 0.35);",
+        description: "ተግባቦትን፣ የቡድን ስራና ትብብርን፣ ግጭት አፈታትና ድርድርን፣ ሰዎችን ማብቃትን፣ አካታችነትንና ታማኝነትና ስነ-ምግባርን የሚያካትቱ 6 ዋና ብቃቶች።"
+      },
+      results: {
+        id: "results",
+        name: "ውጤት",
+        en: "Results",
+        badgeStyle: "background-color: color-mix(in srgb, var(--color-accent) 22%, transparent); color: var(--text-main); border-color: color-mix(in srgb, var(--color-accent) 45%, transparent);",
+        description: "ውጤት ተኮርነትን፣ አገልጋይነትና ለተገልጋይ ማተኮርን፣ ተጠያቂነትን፣ የሀብት አጠቃቀም ብቃትንና ጥራትን ማረጋገጥና ቀጣይ መሻሻልን የሚያካትቱ 5 ዋና ብቃቶች።"
+      }
+    };
+
+    const MATRIX_ROWS = [
+      { id: "c1", cluster: "ሥራ", name: "ሙያዊ ብቃት", tech: true, prof: true, leader: true },
+      { id: "c2", cluster: "ሥራ", name: "ለውጥን መምራትና ፈጠራ", tech: true, prof: true, leader: true },
+      { id: "c3", cluster: "ሥራ", name: "ችግር ፈቺነትና ውሳኔ አሰጣጥ", tech: true, prof: true, leader: true },
+      { id: "c4", cluster: "ሥራ", name: "ስትራቴጂካዊ አስተሳሰብ", tech: false, prof: true, leader: true },
+      { id: "c5", cluster: "ሰው", name: "ተግባቦት", tech: true, prof: true, leader: true },
+      { id: "c6", cluster: "ሰው", name: "የቡድን ስራና ትብብር", tech: true, prof: true, leader: true },
+      { id: "c7", cluster: "ሰው", name: "ግጭት አፈታትና ድርድር", tech: false, prof: true, leader: true },
+      { id: "c8", cluster: "ሰው", name: "ሰዎችን ማብቃትና ማሳደግ", tech: false, prof: true, leader: true },
+      { id: "c9", cluster: "ሰው", name: "አካታችነትና ብዝሃነትን ማስተናገድ", tech: true, prof: true, leader: true },
+      { id: "c10", cluster: "ሰው", name: "ታማኝነትና ስነ-ምግባር", tech: true, prof: true, leader: true },
+      { id: "c11", cluster: "ውጤት", name: "ውጤት ተኮርነት", tech: true, prof: true, leader: true },
+      { id: "c12", cluster: "ውጤት", name: "አገልጋይነትና ለተገልጋይ ማተኮር", tech: true, prof: true, leader: true },
+      { id: "c13", cluster: "ውጤት", name: "ተጠያቂነት", tech: true, prof: true, leader: true },
+      { id: "c14", cluster: "ውጤት", name: "የሀብት አጠቃቀም ብቃት", tech: true, prof: true, leader: true },
+      { id: "c15", cluster: "ውጤት", name: "ጥራትን ማረጋገጥና ቀጣይ መሻሻል", tech: false, prof: true, leader: true }
+    ];
+
+    const COMPETENCIES = [
+      {
+        id: "c1",
+        number: 1,
+        cluster: "work",
+        sectionGroup: "ክፍል አንድ",
+        name: "ሙያዊ ብቃት",
+        enName: "Professional Competence",
+        families: ["ሥራ መሪ", "ፕሮፌሽናል", "ቴክኒሽያን"],
+        subCompetencies: ["የሙያ ዕውቀትና ቴክኒካዊ ክህሎት", "ሕግ፣ ደንብና መመሪያን መተግበር", "የመረጃ ትንተናና ምርምር", "ቀጣይነት ያለው ሙያዊ እድገት"],
+        definition: "የተሰጠውን ሥራ በጥራትና በብቃት ለማከናወን የሚያስችል የሙያ ዕውቀት፣ ቴክኒካዊ ክህሎት፣ የሕግና የአሠራር ግንዛቤ እንዲሁም ራስን በዕውቀትና በክህሎት የማዘመን ብቃት ነው።",
+        importance: "የመንግስት ተቋማት በመረጃ፣ በሕግና በሳይንሳዊ/ሙያዊ መርሆች ላይ የተመሠረተ አስተማማኝና ጥራት ያለው አገልግሎት እንዲሰጡ ያስችላል።",
+        methods: ["የሙያዊ ብቃት ፈተና/ምዘና", "ቃለ-መጠይቅ", "የሥራ ውጤት ግምገማ", "የፕሮፋይል ፍተሻ"],
+        contexts: ["በምዘና ማዕከል", "በሥራ ቦታ"],
+        levels: {
+          leader: {
+            I: {
+              descriptor: "የሥራ ክፍሉን ሙያዊ ሥራዎች በሕግና በአሠራር መመሪያዎች መሠረት ይመራል፤ የቡድኑን ሙያዊ አቅም ይከታተላል።",
+              effective: [
+                "ከሥራ ክፍሉ ኃላፊነት ጋር የተያያዙ ሕጎችን፣ ደንቦችንና መመሪያዎችን በትክክል ይረዳል፣ ይተገብራል።",
+                "በቡድኑ የሚቀርቡ ሙያዊ ሰነዶችንና ትንተናዎችን ጥራት ይፈትሻል፣ ያረጋግጣል።",
+                "የቡድን አባላት የሙያ ዕውቀታቸውንና ክህሎታቸውን እንዲያሳድጉ ያበረታታል።"
+              ],
+              ineffective: [
+                "ሕግና መመሪያን በአግባቡ ሳይረዳ በግምት ወይም በልማድ ውሳኔ ይሰጣል።",
+                "የሙያዊ ሥራዎችን ጥራት ሳያረጋግጥ ያጸድቃል።"
+              ]
+            },
+            II: {
+              descriptor: "በተቋም ደረጃ የሙያዊ አሠራር ስታንዳርዶችን ያስከብራል፤ ውስብስብ የሙያ ጉዳዮችን በጥልቀት ይመራል።",
+              effective: [
+                "በተቋሙ የሚሰጡ ሙያዊ አገልግሎቶችና ውሳኔዎች ከሀገራዊ ሕጎችና ፖሊሲዎች ጋር የተጣጣሙ መሆናቸውን ያረጋግጣል።",
+                "የባለሙያዎችን የክህሎት ክፍተት በመለየት ተቋማዊ የሙያ ብቃት ማሻሻያ እርምጃዎችን ይወስዳል።"
+              ],
+              ineffective: [
+                "ሙያዊ ጉዳዮችን በጥልቀት ከመመርመር ይልቅ በላይኛው አካል ትዕዛዝ ብቻ ይወሰናል።"
+              ]
+            },
+            III: {
+              descriptor: "በሀገር አቀፍና በዘርፍ ደረጃ ከፍተኛ የሙያ ልህቀትና የአሠራር ስታንዳርድ ያሰፍናል።",
+              effective: [
+                "የዘርፉን የሙያዊ ብቃት መመዘኛዎችና ምርጥ ተሞክሮዎች በሀገር አቀፍ ደረጃ ያስተዋውቃል።",
+                "በከፍተኛ ሙያዊ ትንተናና ጥናት የተደገፈ ሀገራዊ አመራር ይሰጣል።"
+              ],
+              ineffective: [
+                "ወቅታዊ የሙያና የቴክኖሎጂ ለውጦችን ባለመከተል የዘርፉን ኋላቀርነት ይጋራል።"
+              ]
+            }
+          },
+          prof: {
+            I: {
+              descriptor: "የሙያ መስኩን መሠረታዊ ዕውቀትና ክህሎት በመጠቀም የተሰጡትን ተግባራት በትክክል ያከናውናል።",
+              effective: [
+                "የሙያ ዕውቀቱንና ተዛማጅ መመሪያዎችን በመጠቀም ትክክለኛ ሥራ ያከናውናል።",
+                "መረጃዎችን በጥንቃቄ ይሰበስባል፣ ያደራጃል፣ ይተነትናል።",
+                "በሥራው ላይ የሚያጋጥሙ ሙያዊ ጥያቄዎችን በማጥናት ምላሽ ይሰጣል።"
+              ],
+              ineffective: [
+                "መሠረታዊ የሙያ ዕውቀት ወይም የአሠራር መመሪያ ጉድለት እያለበት ለማወቅ አይጥርም።",
+                "በተደጋጋሚ የሙያ ስህተትና የመረጃ መዛባት ይፈጽማል።"
+              ]
+            },
+            II: {
+              descriptor: "ከፍተኛ ሙያዊ ትንተናና ክህሎት በመጠቀም ውስብስብ ጉዳዮችን ይመረምራል፣ የመፍትሔ ሰነዶችን ያዘጋጃል።",
+              effective: [
+                "ጥልቅ የሙያ ትንተና በማካሄድ ጥራት ያላቸውን ሪፖርቶች፣ ጥናቶችና ምክረ-ሀሳቦችን ያቀርባል።",
+                "በሙያው የተገኙ አዳዲስ ዘዴዎችንና መረጃዎችን በሥራው ላይ ተግባራዊ ያደርጋል።"
+              ],
+              ineffective: [
+                "ትንተናዎቹን ከተጨባጭ ሕግና አሠራር ጋር ሳያጣጥም ሪፖርት ያቀርባል።"
+              ]
+            },
+            III: {
+              descriptor: "በዘርፉ ከፍተኛ የሙያ ባለሙያ/አማካሪ በመሆን የፖሊሲ፣ የጥናትና የስታንዳርድ ሥራዎችን ይመራል።",
+              effective: [
+                "ከፍተኛ ሙያዊ ጥራት ያላቸውን የፖሊሲ፣ የሕግ ማዕቀፍና የጥናት ሰነዶችን ያዘጋጃል።",
+                "ለሌሎች ባለሙያዎችና ለአመራሩ አስተማማኝ የሙያ ምክር ይሰጣል።"
+              ],
+              ineffective: [
+                "ሙያዊ ዕውቀቱን ለተቋሙ ውጤት ከማዋል ይልቅ በተናጥል ይወሰናል።"
+              ]
+            }
+          }
+        }
+      },
+      {
+        id: "c2",
+        number: 2,
+        cluster: "work",
+        sectionGroup: "ክፍል አንድ",
+        name: "ለውጥን መምራትና ፈጠራ",
+        enName: "Leading Change & Innovation",
+        families: ["ሥራ መሪ", "ፕሮፌሽናል", "ቴክኒሽያን"],
+        subCompetencies: ["ለውጥን መቀበልና ማስረጽ", "አዳዲስ ሀሳቦችን ማፍለቅ", "ቴክኖሎጂን መጠቀም", "የአሠራር ሂደቶችን ማሻሻል"],
+        definition: "የአገልግሎት አሰጣጥን ጥራትና ቅልጥፍና ለማሳደግ ለውጥን የመምራት፣ አዳዲስ አስተሳሰቦችንና ቴክኖሎጂዎችን የማፍለቅና ተግባራዊ የማድረግ ብቃት ነው።",
+        importance: "ቢሮክራሲያዊ አሠራሮችን በመስበር ዘመናዊ፣ ቀልጣፋና ተገልጋይ ተኮር የመንግስት አገልግሎት ለመገንባት ወሳኝ ነው።",
+        methods: ["የተግባር ምልከታ", "ቃለ-መጠይቅ", "የፕሮጀክት/ሥራ ውጤት ግምገማ", "የቡድን ውይይት"],
+        contexts: ["በሥራ ቦታ", "በምዘና ማዕከል"],
+        levels: {
+          leader: {
+            I: {
+              descriptor: "በቡድኑ ውስጥ አዳዲስ ሀሳቦች እንዲፈልቁ ያበረታታል፤ ነባር የአሠራር ሂደቶችን የሚያቀሉ ዘዴዎችን ይተገብራል።",
+              effective: [
+                "የቡድን አባላት አዳዲስ የአሠራር ሀሳቦችን ያለ ፍርሃት እንዲያቀርቡ ምቹ ሁኔታ ይፈጥራል።",
+                "አላስፈላጊ የሥራ ቅብብሎሾችን የሚያስቀሩ ዘመናዊ የአሠራር ዘዴዎችን ይተገብራል።",
+                "የዲጂታል ቴክኖሎጂ መሣሪያዎችን በሥራ ክፍሉ ውስጥ ተግባራዊ ያደርጋል።"
+              ],
+              ineffective: [
+                "«ድሮም የምንሠራው እንዲህ ነው» በማለት አዳዲስ ሀሳቦችን ውድቅ ያደርጋል።",
+                "በሙከራ ሂደት የሚፈጠሩ ጥቃቅን ስህተቶችን በመውቀስ ሠራተኞችን ተስፋ ያስቆርጣል።"
+              ]
+            },
+            II: {
+              descriptor: "በተቋም ደረጃ የለውጥና የፈጠራ ባህልን ይገነባል፤ አገልግሎቶችን በቴክኖሎጂ የሚያዘምኑ ፕሮጀክቶችን ይመራል።",
+              effective: [
+                "የተቋሙን አገልግሎቶች ዲጂታልና ቀልጣፋ የሚያደርጉ አዳዲስ ሲስተሞችን ያስተዋውቃል።",
+                "ምርጥ ተሞክሮዎችን ከሌሎች ሀገራትና ተቋማት በመቅሰም ከተቋሙ ሁኔታ ጋር ያጣጥማል።",
+                "ለፈጠራና ለውጥ ሥራዎች በጀት፣ ጊዜና ዕውቅና ይመድባል።"
+              ],
+              ineffective: [
+                "ለለውጥና ለአዳዲስ ቴክኖሎጂዎች ዝግጁ ሳይሆን ነባሩን ቢሮክራሲ ይጠብቃል።",
+                "የፈጠራ ሀሳቦችን በወረቀት ላይ ብቻ በማስቀረት ወደ ተግባር አያሸጋግርም።"
+              ]
+            },
+            III: {
+              descriptor: "በሀገር አቀፍ ደረጃ የሲቪል ሰርቪስ አገልግሎትን የሚቀይሩ የለውጥና የፈጠራ ሥርዓቶችን ይመራል።",
+              effective: [
+                "የመንግስት አገልግሎት አሰጣጥን ሙሉ በሙሉ የሚያዘምኑ ሀገራዊ የለውጥና የፈጠራ ኢኒሼቲቮችን ይቀርጻል።",
+                "የፈጠራ ባህል በመላው ዘርፉ እንዲሰርጽ የሚያስችሉ የማበረታቻ ፖሊሲዎችን ይዘረጋል።"
+              ],
+              ineffective: [
+                "ፈጣን የቴክኖሎጂና የለውጥ ፍላጎቶችን ተከትሎ ተቋሙን ማዘመን ይሳነዋል።"
+              ]
+            }
+          },
+          prof: {
+            I: {
+              descriptor: "በዕለት ተዕለት ሥራው ላይ ቅልጥፍናን የሚጨምሩ አዳዲስ ዘዴዎችንና ቴክኖሎጂዎችን ይጠቀማል።",
+              effective: [
+                "ተደጋጋሚ ሥራዎችን የሚያቀሉ የሶፍትዌርና የአሠራር ዘዴዎችን ይጠቀማል።",
+                "ችግሮችን በተለመደው መንገድ ብቻ ሳይሆን በአዲስ አቅጣጫ ለመፍታት ይሞክራል።",
+                "የሥራ ባልደረቦቹን አዳዲስ የፈጠራ ሀሳቦች በአዎንታዊ መልኩ ይቀበላል።"
+              ],
+              ineffective: [
+                "አዳዲስ ቴክኖሎጂዎችንና አሠራሮችን ለመማር ፈቃደኛ አይሆንም።",
+                "በልማዳዊ አሠራር ብቻ በመጓዝ ጊዜና ሀብት ያባክናል።"
+              ]
+            },
+            II: {
+              descriptor: "ውስብስብ የአሠራር ማነቆዎችን የሚፈቱ አዳዲስ የአገልግሎት አሰጣጥ ሞዴሎችንና ፕሮጀክቶችን ይነድፋል።",
+              effective: [
+                "በጥናትና ምርምር ላይ የተመሠረቱ አዳዲስ የአሠራር ማሻሻያዎችን ያዘጋጃል።",
+                "የተገልጋዮችን ቅሬታ የሚቀንሱ ዘመናዊ የአገልግሎት አሰጣጥ ዘዴዎችን ይቀርጻል።"
+              ],
+              ineffective: [
+                "ችግሮችን ከመተንተን ባለፈ ተግባራዊ የፈጠራ መፍትሔ አያመነጭም።"
+              ]
+            },
+            III: {
+              descriptor: "በዘርፉ አቅኚ የሆኑ የለውጥና የፈጠራ ሥርዓቶችን ይቀርጻል፤ ሌሎች ባለሙያዎችን በፈጠራ አስተሳሰብ ያሠለጥናል።",
+              effective: [
+                "በሀገር አቀፍ ደረጃ ተግባራዊ የሚሆኑ አዳዲስ ሙያዊ ሞዴሎችንና ቴክኖሎጂዎችን ያመነጫል።",
+                "የለውጥና የፈጠራ ቡድኖችን በመምራት ከፍተኛ ተጽዕኖ ያላቸውን ፕሮጀክቶች ያሳካል።"
+              ],
+              ineffective: [
+                "ዕውቀቱን ለአዳዲስ ትውልድ ባለሙያዎች አያጋራም።"
+              ]
+            }
+          }
+        }
+      },
+      {
+        id: "c3",
+        number: 3,
+        cluster: "work",
+        sectionGroup: "ክፍል አንድ",
+        name: "ችግር ፈቺነትና ውሳኔ አሰጣጥ",
+        enName: "Problem Solving & Decision Making",
+        families: ["ሥራ መሪ", "ፕሮፌሽናል", "ቴክኒሽያን"],
+        subCompetencies: ["የችግር መንስኤ መለየት", "አማራጮችን መመዘን", "በመረጃ ላይ የተመሠረተ ውሳኔ", "የውሳኔን ውጤት መከታተል"],
+        definition: "በሥራ ሂደት የሚያጋጥሙ ችግሮችን መሠረታዊ መንስኤ በመለየት፣ አማራጭ መፍትሔዎችን በመመዘንና በመረጃ ላይ የተመሠረተ ወቅታዊ ውሳኔ የመስጠት ብቃት ነው።",
+        importance: "የአገልግሎት መስተጓጎልን በፍጥነት ለማስወገድ፣ የተዛቡ አሠራሮችን ለማረምና ተቋማዊ ግቦችን በአስተማማኝ ሁኔታ ለማሳካት ወሳኝ ነው።",
+        methods: ["የሁኔታዎች ትንተና (Case Study)", "ቃለ-መጠይቅ", "የምዘና ማዕከል ልምምድ"],
+        contexts: ["በምዘና ማዕከል", "በሥራ ቦታ"],
+        levels: {
+          leader: {
+            I: {
+              descriptor: "በሥራ ክፍሉ የሚከሰቱ ችግሮችን በፍጥነት ይለያል፤ በመረጃ የተደገፈ ወቅታዊ ውሳኔ ይሰጣል።",
+              effective: [
+                "የችግሩን ምልክት ብቻ ሳይሆን መሠረታዊ መንስኤ (Root Cause) ለይቶ መፍትሔ ይሰጣል።",
+                "የአማራጭ ውሳኔዎችን ጥቅምና ጉዳት በማመዛዘን ግልጽ ውሳኔ ያሳልፋል።",
+                "የተሰጡ ውሳኔዎችን አፈጻጸም በመከታተል ማስተካከያ ያደርጋል።"
+              ],
+              ineffective: [
+                "ውሳኔ መስጠት በመፍራት ችግሮችን ያንጠለጥላል ወይም ወደ ሌላ ያሸጋግራል።",
+                "በቂ መረጃ ሳይሰበስብ በስሜት ወይም በግምት ይወስናል።"
+              ]
+            },
+            II: {
+              descriptor: "ውስብስብና ተቋማዊ ችግሮችን ይፈታል፤ ከፍተኛ ስጋት ያላቸውን ውሳኔዎች በጥበብ ይመራል።",
+              effective: [
+                "የተለያዩ የሥራ ክፍሎችንና ባለድርሻ አካላትን መረጃ በማቀናጀት ዘላቂ የመፍትሔ ውሳኔ ይሰጣል።",
+                "በአጣዳፊና አስቸጋሪ ሁኔታዎች ውስጥ ሳይደናገጥ አስተማማኝ ውሳኔ ያሳልፋል።"
+              ],
+              ineffective: [
+                "የውሳኔውን የረጅም ጊዜ ተጽዕኖ ሳያጤን ጊዜያዊ ውሳኔ ብቻ ይሰጣል።"
+              ]
+            },
+            III: {
+              descriptor: "በሀገር አቀፍና በዘርፍ ደረጃ ውስብስብ ስትራቴጂያዊ ችግሮችን የሚፈቱ ከፍተኛ ውሳኔዎችን ይሰጣል።",
+              effective: [
+                "በሀገራዊ ልማትና አገልግሎት ላይ የሚያጋጥሙ ከፍተኛ ችግሮችን በጥልቀት በመተንተን አቅጣጫ ይወስናል።"
+              ],
+              ineffective: [
+                "ወሳኝ የፖሊሲና የአሠራር ውሳኔዎችን በወቅቱ ባለመስጠት ተቋማዊ መዘግየት ይፈጥራል።"
+              ]
+            }
+          },
+          prof: {
+            I: {
+              descriptor: "በዕለት ተዕለት የባለሙያ ሥራ የሚያጋጥሙ ችግሮችን በመመሪያ መሠረት ይፈታል፣ አማራጭ ያቀርባል።",
+              effective: [
+                "ችግሮችን በተደራጀ መንገድ በመተንተን ተግባራዊ የመፍትሔ ሀሳብ ያቀርባል።",
+                "ከአቅሙ በላይ የሆኑ ችግሮችን ከትክክለኛ መረጃና አማራጭ ጋር ለኃላፊው ያቀርባል።"
+              ],
+              ineffective: [
+                "ችግር ሲያጋጥም መፍትሔ ከማፈላለግ ይልቅ ሥራውን ያቆማል ወይም ያማርራል።"
+              ]
+            },
+            II: {
+              descriptor: "ውስብስብ ሙያዊ ችግሮችን በጥናትና በትንተና ይፈታል፤ አስተማማኝ የውሳኔ አማራጮችን ያቀርባል።",
+              effective: [
+                "የችግሩን መንስኤና ተጽዕኖ በመለየት በማስረጃ የተደገፉ አማራጮችን ያዘጋጃል።",
+                "የውሳኔ አማራጮችን ስጋትና ወጪ በግልጽ ያስቀምጣል።"
+              ],
+              ineffective: [
+                "ችግሩን ከአንድ አቅጣጫ ብቻ በመመልከት የተሟላ መፍትሔ አያቀርብም።"
+              ]
+            },
+            III: {
+              descriptor: "ከፍተኛ ሙያዊ ውስብስብነት ያላቸውን ችግሮች በመፍታት ለከፍተኛ አመራር የውሳኔ ማዕቀፍ ያቀርባል።",
+              effective: [
+                "በዘርፉ የሚያጋጥሙ ተደጋጋሚ ችግሮችን በዘላቂነት የሚፈቱ ሥርዓታዊ መፍትሔዎችን ይቀርጻል።"
+              ],
+              ineffective: [
+                "በመረጃ ያልተደገፈ ሙያዊ አቋም ይይዛል።"
+              ]
+            }
+          }
+        }
+      },
+      {
+        id: "c4",
+        number: 4,
+        cluster: "work",
+        sectionGroup: "ክፍል አንድ",
+        name: "ስትራቴጂካዊ አስተሳሰብ",
+        enName: "Strategic Thinking",
+        families: ["ሥራ መሪ", "ፕሮፌሽናል"],
+        subCompetencies: ["ትልቁን ምስል ማየት", "የወደፊቱን መተንበይ", "ስትራቴጂያዊ ዕቅድና አተገባበር", "አዝማሚያዎችን መተንተን"],
+        definition: "የተቋሙን ራዕይ፣ ተልዕኮና የረጅም ጊዜ ግቦች ከሀገራዊና ዓለም አቀፋዊ ለውጦች ጋር በማገናዘብ ትልቁን ምስል የማየት፣ አዝማሚያዎችን የመተንበይና ስትራቴጂያዊ አቅጣጫ የመቀየስ ብቃት ነው።",
+        importance: "ተቋማት ከዕለት ተዕለት የመደበኛ ሥራ ባሻገር የወደፊት ተግዳሮቶችን ቀድመው በመገመት ዘላቂ የለውጥና የውጤት አቅጣጫ እንዲከተሉ ያስችላል።",
+        methods: ["የጽሑፍ ምዘና (Case Study)", "ቃለ-መጠይቅ", "የፕሮፋይል ፍተሻ", "የምዘና ማዕከል ልምምድ"],
+        contexts: ["በምዘና ማዕከል", "በሥራ ቦታ"],
+        levels: {
+          leader: {
+            I: {
+              descriptor: "የሥራ ክፍሉን ዕቅድ ከተቋሙ ስትራቴጂያዊ ግቦች ጋር ያስተሳስራል፤ የአካባቢውን ለውጦች በመገምገም የአጭርና መካከለኛ ጊዜ አቅጣጫዎችን ይተገብራል።",
+              effective: [
+                "የክፍሉን ዓመታዊ ዕቅድ ከተቋሙ ስትራቴጂያዊ ዕቅድ ጋር በቀጥታ ያስተሳስራል።",
+                "በአገልግሎት አሰጣጥ ላይ ተጽዕኖ የሚያሳድሩ ውስጣዊና ውጫዊ ሁኔታዎችን ቀድሞ ይለያል።",
+                "ለቡድኑ አባላት የሥራቸውን ስትራቴጂያዊ ፋይዳ በግልጽ ያስረዳል።"
+              ],
+              ineffective: [
+                "በዕለት ተዕለት ጥቃቅን ተግባራት ተጠምዶ የረጅም ጊዜ ግቦችን ይዘነጋል።",
+                "ችግሮች ከተከሰቱ በኋላ ብቻ ምላሽ ይሰጣል እንጂ ቀድሞ አይተነብይም።"
+              ]
+            },
+            II: {
+              descriptor: "በተቋም ደረጃ ስትራቴጂያዊ አማራጮችን ይቀርጻል፤ ተለዋዋጭ ሁኔታዎችን በመተንተን የረጅም ጊዜ የለውጥ ፕሮግራሞችን ይመራል።",
+              effective: [
+                "ሀገራዊ የልማት ዕቅዶችንና የዘርፉን አዝማሚያዎች በመተንተን የተቋሙን ስትራቴጂ ያሻሽላል።",
+                "የተለያዩ የሥራ ክፍሎችን ጥረት ወደ አንድ ስትራቴጂያዊ ግብ ያቀናጃል።",
+                "ሊከሰቱ የሚችሉ ስጋቶችን አስቀድሞ በመለየት የመፍትሔ አማራጮችን ያዘጋጃል።"
+              ],
+              ineffective: [
+                "የራሱን የሥራ ክፍል ጥቅም ብቻ በማየት ተቋማዊ ትስስርን ይጎዳል።",
+                "ለአዳዲስ ስትራቴጂያዊ ሀሳቦች ዝግጁ ሳይሆን ነባሩን አሠራር ብቻ ይሙገታል።"
+              ]
+            },
+            III: {
+              descriptor: "በሀገር አቀፍና በዘርፍ ደረጃ ራዕይ ሰንቆ የረጅም ጊዜ ሀገራዊ ትራንስፎርሜሽን ስትራቴጂዎችን ይቀርጻል፤ ይመራል።",
+              effective: [
+                "የመንግስትን የረጅም ጊዜ ራዕይና ዓለም አቀፍ ተሞክሮዎችን በማጣመር የዘርፍ ለውጥ ይቀይሳል።",
+                "ተቋሙን ለቀጣይ አስርት ዓመታት ዝግጁ የሚያደርግ የሪፎርም ፍኖተ ካርታ ያዘጋጃል።"
+              ],
+              ineffective: [
+                "ስትራቴጂያዊ ራዕዩን ለተቋሙ ሠራተኞችና ለባለድርሻ አካላት ማስረጽ ይሳነዋል።"
+              ]
+            }
+          },
+          prof: {
+            I: {
+              descriptor: "የዕለት ተዕለት የባለሙያ ሥራው ከተቋሙ ዓላማና ግብ ጋር ያለውን ግንኙነት ይረዳል፤ መረጃዎችን ሰብስቦ ትንታኔ ያቀርባል።",
+              effective: [
+                "የሚያከናውናቸው ተግባራት የተቋሙን ተልዕኮ እንዴት እንደሚያሳኩ ይገነዘባል።",
+                "ለስትራቴጂያዊ ውሳኔ የሚያግዙ ትክክለኛ መረጃዎችን ይሰበስባል፣ ያደራጃል።"
+              ],
+              ineffective: [
+                "የተሰጠውን ትዕዛዝ ብቻ ያለ ምንም ስትራቴጂያዊ ግንዛቤ ይፈጽማል።"
+              ]
+            },
+            II: {
+              descriptor: "የዘርፉን መረጃዎችና አዝማሚያዎች በጥልቀት በመተንተን ስትራቴጂያዊ ዕቅዶችንና የፖሊሲ ሰነዶችን ያዘጋጃል።",
+              effective: [
+                "የተቋሙን የረጅም ጊዜ ግቦች ለማሳካት የሚረዱ ጥናቶችንና ትንተናዎችን ያካሂዳል።",
+                "የተለያዩ አማራጮችን ጥቅምና ጉዳት በመመዘን የተሻለውን ምክረ-ሀሳብ ያቀርባል።"
+              ],
+              ineffective: [
+                "ትንተናዎቹን ከተጨባጭ ሀገራዊ ሁኔታዎች ጋር ማገናዘብ ይሳነዋል።"
+              ]
+            },
+            III: {
+              descriptor: "ከፍተኛ የፖሊሲና የስትራቴጂ አማካሪ በመሆን ውስብስብ ሀገራዊና ተቋማዊ ችግሮችን የሚፈቱ ስትራቴጂዎችን ይቀርጻል።",
+              effective: [
+                "የዘርፉን የወደፊት አቅጣጫ የሚወስኑ ስትራቴጂያዊ ጥናቶችንና ፖሊሲዎችን ይመራል።",
+                "ለከፍተኛ አመራሮች ስትራቴጂያዊ ምክርና የውሳኔ አማራጮችን ይሰጣል።"
+              ],
+              ineffective: [
+                "ዕውቀቱን ለተቋሙ ስትራቴጂያዊ ለውጥ ከማዋል ይልቅ በግል ሙያዊ ፍላጎት ላይ ብቻ ያተኩራል።"
+              ]
+            }
+          }
+        }
+      },
+      {
+        id: "c5",
+        number: 5,
+        cluster: "people",
+        sectionGroup: "ክፍል ሁለት",
+        name: "ተግባቦት",
+        enName: "Communication",
+        families: ["ሥራ መሪ", "ፕሮፌሽናል", "ቴክኒሽያን"],
+        subCompetencies: ["ግልጽና ቀጥተኛ ንግግር", "ንቁ ማዳመጥ", "ውጤታማ የጽሑፍ ተግባቦት", "አሳማኝነትና ግልጽነት"],
+        definition: "መረጃዎችንና ሀሳቦችን በቃልም ሆነ በጽሑፍ በግልጽ፣ በትህትናና በአሳማኝ ሁኔታ የማስተላለፍ፣ ሌሎችን በንቃት የማዳመጥና የጋራ መግባባት የመፍጠር ብቃት ነው።",
+        importance: "በተቋሙ ውስጥ ግልጽነትን፣ መግባባትንና ጤናማ የሥራ ግንኙነትን በመገንባት የጋራ ግቦችን በቀላሉ ለማሳካት ያስችላል።",
+        methods: ["ቃለ-መጠይቅ", "የጽሑፍ ምዘና", "የገለጻ ምልከታ", "360-ዲግሪ ግብረመልስ"],
+        contexts: ["በምዘና ማዕከል", "በሥራ ቦታ"],
+        levels: {
+          leader: {
+            I: {
+              descriptor: "የተቋሙን መመሪያዎችና ግቦች ለቡድኑ በግልጽ ያስረዳል፤ የሠራተኞችን ሀሳብ በንቃት ያዳምጣል።",
+              effective: [
+                "ለቡድኑ የሚሰጣቸውን መመሪያዎች ግልጽ፣ አጭርና የማያሻሙ ያደርጋል።",
+                "ሠራተኞች ሀሳባቸውን ሲገልጹ ሳያቋርጥ በትኩረት ያዳምጣል።",
+                "መደበኛ የቡድን ስብሰባዎችን በማካሄድ ወቅታዊ መረጃ ይሰጣል።"
+              ],
+              ineffective: [
+                "መረጃዎችን ለራሱ ብቻ በመያዝ ለቡድኑ አያጋራም።",
+                "በንግግሩ ወቅት ቁጣ ወይም ትዕግስት ማጣት ያሳያል።"
+              ]
+            },
+            II: {
+              descriptor: "ውስብስብ ሀሳቦችን ለተለያዩ ታዳሚዎች በአሳማኝ ሁኔታ ያቀርባል፤ በተቋም ደረጃ ግልጽ ተግባቦት ይፈጥራል።",
+              effective: [
+                "የተቋሙን የለውጥ አጀንዳዎች ሠራተኞች በፈቃደኝነት እንዲቀበሉት ያሳምናል።",
+                "በመገናኛ ብዙኃንና በሕዝብ መድረኮች የተቋሙን አቋም በብቃት ያስረዳል።"
+              ],
+              ineffective: [
+                "የተለያዩ ታዳሚዎችን ደረጃ ሳያገናዝብ አንድ ዓይነት የተወሳሰበ ቋንቋ ይጠቀማል።"
+              ]
+            },
+            III: {
+              descriptor: "በሀገር አቀፍና በዓለም አቀፍ መድረኮች ከፍተኛ የማሳመንና የግንኙነት ብቃት ያሳያል።",
+              effective: [
+                "ሀገራዊ ራዕዮችንና የሪፎርም ፖሊሲዎችን በሚያነቃቃና በሚያሳምን መልኩ ያስተላልፋል።",
+                "ከፍተኛ የፖሊሲ ውሳኔ ሰጪዎችንና ዓለም አቀፍ አጋሮችን በመረጃና በራዕይ ያሳምናል።"
+              ],
+              ineffective: [
+                "በችግር ጊዜ ግልጽና አረጋጊ መልዕክት ለሕዝብና ለሠራተኛው ማስተላለፍ ይሳነዋል።"
+              ]
+            }
+          },
+          prof: {
+            I: {
+              descriptor: "የሥራ ሪፖርቶችንና መረጃዎችን በግልጽ ይጽፋል፤ ከባልደረቦቹና ከተገልጋዮች ጋር በትህትና ይነጋገራል።",
+              effective: [
+                "የጽሑፍ ደብዳቤዎችንና ሪፖርቶችን ከስህተት የጸዱና ግልጽ አድርጎ ያዘጋጃል።",
+                "ተገልጋዮች የሚጠይቁትን መረጃ በትዕግስትና በግልጽ ቋንቋ ያስረዳል።",
+                "የሌሎችን አስተያየት በአክብሮት ያዳምጣል።"
+              ],
+              ineffective: [
+                "ግልጽ ያልሆኑና የተንዛዙ ሪፖርቶችን ያቀርባል።",
+                "ከተገልጋዮች ጋር በሚነጋገርበት ጊዜ ግራ የሚያጋባ ቋንቋ ይጠቀማል።"
+              ]
+            },
+            II: {
+              descriptor: "የጥናት ውጤቶችንና የማሻሻያ ሀሳቦችን ለአመራሩና ለባለድርሻ አካላት በአሳማኝ ሁኔታ ያቀርባል።",
+              effective: [
+                "ውስብስብ ቴክኒካዊ መረጃዎችን ለውሳኔ ሰጪዎች በሚገባ መልኩ አቅልሎ ያቀርባል።",
+                "በሙያዊ ክርክሮች ወቅት በመረጃ የተደገፈ አሳማኝ ሀሳብ ያቀርባል።"
+              ],
+              ineffective: [
+                "ሀሳቡን በጽሑፍም ሆነ በንግግር በተደራጀ መልኩ ማቅረብ ይሳነዋል።"
+              ]
+            },
+            III: {
+              descriptor: "በከፍተኛ የፖሊሲና ሙያዊ መድረኮች ላይ ግልጽና አሳማኝ የመረጃ ልውውጥ ይመራል።",
+              effective: [
+                "የዘርፉን ቁልፍ ሪፖርቶችና የፖሊሲ ሰነዶች በከፍተኛ ጥራት ያዘጋጃል፣ ያቀርባል።"
+              ],
+              ineffective: [
+                "የተለያዩ አመለካከቶችን ባለማዳመጥ ሙያዊ ትዕቢት ያሳያል።"
+              ]
+            }
+          }
+        }
+      },
+      {
+        id: "c6",
+        number: 6,
+        cluster: "people",
+        sectionGroup: "ክፍል ሁለት",
+        name: "የቡድን ስራና ትብብር",
+        enName: "Teamwork & Collaboration",
+        families: ["ሥራ መሪ", "ፕሮፌሽናል", "ቴክኒሽያን"],
+        subCompetencies: ["ትብብርና መደጋገፍ", "የጋራ ኃላፊነት", "መረጃና ዕውቀት ማጋራት", "የቡድን መንፈስ መገንባት"],
+        definition: "የጋራ ተቋማዊ ግቦችን ለማሳካት ከሌሎች የቡድን አባላት ጋር ተባብሮ የመሥራት፣ ዕውቀትንና መረጃን የማጋራትና የቡድን ስኬትን የማስቀደም ብቃት ነው።",
+        importance: "የተለያዩ ክህሎቶችንና አቅሞችን በማቀናጀት ከግለሰብ ጥረት በላይ የሆነ የላቀ ውጤት ለማስመዝገብ ያስችላል።",
+        methods: ["360-ዲግሪ ግብረመልስ", "የቡድን አባላት ምዘና", "የቡድን ልምምድ ምልከታ", "ቃለ-መጠይቅ"],
+        contexts: ["በሥራ ቦታ", "በምዘና ማዕከል"],
+        levels: {
+          leader: {
+            I: {
+              descriptor: "በሥራ ክፍሉ ውስጥ የመተጋገዝና የጋራ ኃላፊነት መንፈስ ይገነባል፤ በቡድን ውስጥ ትብብርን ያጠናክራል።",
+              effective: [
+                "በቡድኑ አባላት መካከል ግልጽ የሥራ ክፍፍልና መደጋገፍ እንዲኖር ያደርጋል።",
+                "የቡድኑን ስኬት ለሁሉም አባላት እኩል ዕውቅና ይሰጣል።"
+              ],
+              ineffective: [
+                "በቡድን አባላት መካከል አድልዎ በማድረግ መከፋፈል ይፈጥራል።",
+                "ስኬትን ለራሱ ወስዶ ውድቀትን በቡድኑ አባላት ላይ ያሳብባል።"
+              ]
+            },
+            II: {
+              descriptor: "በተለያዩ የሥራ ክፍሎች መካከል ተሻጋሪ የቡድን ሥራን ያበረታታል፤ የተቀናጀ ባህል ይገነባል።",
+              effective: [
+                "የተለያዩ ዳይሬክቶሬቶችን/ክፍሎችን ያካተቱ የጋራ ግብረ-ኃይሎችን በስኬት ይመራል።",
+                "በክፍሎች መካከል ያለውን የመረጃ መቆራረጥና የሥራ መደራረብ ያስወግዳል።"
+              ],
+              ineffective: [
+                "የራሱን ክፍል እንደ ደሴት በመቁጠር ከሌሎች ክፍሎች ጋር መተባበር ይሳነዋል።"
+              ]
+            },
+            III: {
+              descriptor: "በመላው ተቋሙና በዘርፍ ደረጃ የትብብርና የአንድነት ባህልን የሚያጎለብት አመራር ይሰጣል።",
+              effective: [
+                "በከፍተኛ አመራሩ መካከል ጠንካራ የጋራ መግባባትና የቡድን መንፈስ ይገነባል።",
+                "ተቋማዊ የቡድን ሥራን የሚያበረታቱ የምዘናና የሽልማት ሥርዓቶችን ይዘረጋል።"
+              ],
+              ineffective: [
+                "በከፍተኛ አመራሮች መካከል ጤናማ ያልሆነ ፉክክር እንዲፈጠር ይፈቅዳል።"
+              ]
+            }
+          },
+          prof: {
+            I: {
+              descriptor: "ከቡድን አባላት ጋር በትብብር ይሠራል፤ የተሰጠውን ድርሻ በወቅቱ በመወጣት ሌሎችን ያግዛል።",
+              effective: [
+                "የሥራ ባልደረቦቹ ጫና ሲበዛባቸው በፈቃደኝነት ያግዛል።",
+                "ጠቃሚ መረጃዎችንና ፋይሎችን ለቡድኑ አባላት በወቅቱ ያጋራል።",
+                "የቡድን ውሳኔዎችን ያከብራል፣ ተግባራዊ ያደርጋል።"
+              ],
+              ineffective: [
+                "ለብቻው መሥራትን ብቻ በመምረጥ ከቡድኑ ይገለላል።",
+                "ዕውቀትንና መረጃን በመደበቅ የሌሎችን ሥራ ያጓትታል።"
+              ]
+            },
+            II: {
+              descriptor: "የፕሮጀክት ቡድኖችን ያስተባብራል፤ ጀማሪ ባለሙያዎችን በመደገፍ የቡድኑን አቅም ያሳድጋል።",
+              effective: [
+                "የተለያዩ ሙያ ያላቸውን ባለሙያዎች አስተባብሮ የጋራ ፕሮጀክቶችን ያጠናቅቃል።",
+                "በቡድን ስብሰባዎች ላይ ገንቢ አስተያየቶችን በመስጠት መግባባትን ያመጣል።"
+              ],
+              ineffective: [
+                "የራሱን ሀሳብ ብቻ ትክክል አድርጎ በመቁጠር የቡድን ስምምነትን ያደናቅፋል።"
+              ]
+            },
+            III: {
+              descriptor: "ውስብስብ ባለብዙ-ዘርፍ ቡድኖችን ይመራል፤ በተቋሙ ውስጥ የዕውቀት መጋራት መድረኮችን ይፈጥራል።",
+              effective: [
+                "ከፍተኛ ባለሙያዎችን በማስተባበር ሀገራዊ ጥናቶችንና ሪፎርሞችን በቡድን ያሳካል።"
+              ],
+              ineffective: [
+                "በቡድን ሥራ ውስጥ ኃላፊነትን ለሌሎች ትቶ ራሱን ያገላል።"
+              ]
+            }
+          }
+        }
+      },
+      {
+        id: "c7",
+        number: 7,
+        cluster: "people",
+        sectionGroup: "ክፍል ሁለት",
+        name: "ግጭት አፈታትና ድርድር",
+        enName: "Conflict Resolution & Negotiation",
+        families: ["ሥራ መሪ", "ፕሮፌሽናል"],
+        subCompetencies: ["ግጭትን አስቀድሞ መለየት", "በሰላማዊ ውይይት መፍታት", "ውጤታማ ድርድር ማካሄድ", "ሚዛናዊነትን መጠበቅ"],
+        definition: "በሥራ ቦታ ወይም ከባለድርሻ አካላት ጋር የሚፈጠሩ አለመግባባቶችንና ግጭቶችን በብስለትና በፍትሐዊነት የመፍታት፣ እንዲሁም አሸናፊ-አሸናፊ (Win-Win) ድርድር የማካሄድ ብቃት ነው።",
+        importance: "የሥራ ሰላምንና ተቋማዊ መረጋጋትን ለመጠበቅ፣ አላስፈላጊ የጊዜና የሀብት ብክነትን ለማስቀረት ወሳኝ ነው።",
+        methods: ["የሚና ጨዋታ / ምልከታ", "ቃለ-መጠይቅ", "360-ዲግሪ ግብረመልስ"],
+        contexts: ["በምዘና ማዕከል", "በሥራ ቦታ"],
+        levels: {
+          leader: {
+            I: {
+              descriptor: "በቡድን አባላት መካከል የሚፈጠሩ አለመግባባቶችን ሳይሰፉ ይለያል፤ በውይይትና በፍትሐዊነት ይፈታል።",
+              effective: [
+                "ሁለቱንም ወገኖች በእኩልነትና በትዕግስት አዳምጦ ገንቢ መፍትሔ ያመጣል።",
+                "ግጭቶችን ከማባባስ ወይም ከመሸፋፈን ይልቅ በግልጽ በመወያየት ያረግባል።"
+              ],
+              ineffective: [
+                "አለመግባባቶችን ችላ በማለት የሥራ ባህል እንዲበላሽ ያደርጋል።",
+                "በግል ዝንባሌ ወገንተኝነት በማሳየት ግጭትን ያባብሳል።"
+              ]
+            },
+            II: {
+              descriptor: "በተቋም ውስጥና ከባለድርሻ አካላት ጋር የሚፈጠሩ ውስብስብ ግጭቶችንና ድርድሮችን በብቃት ይመራል።",
+              effective: [
+                "የተለያዩ ፍላጎቶች ባሏቸው ወገኖች መካከል የጋራ መግባባትና ስምምነት ይፈጥራል።",
+                "በድርድር ወቅት የተቋሙን ሕጋዊና ስትራቴጂያዊ ጥቅም ጠብቆ ስምምነት ያመጣል።"
+              ],
+              ineffective: [
+                "በድርድር ወቅት ስሜታዊ በመሆን ዘላቂ ስምምነት ማምጣት ይሳነዋል።"
+              ]
+            },
+            III: {
+              descriptor: "በሀገር አቀፍና በዘርፍ ደረጃ ከፍተኛ የድርድርና የግጭት አፈታት አመራር ይሰጣል።",
+              effective: [
+                "ሰፊ ማህበራዊ ወይም ተቋማዊ ተጽዕኖ ያላቸውን አለመግባባቶች በሰላምና በሕግ መሠረት ይፈታል።"
+              ],
+              ineffective: [
+                "ውስብስብ ድርድሮችን በወቅቱ ባለመምራት አለመግባባት እንዲስፋፋ ያደርጋል።"
+              ]
+            }
+          },
+          prof: {
+            I: {
+              descriptor: "ከሥራ ባልደረቦች ወይም ከተገልጋዮች ጋር የሚፈጠር አለመግባባትን በትህትናና በመግባባት ይፈታል።",
+              effective: [
+                "በንትርክ ከመግባት ይልቅ የችግሩን ምክንያት በሰከነ መንፈስ ያብራራል።",
+                "የሌሎችን አመለካከት በማክበር የጋራ መፍትሔ ለማግኘት ይጥራል።"
+              ],
+              ineffective: [
+                "በጥቃቅን ጉዳዮች ቂም በመያዝ የቡድን ግንኙነትን ያበላሻል።"
+              ]
+            },
+            II: {
+              descriptor: "በፕሮጀክት ወይም በሙያዊ ሥራ ወቅት የሚፈጠሩ ልዩነቶችን በመረጃና በድርድር ያቀራርባል።",
+              effective: [
+                "በተለያዩ አካላት መካከል ያለውን የሀሳብ ልዩነት በማስረጃ በመደገፍ ወደ ስምምነት ያመጣል።"
+              ],
+              ineffective: [
+                "የራሱን አቋም ብቻ በማጥበቅ ድርድር እንዲቋረጥ ያደርጋል።"
+              ]
+            },
+            III: {
+              descriptor: "ከፍተኛ ሙያዊ ድርድሮችንና የአለመግባባት እልባት ሂደቶችን በብቃት ያስተባብራል።",
+              effective: [
+                "ውስብስብ የባለድርሻ አካላት ልዩነቶችን በሕግና በሙያዊ መርህ ይፈታል።"
+              ],
+              ineffective: [
+                "ሚዛናዊነትን ሳይጠብቅ በአንድ ወገን ብቻ ይቆማል።"
+              ]
+            }
+          }
+        }
+      },
+      {
+        id: "c8",
+        number: 8,
+        cluster: "people",
+        sectionGroup: "ክፍል ሁለት",
+        name: "ሰዎችን ማብቃትና ማሳደግ",
+        enName: "Empowering & Developing People",
+        families: ["ሥራ መሪ", "ፕሮፌሽናል"],
+        subCompetencies: ["ሥልጠናና ምክር መስጠት", "ውክልና መስጠት", "ዕውቅናና ማበረታቻ", "የክህሎት ክፍተት መለየት"],
+        definition: "የሠራተኞችን አቅም የመገንባት፣ ኃላፊነትን በውክልና የመስጠት፣ ጥረታቸውን በማድነቅ የማነሳሳትና በሙያ እንዲያድጉ የመደገፍ ብቃት ነው።",
+        importance: "ሠራተኞች በባለቤትነት ስሜት፣ በከፍተኛ ተነሳሽነትና በራስ መተማመን እንዲሠሩ በማድረግ የተቋሙን ምርታማነት ያሳድጋል።",
+        methods: ["360-ዲግሪ ግብረመልስ", "ቃለ-መጠይቅ", "የሠራተኛ እድገት ግምገማ"],
+        contexts: ["በሥራ ቦታ", "በምዘና ማዕከል"],
+        levels: {
+          leader: {
+            I: {
+              descriptor: "የቡድን አባላቱን ጠንካራ ጎንና የክህሎት ክፍተት ይለያል፤ ሥልጠና፣ ምክርና ማበረታቻ ይሰጣል።",
+              effective: [
+                "ለሠራተኞች ግልጽ ውክልና በመስጠት ውሳኔ የመወሰን አቅማቸውን ያሳድጋል።",
+                "ሠራተኞች ጥሩ ሥራ ሲሠሩ ወዲያውኑ ያደንቃል፣ ዕውቅና ይሰጣል።",
+                "የሥራ ላይ ምክር (Coaching) በመስጠት የሠራተኞችን ክህሎት ያሳድጋል።"
+              ],
+              ineffective: [
+                "ሁሉንም ሥራ ራሱ ብቻ ለመሥራት በመሞከር ሠራተኞችን አያሳድግም።",
+                "ስህተት ሲፈጠር ብቻ ይወቅሳል እንጂ ጥሩ ሥራን አያደንቅም።"
+              ]
+            },
+            II: {
+              descriptor: "በተቋም ደረጃ ተተኪ አመራሮችንና ባለሙያዎችን ያፈራል፤ የተነሳሽነትና የዕውቅና ሥርዓት ይዘረጋል።",
+              effective: [
+                "የሠራተኞችን የሙያ እድገት መንገድ የሚያግዙ ፕሮግራሞችን ይተገብራል።",
+                "ፍትሐዊና ግልጽ የሆነ የማበረታቻና የሽልማት ሥርዓት በተቋሙ ውስጥ ተግባራዊ ያደርጋል።"
+              ],
+              ineffective: [
+                "ሠራተኞች እንዳያድጉ ወይም እንዳይወዳደሩ መረጃና ዕድል ይከለክላል።"
+              ]
+            },
+            III: {
+              descriptor: "በሀገር አቀፍ ደረጃ የሲቪል ሰርቪሱን የሰው ሀብት አቅምና ተነሳሽነት የሚያሳድጉ ሪፎርሞችን ይመራል።",
+              effective: [
+                "የመንግስት ሠራተኞችን የሥራ ተነሳሽነትና ኩራት የሚያሳድጉ ሀገራዊ ፖሊሲዎችን ይቀርጻል።",
+                "በዘርፉ ውስጥ ጠንካራ የተተኪ አመራር ግንባታ ሥርዓት ይዘረጋል።"
+              ],
+              ineffective: [
+                "የሠራተኞችን ሞራልና የሥራ ፍላጎት መውረድ ችላ ይላል።"
+              ]
+            }
+          },
+          prof: {
+            I: {
+              descriptor: "ራሱን ለማብቃት ይጥራል፤ ለአዳዲስ ባልደረቦች ዕውቀቱን በማጋራት ያበረታታል።",
+              effective: [
+                "አዳዲስ ሠራተኞች ሥራውን በፍጥነት እንዲለምዱ በፈቃደኝነት ያግዛል።",
+                "የራሱን ክህሎት ለማሳደግ በንቃት ይማራል።"
+              ],
+              ineffective: [
+                "ዕውቀቱን ለጀማሪ ባልደረቦች ለማካፈል ፈቃደኛ አይሆንም።"
+              ]
+            },
+            II: {
+              descriptor: "ጀማሪ ባለሙያዎችን በሜንተርሺፕ ያበቃል፤ በቡድኑ ውስጥ አዎንታዊ ጉልበት ይፈጥራል።",
+              effective: [
+                "ለጀማሪ ባለሙያዎች ሙያዊ ምክርና ግብረመልስ በመስጠት አቅማቸውን ያሳድጋል።",
+                "በአስቸጋሪ ወቅቶች የቡድኑን ሞራል የሚያነሳሳ አዎንታዊ አመለካከት ያሳያል።"
+              ],
+              ineffective: [
+                "የሌሎችን ጥረት በማጣጣል የቡድኑን ሞራል ይጎዳል።"
+              ]
+            },
+            III: {
+              descriptor: "በተቋም ደረጃ የሙያዊ ማብቃትና የሥልጠና ፕሮግራሞችን ይቀርጻል፣ ይመራል።",
+              effective: [
+                "የባለሙያዎችን የክህሎት ክፍተት የሚሞሉ ሥርዓተ-ሥልጠናዎችን ያዘጋጃል።"
+              ],
+              ineffective: [
+                "የባለሙያዎችን አቅም ግንባታ እንደ ጊዜ ማባከን ይቆጥራል።"
+              ]
+            }
+          }
+        }
+      },
+      {
+        id: "c9",
+        number: 9,
+        cluster: "people",
+        sectionGroup: "ክፍል ሁለት",
+        name: "አካታችነትና ብዝሃነትን ማስተናገድ",
+        enName: "Inclusion & Managing Diversity",
+        families: ["ሥራ መሪ", "ፕሮፌሽናል", "ቴክኒሽያን"],
+        subCompetencies: ["ልዩነቶችን ማክበር", "እኩል ዕድል መስጠት", "አካታች የሥራ አካባቢ", "የአካል ጉዳተኞችና ሴቶች ተሳትፎ"],
+        definition: "በፆታ፣ በብሔር፣ በሃይማኖት፣ በቋንቋ፣ በአካል ጉዳትና በአመለካከት ያሉ ልዩነቶችን የማክበር፣ ሁሉንም ዜጎች በእኩልነት የማገልገልና አካታች የሥራ አካባቢ የመፍጠር ብቃት ነው።",
+        importance: "የኢትዮጵያን ብዝሃነት የሚያንጸባርቅ ፍትሐዊ፣ አካታችና ለሁሉም ዜጎች ምቹ የሆነ ሲቪል ሰርቪስ ለመገንባት ወሳኝ ነው።",
+        methods: ["360-ዲግሪ ግብረመልስ", "ቃለ-መጠይቅ", "የአገልግሎት አሰጣጥ ምልከታ"],
+        contexts: ["በሥራ ቦታ", "በምዘና ማዕከል"],
+        levels: {
+          leader: {
+            I: {
+              descriptor: "በቡድኑ ውስጥ ያሉ ሁሉንም ሠራተኞች ያለ አድልዎ በእኩልነት ያስተናግዳል፤ አካታች አሠራርን ይተገብራል።",
+              effective: [
+                "ለሴቶች፣ ለአካል ጉዳተኞችና ለሁሉም ሠራተኞች እኩል የማደግና የመሳተፍ ዕድል ይሰጣል።",
+                "በቡድኑ ውስጥ ማንኛውንም ዓይነት መድልዎ ወይም ዝቅ አድርጎ መመልከትን ይከላከላል።",
+                "የተለያዩ ሀሳቦችና ልምዶች በቡድኑ ውስጥ እንዲደመጡ ያበረታታል።"
+              ],
+              ineffective: [
+                "በቋንቋ፣ በፆታ ወይም በትውልድ አካባቢ ላይ የተመሠረተ አድልዎ ያሳያል።",
+                "የአካል ጉዳተኛ ሠራተኞችን ልዩ ፍላጎት ችላ ይላል።"
+              ]
+            },
+            II: {
+              descriptor: "በተቋም ደረጃ አካታች ፖሊሲዎችንና ምቹ የሥራ አካባቢን ይገነባል፤ አገልግሎቶች ለሁሉም ተደራሽ እንዲሆኑ ያደርጋል።",
+              effective: [
+                "የተቋሙ ሕንጻዎችና አገልግሎቶች ለአካል ጉዳተኞችና ለአረጋውያን ምቹ እንዲሆኑ ያደርጋል።",
+                "በአመራር እርከኖች ላይ የሴቶችንና የሁሉንም ማህበረሰቦች ተዋጽኦ ያሳድጋል።"
+              ],
+              ineffective: [
+                "አካታችነትን በቃል ብቻ እየተናገረ በተግባር ምንም ለውጥ አያመጣም።"
+              ]
+            },
+            III: {
+              descriptor: "በሀገር አቀፍ ደረጃ ብዝሃነትን እንደ ጥንካሬ የሚጠቀም አካታች የሲቪል ሰርቪስ ሥርዓት ይመራል።",
+              effective: [
+                "ሀገራዊ አንድነትንና ብዝሃነትን የሚያስተሳስሩ አካታች የሰው ሀብት ፖሊሲዎችን ይቀርጻል።",
+                "የተገለሉ የህብረተሰብ ክፍሎችን ተጠቃሚነት የሚያረጋግጡ ፕሮግራሞችን ይመራል።"
+              ],
+              ineffective: [
+                "የብዝሃነት አያያዝ ክፍተቶችን በወቅቱ ባለመፍታት ተቋማዊ አለመረጋጋት እንዲፈጠር ያደርጋል።"
+              ]
+            }
+          },
+          prof: {
+            I: {
+              descriptor: "ሁሉንም ተገልጋዮችና ባልደረቦች በእኩል አክብሮት ያገለግላል፤ ልዩነቶችን ያከብራል።",
+              effective: [
+                "ተገልጋዮችን ያለ ምንም ልዩነት በእኩል ትህትናና ፍጥነት ያገለግላል።",
+                "ከተለያየ ባህልና ቋንቋ ከመጡ ባልደረቦቹ ጋር ተግባብቶ ይሠራል።"
+              ],
+              ineffective: [
+                "ለተወሰኑ ሰዎች ቅድሚያ በመስጠት ሌሎችን ያጉላላል።",
+                "የሌሎችን ባህል፣ ቋንቋ ወይም እምነት የሚያንቋሽሽ ንግግር ይናገራል።"
+              ]
+            },
+            II: {
+              descriptor: "የሚያዘጋጃቸው ጥናቶች፣ ዕቅዶችና አገልግሎቶች የሁሉንም ዜጎች ፍላጎት ያካተቱ እንዲሆኑ ያደርጋል።",
+              effective: [
+                "በዕቅድ ዝግጅት ወቅት የሥርዓተ-ፆታና የአካል ጉዳተኞች ጉዳይ መካተቱን ያረጋግጣል።",
+                "በቡድን ውይይቶች ወቅት ዝምተኛ አባላት ሀሳባቸውን እንዲገልጹ ያበረታታል።"
+              ],
+              ineffective: [
+                "የተለያዩ የህብረተሰብ ክፍሎችን ልዩ ሁኔታ ሳያገናዝብ አንድ ወጥ አሠራር ብቻ ይቀርጻል።"
+              ]
+            },
+            III: {
+              descriptor: "አካታች ፖሊሲዎችንና ፕሮግራሞችን ይነድፋል፤ በተቋሙ ውስጥ የብዝሃነት አያያዝን ያማክራል።",
+              effective: [
+                "የአካታችነት መለኪያ መስፈርቶችን በማዘጋጀት የተቋሙን አፈጻጸም ይገመግማል።"
+              ],
+              ineffective: [
+                "የአካታችነት ጉዳዮችን እንደ ተጨማሪ ሸክም ይመለከታል።"
+              ]
+            }
+          }
+        }
+      },
+      {
+        id: "c10",
+        number: 10,
+        cluster: "people",
+        sectionGroup: "ክፍል ሁለት",
+        name: "ታማኝነትና ስነ-ምግባር",
+        enName: "Integrity & Ethics",
+        families: ["ሥራ መሪ", "ፕሮፌሽናል", "ቴክኒሽያን"],
+        subCompetencies: ["ሐቀኝነትና ታማኝነት", "ሙስናን መጸየፍ", "ሚስጥር ጠባቂነት", "ሕግና ደንብ ማክበር"],
+        definition: "የሲቪል ሰርቪስ ሥነ-ምግባር መርሆችን፣ ሕጎችንና ደንቦችን በጥብቅ የማክበር፣ ከሙስናና ብልሹ አሠራር የመራቅና ለሌሎች ተምሳሌት የመሆን ብቃት ነው።",
+        importance: "የመንግስት አገልግሎት በሕዝብ ዘንድ ያለውን አመኔታ ለመገንባትና የመልካም አስተዳደር መርሆችን ለማስፈን መሠረታዊ ነው።",
+        methods: ["የፕሮፋይል ፍተሻ", "360-ዲግሪ ግብረመልስ", "የሥነ-ምግባር ሁኔታዎች ምዘና", "ቃለ-መጠይቅ"],
+        contexts: ["በሥራ ቦታ", "በምዘና ማዕከል"],
+        levels: {
+          leader: {
+            I: {
+              descriptor: "በግል ባህርይው ታማኝና ሐቀኛ በመሆን ለቡድኑ አርአያ ይሆናል፤ የመንግስት ሀብትን በአግባቡ ይጠብቃል።",
+              effective: [
+                "በንግግሩና በተግባሩ አንድ በመሆን ለሠራተኞች ምሳሌ ይሆናል።",
+                "የመንግስትን ንብረት፣ ጊዜና ገንዘብ ለግል ጥቅም አያውልም።",
+                "ብልሹ አሠራሮችን ሲመለከት ሳይፈራ ያጋልጣል፣ እርምጃ ይወስዳል።"
+              ],
+              ineffective: [
+                "የተቋሙን መገልገያዎች ለግል ጉዳዩ ይጠቀማል።",
+                "የቅርብ ወዳጆቹንና ዘመዶቹን ያለ አግባብ ይጠቅማል።"
+              ]
+            },
+            II: {
+              descriptor: "በተቋሙ ውስጥ ጠንካራ የሥነ-ምግባርና የፀረ-ሙስና ሥርዓት ይገነባል፤ ግልጽነትን ያሰፍናል።",
+              effective: [
+                "የጥቅም ግጭት የሚፈጥሩ ሁኔታዎችን አስቀድሞ ይከላከላል።",
+                "ውሳኔዎቹ ሁሉ በሕግ፣ በመመሪያና በፍትሐዊነት ላይ የተመሠረቱ እንዲሆኑ ያደርጋል።"
+              ],
+              ineffective: [
+                "በሥሩ የሚፈጸሙ የሥነ-ምግባር ጥሰቶችን እያየ በዝምታ ያልፋል።"
+              ]
+            },
+            III: {
+              descriptor: "በሀገር አቀፍ ደረጃ የመንግስት አገልግሎት ሥነ-ምግባርና ታማኝነት ተምሳሌት ሆኖ ይመራል።",
+              effective: [
+                "ተቋማዊ የታማኝነት ባህልን የሚያጸኑ ጠንካራ የቁጥጥርና የተጠያቂነት ሥርዓቶችን ይዘረጋል።",
+                "በከፍተኛ ውሳኔዎች ላይ ከማንኛውም ያልተገባ ተጽዕኖ ነጻ ሆኖ ሕዝባዊ ጥቅምን ያስቀድማል።"
+              ],
+              ineffective: [
+                "የግል ወይም የቡድን ጥቅምን ከሕዝብ ጥቅም ያስቀድማል።"
+              ]
+            }
+          },
+          prof: {
+            I: {
+              descriptor: "የተቋሙን ሕግና ደንብ ያከብራል፤ የተገልጋዮችንና የተቋሙን ሚስጥር ይጠብቃል።",
+              effective: [
+                "አገልግሎት ለመስጠት ምንም ዓይነት መደለያ ወይም ያልተገባ ጥቅም አይቀበልም።",
+                "የሥራ ሰዓትንና የተቋሙን ንብረት በታማኝነት ይጠብቃል።",
+                "የተቋሙን ሚስጥራዊ መረጃዎች ለሦስተኛ ወገን አሳልፎ አይሰጥም።"
+              ],
+              ineffective: [
+                "ጉዳይ ለማስፈጸም እጅ መንሻ ይጠይቃል ወይም አገልግሎት ያጓትታል።",
+                "የተቋሙን ሚስጥራዊ ሰነዶች በግዴለሽነት ያባክናል።"
+              ]
+            },
+            II: {
+              descriptor: "በሙያዊ ሥራው ከፍተኛ የሥነ-ምግባር ደረጃን ይጠብቃል፤ ሌሎችን በመልካም ሥነ-ምግባር ይመክራል።",
+              effective: [
+                "የጥናት፣ የግዥ ወይም የምዘና ውጤቶችን ያለ አንዳች አድልዎ በሐቀኝነት ያቀርባል።",
+                "የሙያ ሥነ-ምግባር መርሆችን ለጀማሪ ባለሙያዎች ያስተምራል።"
+              ],
+              ineffective: [
+                "በጫና ምክንያት ትክክለኛ ያልሆነ ሙያዊ ምስክርነት ወይም ሪፖርት ይሰጣል።"
+              ]
+            },
+            III: {
+              descriptor: "በዘርፉ ውስጥ የሙያዊ ታማኝነትና የሥነ-ምግባር መመዘኛዎችን ያዘጋጃል፤ አርአያ ይሆናል።",
+              effective: [
+                "ከፍተኛ ሀገራዊ ፋይዳ ባላቸው ውሳኔዎች ላይ የማይናወጥ ሙያዊ ሐቀኝነት ያሳያል።"
+              ],
+              ineffective: [
+                "የጥቅም ግጭት ሲኖር ራሱን ከውሳኔ አያገልም።"
+              ]
+            }
+          }
+        }
+      },
+      {
+        id: "c11",
+        number: 11,
+        cluster: "results",
+        sectionGroup: "ክፍል ሶስት",
+        name: "ውጤት ተኮርነት",
+        enName: "Results Orientation",
+        families: ["ሥራ መሪ", "ፕሮፌሽናል", "ቴክኒሽያን"],
+        subCompetencies: ["ግብን ማሳካት", "የጊዜ አጠቃቀምና ቀነ-ገደብ", "ተግዳሮቶችን ተቋቁሞ መሥራት", "ውጤትን መለካት"],
+        definition: "የተቀመጡ ዕቅዶችንና ግቦችን በተቀመጠላቸው ጊዜና ጥራት ለማሳካት በቁርጠኝነት የመሥራት፣ መሰናክሎችን የማለፍና ተጨባጭ ውጤት የማስመዝገብ ብቃት ነው።",
+        importance: "በሂደት ወይም በስብሰባ ብቻ ከመወሰን ይልቅ በተጨባጭ የአገልግሎትና የልማት ውጤት ላይ ለማተኮር ያስችላል።",
+        methods: ["የሥራ ውጤት ምዘና (KPI)", "የፕሮፋይል ፍተሻ", "ቃለ-መጠይቅ"],
+        contexts: ["በሥራ ቦታ", "በምዘና ማዕከል"],
+        levels: {
+          leader: {
+            I: {
+              descriptor: "የቡድኑን ዕቅዶች በጊዜና በጥራት ያስፈጽማል፤ ቀነ-ገደቦችን ያስከብራል፣ ተጨባጭ ውጤት ያመጣል።",
+              effective: [
+                "ለቡድኑ ግልጽ የውጤት ዒላማዎችንና የጊዜ ገደቦችን ያስቀምጣል።",
+                "የአፈጻጸም መጓተት ሲታይ ፈጣን ማስተካከያ ወስዶ ዕቅዱን ያሳካል።"
+              ],
+              ineffective: [
+                "ብዙ ሪፖርት በመጻፍ ብቻ ውጤት እንደመጣ አድርጎ ይቆጥራል።",
+                "ሥራዎችን እስከ መጨረሻው ሰዓት በማቆየት መዘግየት ይፈጥራል።"
+              ]
+            },
+            II: {
+              descriptor: "በተቋም ደረጃ ከፍተኛ ተጽዕኖ የሚፈጥሩ ፕሮግራሞችን ይመራል፤ ተቋማዊ ዕቅዶችን በላቀ ውጤት ያሳካል።",
+              effective: [
+                "የተቋሙን ስትራቴጂያዊ ግቦች ወደ ተጨባጭ ዓመታዊና ወቅታዊ ውጤቶች ይለውጣል።",
+                "በተለያዩ የሥራ ክፍሎች መካከል ያለውን አፈጻጸም በመከታተል ዒላማውን ያሳካል።"
+              ],
+              ineffective: [
+                "ውጤት የማያመጡ ነባር ፕሮግራሞችን በመቀጠል የተቋሙን ኃይል ያባክናል።"
+              ]
+            },
+            III: {
+              descriptor: "በሀገር አቀፍ ደረጃ ኢኮኖሚያዊና ማህበራዊ ትራንስፎርሜሽን የሚያመጡ ውጤቶችን ያስመዘግባል።",
+              effective: [
+                "የዘርፉ ፖሊሲዎች በዜጎች ኑሮ ላይ ተጨባጭ መሻሻል ማምጣታቸውን ያረጋግጣል።"
+              ],
+              ineffective: [
+                "በመዋቅርና በስብሰባ ብቻ ተጠምዶ ሀገራዊ ውጤት ያጣል።"
+              ]
+            }
+          },
+          prof: {
+            I: {
+              descriptor: "የተሰጡትን ተግባራት በዕቅድና በቀነ-ገደብ ያከናውናል፤ ተጨባጭ ሙያዊ ውጤት ያስረክባል።",
+              effective: [
+                "ቅድሚያ የሚሰጣቸውን ሥራዎች ለይቶ በተቀመጠው ቀነ-ገደብ ያጠናቅቃል።",
+                "መሰናክሎች ሲያጋጥሙ አማራጭ ዘዴ በመጠቀም ውጤት ለማምጣት ይጥራል።"
+              ],
+              ineffective: [
+                "ሥራዎችን በማዘግየት ቀነ-ገደቦችን ያሳልፋል።",
+                "ሥራውን መሥራቱን እንጂ ውጤቱ ምን ለውጥ እንዳመጣ አያስብም።"
+              ]
+            },
+            II: {
+              descriptor: "ውስብስብ ፕሮጀክቶችንና ጥናቶችን በታቀደላቸው ጊዜና ውጤት ያጠናቅቃል።",
+              effective: [
+                "የፕሮጀክት ዕቅዶችን በምዕራፍ በመከፋፈል የተቀመጠውን ውጤት በጥራት ያስመዘግባል።"
+              ],
+              ineffective: [
+                "የጊዜና የውጤት ግምቱ ትክክል ባለመሆኑ ሥራዎች ይጓተታሉል።"
+              ]
+            },
+            III: {
+              descriptor: "በተቋምና በዘርፍ ደረጃ ከፍተኛ ውጤት የሚያስመዘግቡ ፕሮግራሞችን ይመራል።",
+              effective: [
+                "ከፍተኛ ሀገራዊ ፋይዳ ያላቸውን ፕሮግራሞች በተቀመጠላቸው ጊዜና ውጤት ያሳካል።"
+              ],
+              ineffective: [
+                "የውጤት መጓደል ሲከሰት በቂ ትኩረት አይሰጥም።"
+              ]
+            }
+          }
+        }
+      },
+      {
+        id: "c12",
+        number: 12,
+        cluster: "results",
+        sectionGroup: "ክፍል ሶስት",
+        name: "አገልጋይነትና ለተገልጋይ ማተኮር",
+        enName: "Service Orientation & Customer Focus",
+        families: ["ሥራ መሪ", "ፕሮፌሽናል", "ቴክኒሽያን"],
+        subCompetencies: ["ተገልጋይ ተኮርነት", "ቅልጥፍናና ትህትና", "የተገልጋይ እርካታ ክትትል", "የአገልግሎት ስታንዳርድ ማክበር"],
+        definition: "ዜጎችንና ውስጣዊ ተገልጋዮችን በትህትና፣ በቅንነት፣ በፍጥነትና በጥራት የማገልገል፣ ፍላጎታቸውን የመረዳትና እርካታቸውን የማረጋገጥ ብቃት ነው።",
+        importance: "የሲቪል ሰርቪሱ ዋነኛ ህልውና ሕዝብን ማገልገል በመሆኑ የዜጎችን እርካታና በመንግስት ላይ ያላቸውን እምነት ለማሳደግ መሠረታዊ ነው።",
+        methods: ["የተገልጋይ እርካታ ምዘና", "የአካል ምልከታ", "360-ዲግሪ ግብረመልስ", "ቃለ-መጠይቅ"],
+        contexts: ["በሥራ ቦታ", "በምዘና ማዕከል"],
+        levels: {
+          leader: {
+            I: {
+              descriptor: "የሥራ ክፍሉ አገልግሎቶች በተቀመጠው ስታንዳርድ መሠረት በፍጥነትና በጥራት መሰጠታቸውን ይቆጣጠራል።",
+              effective: [
+                "የተገልጋዮችን ቅሬታ በፍጥነት በመስማት ተገቢውን መፍትሔ ይሰጣል።",
+                "ሠራተኞች ተገልጋዮችን በአክብሮት እንዲያስተናግዱ በቅርበት ይከታተላል።",
+                "የአገልግሎት አሰጣጥ ስታንዳርዶች በግልጽ እንዲታዩና እንዲተገበሩ ያደርጋል።"
+              ],
+              ineffective: [
+                "ተገልጋዮች ሲጉላሉ እያየ ቸል ይላል።",
+                "የአገልግሎት መዘግየት ሲፈጠር ኃላፊነት ከመውሰድ ይልቅ ሰበብ ያቀርባል።"
+              ]
+            },
+            II: {
+              descriptor: "በተቋም ደረጃ ተገልጋይ ተኮር የአገልግሎት አሰጣጥ ሥርዓት ይገነባል፤ የተገልጋይ እርካታ ጥናቶችን ይጠቀማል።",
+              effective: [
+                "የተገልጋዮችን እንግልት የሚቀንሱ የአንድ-መስኮት አገልግሎቶችን ያደራጃል።",
+                "በየጊዜው የተገልጋይ እርካታ ዳሰሳ በማካሄድ የአገልግሎት ማሻሻያ ያደርጋል።"
+              ],
+              ineffective: [
+                "የቢሮክራሲ ሂደቶችን ከተገልጋዩ ምቾትና ፍላጎት በላይ ያስቀድማል።"
+              ]
+            },
+            III: {
+              descriptor: "በሀገር አቀፍ ደረጃ ዘመናዊ፣ ተደራሽና ዜጋ ተኮር የመንግስት አገልግሎት ሪፎርም ይመራል።",
+              effective: [
+                "የዜጎችን ሕይወት የሚያቀሉ ሀገራዊ የአገልግሎት አሰጣጥ ደረጃዎችን ይቀርጻል።",
+                "በመላው ዘርፉ የአገልጋይነት መንፈስ እንዲሰርጽ ያደርጋል።"
+              ],
+              ineffective: [
+                "የሕዝብን የመልካም አስተዳደር ጥያቄዎች በወቅቱ አይመልስም።"
+              ]
+            }
+          },
+          prof: {
+            I: {
+              descriptor: "ተገልጋዮችን በፈገግታ፣ በትህትናና በፍጥነት ያገለግላል፤ የተቀመጠውን የአገልግሎት ጊዜ ያከብራል።",
+              effective: [
+                "ተገልጋዮች ሲመጡ ሥራውን አቋርጦ በአክብሮት ያስተናግዳል።",
+                "ጉዳያቸውን በተቀመጠው ስታንዳርድ ጊዜ ውስጥ ያጠናቅቃል።",
+                "አገልግሎቱ የማይፈጸም ከሆነ ምክንያቱን በግልጽና በትህትና ያስረዳል።"
+              ],
+              ineffective: [
+                "ተገልጋዮችን ሳያናግር ረጅም ጊዜ ያቆማል ወይም «ነገ ና» በማለት ያመላልሳል።",
+                "በተገልጋዮች ላይ ፊት ያጠቁራል ወይም በቁጣ ይናገራል።"
+              ]
+            },
+            II: {
+              descriptor: "ውስብስብ የተገልጋይ ጥያቄዎችን ይፈታል፤ የአገልግሎት አሰጣጥ ማሻሻያ ሀሳቦችን ያቀርባል።",
+              effective: [
+                "ተደጋጋሚ የተገልጋይ ቅሬታ የሚነሳባቸውን ሂደቶች ለይቶ የመፍትሔ ሀሳብ ያቀርባል።",
+                "ከተገልጋዮች የሚሰጡ አስተያየቶችን በመሰብሰብ ሥራውን ያሻሽላል።"
+              ],
+              ineffective: [
+                "ደንብና መመሪያን እንደ መሰናክል በመጠቀም ተገልጋይን ይጎዳል።"
+              ]
+            },
+            III: {
+              descriptor: "በተቋም ደረጃ የአገልግሎት አሰጣጥ ስታንዳርዶችንና የተገልጋይ እርካታ መለኪያዎችን ይነድፋል።",
+              effective: [
+                "ዓለም አቀፍ ደረጃውን የጠበቀ የአገልግሎት አሰጣጥ ሞዴል ለተቋሙ ያዘጋጃል።"
+              ],
+              ineffective: [
+                "ከተገልጋዩ ተጨባጭ ችግር የራቀ አሠራር ይቀርጻል።"
+              ]
+            }
+          }
+        }
+      },
+      {
+        id: "c13",
+        number: 13,
+        cluster: "results",
+        sectionGroup: "ክፍል ሶስት",
+        name: "ተጠያቂነት",
+        enName: "Accountability",
+        families: ["ሥራ መሪ", "ፕሮፌሽናል", "ቴክኒሽያን"],
+        subCompetencies: ["ተጠያቂነትን መቀበል", "ቃልን ማክበር", "ውሳኔ መስጠት", "ግልጽነት"],
+        definition: "የተሰጠውን ተግባርና ኃላፊነት በባለቤትነት ስሜት የመፈጸም፣ ለሚያስገኘው ውጤትም ሆነ ለሚፈጠሩ ስህተቶች ተጠያቂነትን የመቀበል ብቃት ነው።",
+        importance: "ሰበብ ማቅረብንና ኃላፊነትን ወደ ሌላ መግፋትን በማስቀረት ተጠያቂነት ያለው የመንግስት አስተዳደር ለመገንባት ወሳኝ ነው።",
+        methods: ["360-ዲግሪ ግብረመልስ", "የአፈጻጸም ግምገማ", "ቃለ-መጠይቅ"],
+        contexts: ["በሥራ ቦታ", "በምዘና ማዕከል"],
+        levels: {
+          leader: {
+            I: {
+              descriptor: "ለቡድኑ አፈጻጸም ሙሉ ኃላፊነት ይወስዳል፤ በሥልጣን ክልሉ ውስጥ ወቅታዊ ውሳኔዎችን ይሰጣል።",
+              effective: [
+                "በቡድኑ ውስጥ ስህተት ሲፈጠር ሠራተኞችን ከመወንጀል ይልቅ እንደ መሪ ኃላፊነት ይወስዳል።",
+                "ውሳኔዎችን ሳያንጠለጥል በወቅቱ ይሰጣል።",
+                "ለገባቸው ቃሎችና ዕቅዶች ተጠያቂ ሆኖ ይፈጽማል።"
+              ],
+              ineffective: [
+                "ችግር ሲፈጠር ሁልጊዜ የበታች ሠራተኞችን ወይም ሌሎች ክፍሎችን ተጠያቂ ያደርጋል።",
+                "ውሳኔ መስጠት በመፍራት ጉዳዮችን ወደ ላይኛው አመራር ይገፋል።"
+              ]
+            },
+            II: {
+              descriptor: "በተቋም ደረጃ ግልጽ የተጠያቂነት ሥርዓት ይዘረጋል፤ ለተቋሙ ውጤቶችና ሀብት ሙሉ ተጠያቂነትን ይወስዳል።",
+              effective: [
+                "ለእያንዳንዱ የሥራ ክፍል ግልጽ የኃላፊነትና የተጠያቂነት ወሰን ያስቀምጣል።",
+                "የተቋሙን አፈጻጸም ለሕዝብና ለሚመለከታቸው አካላት በግልጽ ያቀርባል።"
+              ],
+              ineffective: [
+                "የተቋሙን ድክመቶች ለመሸፈን የተጋነነ ወይም የተሳሳተ ሪፖርት ያቀርባል።"
+              ]
+            },
+            III: {
+              descriptor: "በሀገር አቀፍ ደረጃ የሕዝብ አመኔታንና ተጠያቂነትን የሚያረጋግጥ ከፍተኛ የመንግስት አመራር ይሰጣል።",
+              effective: [
+                "ለዘርፉ ስኬትም ሆነ ውድቀት በሕዝብና በመንግስት ፊት ሙሉ ተጠያቂነትን ይወስዳል።"
+              ],
+              ineffective: [
+                "መዋቅራዊ ውድቀቶችን በውጫዊ ምክንያቶች ብቻ ያሳብባል።"
+              ]
+            }
+          },
+          prof: {
+            I: {
+              descriptor: "የተሰጠውን ሥራ በባለቤትነት ይሠራል፤ ስህተት ሲሠራ አምኖ በመቀበል ያስተካክላል።",
+              effective: [
+                "ሥራውን ያለ ተቆጣጣሪ ጉትጎታ በራሱ ተነሳሽነት ይፈጽማል።",
+                "ስህተት ሲፈጠር ሰበብ ሳይደረድር አምኖ ይቀበላል፣ በፍጥነት ያርማል።",
+                "ቃል የገባውን ሥራ በታማኝነት ያጠናቅቃል።"
+              ],
+              ineffective: [
+                "ስህተቱን ለመደበቅ ይሞክራል ወይም በሌሎች ላይ ያሳብባል።",
+                "«የእኔ ሥራ አይደለም» በማለት ኃላፊነትን ይሸሻል።"
+              ]
+            },
+            II: {
+              descriptor: "የፕሮጀክቶችንና የጥናቶችን ጥራትና ውጤት በሙሉ ኃላፊነት ይመራል።",
+              effective: [
+                "ለሚሰጣቸው ሙያዊ ምክረ-ሀሳቦች ሙሉ ኃላፊነት ይወስዳል።",
+                "የቡድን ፕሮጀክቶች ውጤታማ እንዲሆኑ የራሱን ድርሻ በላቀ ደረጃ ይወጣል።"
+              ],
+              ineffective: [
+                "አስቸጋሪ ኃላፊነቶችን ከመውሰድ ይቆጠባል።"
+              ]
+            },
+            III: {
+              descriptor: "ከፍተኛ ሀገራዊ ፋይዳ ላላቸው ሙያዊ ውሳኔዎችና ሰነዶች ሙሉ ተጠያቂነትን ይወስዳል።",
+              effective: [
+                "በዘርፉ ውስጥ የሙያዊ ተጠያቂነት ደረጃዎች እንዲከበሩ ያደርጋል።"
+              ],
+              ineffective: [
+                "ሙያዊ አቋሙን በግልጽ ከመያዝ ይልቅ ያሻማል።"
+              ]
+            }
+          }
+        }
+      },
+      {
+        id: "c14",
+        number: 14,
+        cluster: "results",
+        sectionGroup: "ክፍል አራት",
+        name: "የሀብት አጠቃቀም ብቃት",
+        enName: "Resource Management Efficiency",
+        families: ["ሥራ መሪ", "ፕሮፌሽናል", "ቴክኒሽያን"],
+        subCompetencies: ["በጀትን በቁጠባ መጠቀም", "ንብረትና ቁሳቁስ መንከባከብ", "የጊዜና የሰው ኃይል ቆጣቢነት", "ብክነትን ማስወገድ"],
+        definition: "የመንግስትን በጀት፣ የሰው ኃይል፣ ጊዜና ቁሳዊ ሀብት ያለ ብክነት፣ በቁጠባና ለተገቢው ዓላማ በማዋል ከፍተኛ ውጤት የማስመዝገብ ብቃት ነው።",
+        importance: "የሕዝብ ሀብት ውሱን በመሆኑ በቁጠባና በብቃት ጥቅም ላይ እንዲውል በማድረግ ዘላቂ ልማትና አገልግሎት ለማረጋገጥ ያስችላል።",
+        methods: ["የበጀትና የሀብት አጠቃቀም ሪፖርት ግምገማ", "የፕሮፋይል ፍተሻ", "ቃለ-መጠይቅ"],
+        contexts: ["በሥራ ቦታ"],
+        levels: {
+          leader: {
+            I: {
+              descriptor: "የሥራ ክፍሉን በጀት፣ ቁሳቁስና የሰው ኃይል በቁጠባና በዕቅድ ያስተዳድራል፤ ብክነትን ይከላከላል።",
+              effective: [
+                "በጀትን ለተፈቀደለት ዓላማና በቅልጥፍና ጥቅም ላይ መዋሉን ይከታተላል።",
+                "አላስፈላጊ ወጪዎችንና የንብረት ብክነትን በመቀነስ ለቅድሚያ ሥራዎች ያውላል።"
+              ],
+              ineffective: [
+                "የበጀት ወይም የንብረት ብክነት ሲከሰት ሳይቆጣጠር ይተዋል።",
+                "ወጪ ቆጣቢነትን ሳያገናዝብ አላስፈላጊ ወጪ ያወጣል።"
+              ]
+            },
+            II: {
+              descriptor: "በተቋም ደረጃ የሀብት ድልድልን ከስትራቴጂያዊ ቅድሚያዎች ጋር ያጣጥማል፤ የቁጠባ ባህል ያሰፍናል።",
+              effective: [
+                "የተቋሙን ሀብት ከፍተኛ ውጤት በሚያስገኙ ፕሮግራሞች ላይ በፍትሐዊነትና በብቃት ይመድባል።",
+                "የሀብት አጠቃቀም ቁጥጥርና ኦዲት ግኝቶችን መሠረት በማድረግ ማስተካከያ ይወስዳል።"
+              ],
+              ineffective: [
+                "የሀብት እጥረትን ምክንያት በማድረግ ያሉትን ሀብቶች በብቃት ማቀናጀት ይሳነዋል።"
+              ]
+            },
+            III: {
+              descriptor: "በሀገር አቀፍና በዘርፍ ደረጃ የሕዝብ ሀብትን በብቃትና በቁጠባ የሚያስተዳድር ሥርዓት ይመራል።",
+              effective: [
+                "የዘርፉን በጀትና ሀብት ለሀገራዊ ቅድሚያ ግቦች በከፍተኛ ቅልጥፍና ያውላል።"
+              ],
+              ineffective: [
+                "የሀብት ብክነትን የሚከላከሉ ሥርዓታዊ እርምጃዎችን በወቅቱ አይወስድም።"
+              ]
+            }
+          },
+          prof: {
+            I: {
+              descriptor: "የቢሮ ቁሳቁሶችን፣ መሣሪያዎችንና ጊዜን በቁጠባ ይጠቀማል፤ ብክነትን ያስወግዳል።",
+              effective: [
+                "የወረቀት፣ የኤሌክትሪክ፣ የንብረትና የሥራ ሰዓት ብክነት እንዳይኖር ይጠነቀቃል።",
+                "የተሰጡ የሥራ መሣሪያዎችንና ንብረቶችን በጥንቃቄ ይጠብቃል።"
+              ],
+              ineffective: [
+                "የተቋሙን ንብረትና ቁሳቁስ በግዴለሽነት ያባክናል ወይም ያበላሻል።"
+              ]
+            },
+            II: {
+              descriptor: "በፕሮጀክትና በጥናት ሥራዎች ወቅት ወጪ ቆጣቢና ሀብትን በብቃት የሚጠቀሙ አማራጮችን ያቀርባል።",
+              effective: [
+                "የፕሮጀክት ወጪን የሚቀንሱና ውጤታማነትን የሚጨምሩ የአሠራር አማራጮችን ያዘጋጃል።"
+              ],
+              ineffective: [
+                "የሀብትና የወጪ አጠቃቀምን ሳያጤን ዕቅድ ወይም ምክረ-ሀሳብ ያቀርባል።"
+              ]
+            },
+            III: {
+              descriptor: "በተቋም ደረጃ የሀብት ቆጣቢነትና የብቃት መለኪያ ሥርዓቶችን በመቅረጽ ያማክራል።",
+              effective: [
+                "የተቋሙን ሀብት በአነስተኛ ወጪ ከፍተኛ ውጤት የሚያስገኝበትን ሞዴል ያቀርባል።"
+              ],
+              ineffective: [
+                "የሀብት ብክነት ማስረጃዎችን ችላ ይላል።"
+              ]
+            }
+          }
+        }
+      },
+      {
+        id: "c15",
+        number: 15,
+        cluster: "results",
+        sectionGroup: "ክፍል አራት",
+        name: "ጥራትን ማረጋገጥና ቀጣይ መሻሻል",
+        enName: "Quality Assurance & Continuous Improvement",
+        families: ["ሥራ መሪ", "ፕሮፌሽናል"],
+        subCompetencies: ["የጥራት ስታንዳርድ ማረጋገጥ", "ስህተቶችን መቀነስ", "ቀጣይነት ያለው ማሻሻል (Kaizen)", "ግብረመልስን መጠቀም"],
+        definition: "የሚሰጡ አገልግሎቶችና ውጤቶች የተቀመጠውን የጥራት ደረጃ እንዲያሟሉ የማረጋገጥ፣ የአሠራር ስህተቶችን የመቀነስና በየጊዜው ቀጣይነት ያለው ማሻሻል የማድረግ ብቃት ነው።",
+        importance: "የተቋሙን አገልግሎት ደረጃ በቀጣይነት በማሳደግ የተገልጋዮችን እርካታና ተቋማዊ ተወዳዳሪነት ለማቆየት ወሳኝ ነው።",
+        methods: ["የጥራት ቁጥጥርና አፈጻጸም ግምገማ", "ቃለ-መጠይቅ", "የፕሮፋይል ፍተሻ"],
+        contexts: ["በሥራ ቦታ", "በምዘና ማዕከል"],
+        levels: {
+          leader: {
+            I: {
+              descriptor: "የሥራ ክፍሉ ውጤቶች የጥራት ደረጃቸውን የጠበቁ መሆናቸውን ያረጋግጣል፤ የማሻሻያ እርምጃዎችን ይወስዳል።",
+              effective: [
+                "የሚወጡ ሰነዶችና አገልግሎቶች ከመተላለፋቸው በፊት የጥራት ደረጃቸውን ያረጋግጣል።",
+                "ከግብረመልስና ከክትትል የተገኙ ክፍተቶችን በመጠቀም ቀጣይነት ያለው መሻሻል ያደርጋል።"
+              ],
+              ineffective: [
+                "የጥራት ጉድለት እያለ «በጊዜ ይጠናቀቃል» በማለት ደረጃውን ያላሟላ ሥራ ያሳልፋል።",
+                "ባለፈው ስህተት ሳይማር ተመሳሳይ ችግር እንዲደገም ያደርጋል።"
+              ]
+            },
+            II: {
+              descriptor: "በተቋም ደረጃ የጥራት ማረጋገጫና ቀጣይነት ያለው ማሻሻል ሥርዓቶችን ይዘረጋል፣ ይከታተላል።",
+              effective: [
+                "ለአገልግሎትና ለምርት ጥራት ግልጽ መለኪያዎችንና የቁጥጥር ሥርዓቶችን ያቋቁማል።",
+                "በተቋሙ ውስጥ የቀጣይ መሻሻል (Continuous Improvement) ባህል እንዲሰርጽ ይመራል።"
+              ],
+              ineffective: [
+                "የጥራት ቁጥጥር ሥርዓት ሳይኖር በስፋት ላይ ብቻ ያተኩራል።"
+              ]
+            },
+            III: {
+              descriptor: "በሀገር አቀፍና በዘርፍ ደረጃ ከፍተኛ የጥራት ስታንዳርድና የቀጣይ መሻሻል ባህል ያሰፍናል።",
+              effective: [
+                "የዘርፉን አገልግሎት ጥራት ወደ ከፍተኛ ደረጃ የሚያሸጋግሩ የጥራት ማዕቀፎችን ይመራል።"
+              ],
+              ineffective: [
+                "የጥራት መጓደል ሲከሰት ሥርዓታዊ ማሻሻያ አያደርግም።"
+              ]
+            }
+          },
+          prof: {
+            I: {
+              descriptor: "የሚያከናውናቸውን ሥራዎች ጥራት በራሱ ይፈትሻል፤ ከግብረመልስ በመማር ያሻሽላል።",
+              effective: [
+                "ሥራውን ከማስረከቡ በፊት ጥራቱንና ትክክለኛነቱን ደግሞ ያረጋግጣል።",
+                "የተሰጠውን አስተያየትና ግብረመልስ ተጠቅሞ ቀጣይ ሥራውን ያሻሽላል።"
+              ],
+              ineffective: [
+                "«ይድረስ ይድረስ» በሚል አስተሳሰብ ስህተት የበዛበት ሥራ ያቀርባል።"
+              ]
+            },
+            II: {
+              descriptor: "የአሠራር ሂደቶችን ጥራት የሚገመግምና ቀጣይነት ያለው ማሻሻያ የሚያመጣ ሙያዊ ድጋፍ ይሰጣል።",
+              effective: [
+                "የጥራት ክፍተቶችን በመለየት የአሠራር ማሻሻያ መመሪያዎችን ወይም ቼክሊስቶችን ያዘጋጃል።"
+              ],
+              ineffective: [
+                "የጥራት መጓደልን ቢያይም የማሻሻያ ሀሳብ አያቀርብም።"
+              ]
+            },
+            III: {
+              descriptor: "በተቋምና በዘርፍ ደረጃ የጥራት አስተዳደርና ቀጣይ መሻሻል ሥርዓቶችን ይነድፋል።",
+              effective: [
+                "የተቋሙን የአገልግሎት ጥራት በዘላቂነት የሚያሳድጉ የጥራት ማረጋገጫ ሞዴሎችን ይቀርጻል።"
+              ],
+              ineffective: [
+                "የጥራት መጓደል ሲከሰት ሙያዊ ኃላፊነት አይወስድም።"
+              ]
+            }
+          }
+        }
+      }
+    ];
+
+    const SECTIONS_ACCORDION = [
+      { id: "intro", title: "መግቢያ ገጾች", subtitle: "3 ምዕራፎች" },
+      { id: "part1", title: "ክፍል አንድ", subtitle: "4 ብቃቶች • ሥራ (Work)" },
+      { id: "part2", title: "ክፍል ሁለት", subtitle: "6 ብቃቶች • ሰው (People)" },
+      { id: "part3", title: "ክፍል ሶስት", subtitle: "3 ብቃቶች • ውጤት (Results)" },
+      { id: "part4", title: "ክፍል አራት", subtitle: "2 ብቃቶች • ጥራትና ሀብት" }
+    ];
+
+    const ASSESSMENT_PRINCIPLES = [
+      { num: 1, title: "ግልጽነት (Transparency)", desc: "የምዘናው ዓላማ፣ መስፈርቶች፣ ሂደቶችና ውጤቶች ለተመዛኞችና ለሚመለከታቸው አካላት ሁሉ በቅድሚያ በግልጽ የሚታወቁ መሆን አለባቸው።" },
+      { num: 2, title: "ገቢራዊነት (Practicality)", desc: "የምዘና ዘዴዎች ከተቋሙ ነባራዊ ሁኔታ፣ ከጊዜ፣ ከበጀትና ከሰው ሀብት አቅም ጋር የተጣጣሙና በተግባር ሊፈጸሙ የሚችሉ መሆን ይኖርባቸዋል።" },
+      { num: 3, title: "አስተማማኝነት (Reliability)", desc: "ምዘናው በተለያዩ ጊዜያትና በተለያዩ መዛኞች ቢካሄድም ተመሳሳይና ወጥ የሆነ ትክክለኛ ውጤት የሚሰጥ መሆን አለበት።" },
+      { num: 4, title: "ትክክለኝነት (Validity)", desc: "የምዘና መሣሪያዎቹ በትክክል ሊለካ የታሰበውን ባህርያዊ ብቃትና ከሥራው ጋር ቀጥተኛ ግንኙነት ያላቸውን ባህርያት ብቻ የሚለኩ መሆን አለባቸው።" },
+      { num: 5, title: "ሁሉአቀፍነት (Comprehensiveness / Inclusiveness)", desc: "ምዘናው የሁሉንም ሠራተኞች ብዝሃነት፣ ሥርዓተ-ፆታና አካል ጉዳተኝነት ያገናዘበና ሁሉንም ተገቢ ባህርያት የሚዳስስ መሆን አለበት።" },
+      { num: 6, title: "ተተግባሪነት (Applicability)", desc: "የምዘናው ውጤት በወረቀት ላይ ብቻ ሳይቀር ለምልመላ፣ ለሥልጠና፣ ለዕድገትና ለአፈጻጸም ማሻሻያ በቀጥታ ጥቅም ላይ የሚውል መሆን አለበት።" },
+      { num: 7, title: "ሚዛናዊነት (Fairness & Objectivity)", desc: "ምዘናው ከግላዊ አድልዎ፣ ከወገንተኝነትና ከስሜታዊነት የጸዳ፣ በተጨባጭ ባህርያዊ ማስረጃዎች ላይ ብቻ የተመሠረተ መሆን ይኖርበታል።" },
+      { num: 8, title: "ከአንድ በላይ የመለኪያ ዘዴ መጠቀም (Multi-Method Approach)", desc: "የአንድን ሰው ባህርያዊ ብቃት በትክክል ለመመዘን በአንድ ዘዴ ብቻ ሳይወሰኑ የተለያዩ የመለኪያ ዘዴዎችን አቀናጅቶ መጠቀም ያስፈልጋል።" }
+    ];
+
+    const HR_INTEGRATION = [
+      { area: "ምልመላና መረጣ (Recruitment & Selection)", icon: "🎯", desc: "ለሥራ መደቡ የሚፈለገውን ትክክለኛ ባህርያዊ ብቃት ያላቸውን ዕጩዎች በተዋቀረ ቃለ-መጠይቅና በምዘና ማዕከል በመለየት ብቁ የሰው ኃይል ወደ ሲቪል ሰርቪስ እንዲቀላቀል ያደርጋል።" },
+      { area: "ስልጠናና ትምህርት (Training & Development)", icon: "🎓", desc: "በባህርያዊ ብቃት ምዘና የሚለዩ የብቃት ክፍተቶችን መሠረት በማድረግ ለእያንዳንዱ ሠራተኛና አመራር ዒላማ ያደረገ የአቅም ግንባታ ስልጠና ይሰጣል።" },
+      { area: "የአፈፃፀም አመራር (Performance Management)", icon: "📈", desc: "ሠራተኞች «ምን አከናወኑ» ከሚለው ባሻገር «እንዴት አከናወኑት» የሚለውን በመመዘን የተሟላና ፍትሐዊ የሥራ አፈጻጸም ምዘና ያረጋግጣል።" },
+      { area: "ዕውቅና እና ሽልማት (Recognition & Reward)", icon: "🏆", desc: "የላቀ ባህርያዊ ብቃትና የአገልጋይነት ተምሳሌትነት የሚያሳዩ ሠራተኞችንና አመራሮችን በመለየት ለደረጃ እድገት፣ ለሽልማትና ለተተኪ አመራርነት ብቁ ያደርጋል።" }
+    ];
+
+    const GLOSSARY_TERMS = [
+      { term: "አዋጅ", def: "የፌዴራል መንግሥት ሠራተኞች አዋጅ ቁጥር 1064/2010 ወይም በሥራ ላይ ያለው የመንግስት ሠራተኞች አዋጅ ማለት ነው።" },
+      { term: "ኮሚሽን", def: "የኢትዮጵያ ፌደራል ሲቪል ሰርቪስ ኮሚሽን ማለት ነው።" },
+      { term: "የመንግሥት መሥሪያ ቤት", def: "ራሱን ችሎ በአዋጅ ወይም በደንብ የተቋቋመና በሙሉ ወይም በከፊል ከመንግሥት በሚመደብለት በጀት የሚተዳደር የፌዴራል መንግሥት መሥሪያ ቤት ነው።" },
+      { term: "የመንግሥት ሠራተኛ", def: "በፌዴራል መንግሥት መሥሪያ ቤት ውስጥ በቋሚነት ተቀጥሮ የሚሠራ ሰው ሲሆን የመንግሥት ተሿሚዎችንና በአዋጁ የተገለሉትን አይጨምርም።" },
+      { term: "ብቃት (Competency)", def: "አንድ ሠራተኛ የተሰጠውን ሥራ በላቀ ደረጃና በውጤታማነት ለማከናወን የሚያስችሉት የዕውቀት፣ የክህሎት፣ የባህርይና የአመለካከት ጥምረት ነው።" },
+      { term: "ዕውቀት (Knowledge)", def: "አንድ ሰው በትምህርት፣ በሥልጠና ወይም በልምድ ያገኘው ስለ አንድ ሙያ፣ ጉዳይ ወይም አሠራር ያለው መረጃና ግንዛቤ ነው።" },
+      { term: "ክህሎት (Skill)", def: "አንድን ተግባር በትክክል፣ በቅልጥፍናና በጥራት የመፈጸም ተግባራዊ ችሎታ ነው።" },
+      { term: "ባህርይ (Behavior)", def: "አንድ ግለሰብ በተለያዩ የሥራ ሁኔታዎች ውስጥ የሚያሳያቸው በዓይን የሚታዩና የሚለኩ ተግባራዊ ምላሾችና ድርጊቶች ናቸው።" },
+      { term: "ባህርያዊ ብቃት (Behavioral Competency)", def: "አንድ ሠራተኛ ሥራውን በውጤታማነት ለመፈጸም የሚያሳያቸውን የሥራ ላይ ባህርያት፣ እሴቶችና ከሌሎች ጋር ያለውን መስተጋብር የሚገልጽ ብቃት ነው።" },
+      { term: "የባህርያዊ ብቃት ማዕቀፍ", def: "ለመንግስት ሠራተኞችና አመራሮች የሚያስፈልጉ ባህርያዊ ብቃቶችን፣ ደረጃዎቻቸውንና መለኪያ አመልካቾቻቸውን በተደራጀ መልኩ የያዘ ሰነድ ነው።" },
+      { term: "ጥቅል ምድብ (Competency Cluster)", def: "ተመሳሳይ ባህርይና ዓላማ ያላቸውን ባህርያዊ ብቃቶች በአንድ ላይ የሚያሰባስብ ዋና ምድብ (ሥራ፣ ሰው፣ ውጤት) ነው።" },
+      { term: "ንዑስ ብቃት (Sub-Competency)", def: "አንድን ዋና ባህርያዊ ብቃት በዝርዝር የሚገልጹና የሚያብራሩ ተዛማጅ ባህርያዊ ክፍሎች ናቸው።" },
+      { term: "የባህርያዊ ብቃት ደረጃ (Proficiency Level)", def: "አንድ ሠራተኛ ወይም አመራር በአንድ ባህርያዊ ብቃት ላይ ሊኖረው የሚገባውን የብቃት ጥልቀትና ስፋት የሚያሳይ እርከን (ደረጃ I፣ II፣ III) ነው።" },
+      { term: "ባህርያዊ አመልካች (Behavioral Indicator)", def: "አንድ ሰው የተወሰነውን የብቃት ደረጃ መያዙን ወይም አለመያዙን በተግባር የሚያሳዩ ውጤታማና ውጤታማ ያልሆኑ ባህርያት ዝርዝር ነው።" },
+      { term: "የሥራ ፈርጅ (Job Family)", def: "ተመሳሳይ ባህርይ፣ ሙያዊ ይዘትና የኃላፊነት ደረጃ ያላቸው የሥራ መደቦች ስብስብ (ቴክኒሽያን፣ ፕሮፌሽናል፣ ሥራ መሪ) ነው።" },
+      { term: "ቴክኒሽያን (Technician)", def: "የተወሰነ ቴክኒካዊ ክህሎትና የሙያ ሥልጠና የሚጠይቁ የድጋፍና የአሠራር ተግባራትን የሚያከናውን የሥራ ፈርጅ ነው።" },
+      { term: "ፕሮፌሽናል (Professional)", def: "ከፍተኛ የትምህርት ዝግጅት፣ ሙያዊ ትንተና፣ ጥናትና ውሳኔ አሰጣጥ የሚጠይቁ ተግባራትን የሚያከናውን የሥራ ፈርጅ ነው።" },
+      { term: "የሥራ መሪ (Leader / Manager)", def: "የሥራ ክፍሎችን፣ ፕሮግራሞችንና ሠራተኞችን የማቀድ፣ የማደራጀት፣ የመምራትና የመቆጣጠር ኃላፊነት የተሰጠው የሥራ ፈርጅ ነው።" },
+      { term: "የብቃት ምዘና (Competency Assessment)", def: "የአንድን ሠራተኛ ወይም ዕጩ ባህርያዊ ብቃት በተለያዩ ሳይንሳዊ የመለኪያ ዘዴዎች የመመዘንና ደረጃውን የመለየት ሂደት ነው።" },
+      { term: "የምዘና ማዕከል (Assessment Center)", def: "ተመዛኞች ከእውነተኛው ሥራ ጋር በሚመሳሰሉ የተለያዩ ልምምዶችና መለኪያዎች በሰለጠኑ መዛኞች የሚመዘኑበት ዘዴ/ቦታ ነው።" },
+      { term: "360-ዲግሪ ግብረመልስ (360-Degree Feedback)", def: "ስለ አንድ ሠራተኛ ወይም አመራር ባህርይ ከቅርብ ኃላፊው፣ ከሥራ ባልደረቦቹ፣ ከበታች ሠራተኞቹና ከተገልጋዮች የሚሰበሰብ ሁሉን አቀፍ ግብረመልስ ነው።" },
+      { term: "የብቃት ክፍተት (Competency Gap)", def: "ለሥራ መደቡ በሚፈለገው የብቃት ደረጃና ሠራተኛው በተጨባጭ ባለው የብቃት ደረጃ መካከል የሚታይ ልዩነት ነው።" },
+      { term: "የብቃት ፕሮፋይል (Competency Profile)", def: "ለአንድ የተወሰነ የሥራ መደብ የሚያስፈልጉ ባህርያዊ ብቃቶችንና የብቃት ደረጃዎቻቸውን የሚዘረዝር መገለጫ ነው።" },
+      { term: "መዛኝ (Assessor)", def: "የባህርያዊ ብቃት ምዘና ለማካሄድ በቂ ሥልጠናና ብቃት ያለው ባለሙያ ነው።" },
+      { term: "ተመዛኝ (Assessee)", def: "በባህርያዊ ብቃት መመዘኛ መሣሪያዎች ብቃቱ የሚመዘን ዕጩ ወይም የመንግሥት ሠራተኛ ነው።" },
+      { term: "የምዘና አውድ (Assessment Context)", def: "ምዘናው የሚካሄድበት አካባቢ ወይም ሁኔታ (በሥራ ቦታ ወይም በምዘና ማዕከል) ማለት ነው።" },
+      { term: "አገልጋይነት (Service Orientation)", def: "የመንግሥት ሠራተኛው ሕዝብንና ተገልጋዮችን በትህትና፣ በቅንነት፣ ያለ አድልዎና በቅልጥፍና ለማገልገል ያለው ቁርጠኝነት ነው።" }
+    ];
+
+    // =========================================================================
+    // 3. RESILIENT STORAGE & APPLICATION STATE
+    // =========================================================================
+    const STORAGE_KEYS = {
+      profile: "reader.profile",
+      theme: "reader.theme",
+      fontSize: "reader.fontSize",
+      fontStyle: "reader.fontStyle",
+      bookmarks: "reader.bookmarks",
+      notes: "reader.notes",
+      readIds: "reader.readIds",
+      scores: "reader.scores",
+      posChecks: "reader.posChecks",
+      negChecks: "reader.negChecks",
+      streak: "reader.streak"
+    };
+
+    function safeRead(key, fallback) {
+      try {
+        const raw = window.localStorage.getItem(key);
+        if (raw === null || raw === undefined) return fallback;
+        return JSON.parse(raw);
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function safeWrite(key, value) {
+      try {
+        window.localStorage.setItem(key, JSON.stringify(value));
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    const defaultProfile = {
+      onboarded: false,
+      name: "",
+      role: "Both / exploring",
+      dailyTarget: 20
+    };
+
+    const state = {
+      screen: "home", // "onboarding" | "home" | "dashboard" | "competency" | "myspace"
+      onboardingStep: 1, // 1 | 2 | 3
+      profile: safeRead(STORAGE_KEYS.profile, defaultProfile),
+      themeMode: safeRead(STORAGE_KEYS.theme, "system"),
+      fontSize: Number(safeRead(STORAGE_KEYS.fontSize, 18)) || 18,
+      fontStyle: safeRead(STORAGE_KEYS.fontStyle, "serif"),
+      bookmarks: safeRead(STORAGE_KEYS.bookmarks, []),
+      notes: safeRead(STORAGE_KEYS.notes, {}),
+      readIds: safeRead(STORAGE_KEYS.readIds, []),
+      scores: safeRead(STORAGE_KEYS.scores, {}),
+      posChecks: safeRead(STORAGE_KEYS.posChecks, {}),
+      negChecks: safeRead(STORAGE_KEYS.negChecks, {}),
+      streak: safeRead(STORAGE_KEYS.streak, { count: 0, lastDate: "" }),
+      // Home & Accordion UI state
+      openAccordion: "part1",
+      searchQuery: "",
+      // My Space sub-tab: "saved" | "notes" | "read"
+      mySpaceSubTab: "saved",
+      // Competency Assessment state
+      assessFamily: "leader",
+      assessLevel: "I",
+      // Drawer state
+      drawerCompId: null,
+      drawerFamily: "leader",
+      drawerLevel: "I"
+    };
+
+    function persistAll() {
+      safeWrite(STORAGE_KEYS.profile, state.profile);
+      safeWrite(STORAGE_KEYS.theme, state.themeMode);
+      safeWrite(STORAGE_KEYS.fontSize, state.fontSize);
+      safeWrite(STORAGE_KEYS.fontStyle, state.fontStyle);
+      safeWrite(STORAGE_KEYS.bookmarks, state.bookmarks);
+      safeWrite(STORAGE_KEYS.notes, state.notes);
+      safeWrite(STORAGE_KEYS.readIds, state.readIds);
+      safeWrite(STORAGE_KEYS.scores, state.scores);
+      safeWrite(STORAGE_KEYS.posChecks, state.posChecks);
+      safeWrite(STORAGE_KEYS.negChecks, state.negChecks);
+      safeWrite(STORAGE_KEYS.streak, state.streak);
+      updateSavedBadge();
+    }
+
+    function recordStudyActivity() {
+      const today = new Date().toISOString().slice(0, 10);
+      if (state.streak.lastDate === today) return;
+      const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+      const nextCount = state.streak.lastDate === yesterday ? (state.streak.count || 0) + 1 : 1;
+      state.streak = { count: nextCount, lastDate: today };
+      safeWrite(STORAGE_KEYS.streak, state.streak);
+    }
+
+    // =========================================================================
+    // 4. THEME, FONT & NAVIGATION HELPERS
+    // =========================================================================
+    function applyTheme(mode) {
+      state.themeMode = mode;
+      const isDark =
+        mode === "dark" ||
+        (mode === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      document.documentElement.classList.toggle("dark", isDark);
+      updateThemeButtons();
+      persistAll();
+    }
+
+    function setThemePref(mode) {
+      applyTheme(mode);
+      renderCurrentScreen();
+    }
+
+    function applyFontSettings() {
+      const clamped = Math.max(14, Math.min(26, Number(state.fontSize) || 18));
+      state.fontSize = clamped;
+      document.documentElement.style.setProperty("--reader-font-px", clamped + "px");
+      document.documentElement.classList.toggle("font-mode-sans", state.fontStyle === "sans");
+      const valEl = document.getElementById("sheet-font-size-val");
+      if (valEl) valEl.textContent = String(clamped);
+      updateFontStyleButtons();
+      persistAll();
+    }
+
+    function stepFontSize(delta) {
+      state.fontSize = Math.max(14, Math.min(26, (Number(state.fontSize) || 18) + delta));
+      applyFontSettings();
+    }
+
+    function setFontStylePref(style) {
+      state.fontStyle = style === "sans" ? "sans" : "serif";
+      applyFontSettings();
+    }
+
+    function updateThemeButtons() {
+      ["light", "dark", "system"].forEach(m => {
+        const btn = document.getElementById(`sheet-theme-${m}`);
+        if (!btn) return;
+        const active = state.themeMode === m;
+        btn.style.backgroundColor = active ? "var(--color-accent)" : "var(--bg-page)";
+        btn.style.color = active ? "var(--color-accent-ink)" : "var(--text-main)";
+        btn.style.borderColor = active ? "var(--color-accent)" : "var(--border-color)";
+      });
+    }
+
+    function updateFontStyleButtons() {
+      ["serif", "sans"].forEach(s => {
+        const btn = document.getElementById(`sheet-font-${s}`);
+        if (!btn) return;
+        const active = state.fontStyle === s;
+        btn.style.backgroundColor = active ? "var(--color-accent)" : "var(--bg-page)";
+        btn.style.color = active ? "var(--color-accent-ink)" : "var(--text-main)";
+        btn.style.borderColor = active ? "var(--color-accent)" : "var(--border-color)";
+      });
+    }
+
+    function updateSavedBadge() {
+      const badge = document.getElementById("nav-saved-badge");
+      if (!badge) return;
+      if (state.bookmarks.length > 0) {
+        badge.textContent = String(state.bookmarks.length);
+        badge.classList.remove("hidden");
+      } else {
+        badge.classList.add("hidden");
+      }
+    }
+
+    function updateNavActive() {
+      const ids = ["home", "dashboard", "competency", "myspace"];
+      ids.forEach(id => {
+        const el = document.getElementById(`nav-${id}`);
+        if (!el) return;
+        const isActive = state.screen === id;
+        el.style.color = isActive ? "var(--color-primary)" : "var(--text-muted)";
+        el.classList.toggle("font-bold", isActive);
+        el.classList.toggle("font-medium", !isActive);
+      });
+    }
+
+    function navigateScreen(screenName) {
+      state.screen = screenName;
+      const navEl = document.getElementById("bottom-nav");
+      if (navEl) {
+        navEl.classList.toggle("hidden", screenName === "onboarding");
+      }
+      updateNavActive();
+      const vp = document.getElementById("main-viewport");
+      if (vp) vp.scrollTop = 0;
+      renderCurrentScreen();
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast-msg");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        el.classList.add("hidden");
+      }, 2500);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // =========================================================================
+    // 5. ONBOARDING WIZARD (STEPS 1, 2, 3 MATCHING SCREENSHOTS)
+    // =========================================================================
+    function renderOnboarding() {
+      if (state.onboardingStep === 1) {
+        return `
+          <div class="min-h-full flex items-center justify-center py-4">
+            <div class="w-full rounded-2xl border p-5 sm:p-6 space-y-4 shadow-lg"
+              style="background-color: var(--bg-card); border-color: var(--border-color);">
+              <p class="text-[11px] font-bold tracking-widest text-center uppercase" style="color: var(--color-primary);">
+                STEP 1 OF 2 · ETHIOPIAN CIVIL SERVICE
+              </p>
+              <h1 class="ethiopic-heading text-2xl sm:text-3xl font-bold text-center">
+                Your personal information
+              </h1>
+              <p class="text-xs sm:text-sm text-center leading-relaxed" style="color: var(--text-muted);">
+                Tell us a little about yourself.<br/>
+                Appearance and reading customization are on the next page.
+              </p>
+
+              <div class="space-y-3.5 pt-1 text-xs">
+                <div>
+                  <label for="onboard-name" class="block font-bold mb-1.5">
+                    Your name <span style="color: var(--color-primary);">*</span>
+                  </label>
+                  <input id="onboard-name" type="text" value="${escapeHtml(state.profile.name)}"
+                    oninput="state.profile.name = this.value"
+                    placeholder="Enter your name"
+                    class="min-h-[46px] w-full px-3.5 py-2.5 rounded-xl border outline-none text-sm"
+                    style="background-color: var(--bg-page); border-color: var(--border-color); color: var(--text-main);" />
+                </div>
+
+                <div>
+                  <label for="onboard-role" class="block font-bold mb-1.5">I am using this app as</label>
+                  <select id="onboard-role" onchange="state.profile.role = this.value"
+                    class="min-h-[46px] w-full px-3.5 py-2.5 rounded-xl border outline-none text-sm"
+                    style="background-color: var(--bg-page); border-color: var(--border-color); color: var(--text-main);">
+                    <option value="Both / exploring" ${state.profile.role === "Both / exploring" ? "selected" : ""}>Both / exploring</option>
+                    <option value="Civil Servant" ${state.profile.role === "Civil Servant" ? "selected" : ""}>Civil Servant</option>
+                    <option value="Manager / Leader" ${state.profile.role === "Manager / Leader" ? "selected" : ""}>Manager / Leader</option>
+                    <option value="HR Assessor" ${state.profile.role === "HR Assessor" ? "selected" : ""}>HR Assessor</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="onboard-target" class="block font-bold mb-1.5">Daily study target</label>
+                  <select id="onboard-target" onchange="state.profile.dailyTarget = Number(this.value)"
+                    class="min-h-[46px] w-full px-3.5 py-2.5 rounded-xl border outline-none text-sm"
+                    style="background-color: var(--bg-page); border-color: var(--border-color); color: var(--text-main);">
+                    <option value="10" ${Number(state.profile.dailyTarget) === 10 ? "selected" : ""}>10 minutes per day</option>
+                    <option value="20" ${Number(state.profile.dailyTarget) === 20 ? "selected" : ""}>20 minutes per day</option>
+                    <option value="30" ${Number(state.profile.dailyTarget) === 30 ? "selected" : ""}>30 minutes per day</option>
+                    <option value="45" ${Number(state.profile.dailyTarget) === 45 ? "selected" : ""}>45 minutes per day</option>
+                  </select>
+                </div>
+              </div>
+
+              <p class="text-[11px] leading-relaxed" style="color: var(--text-muted);">
+                Your profile and learning progress are stored locally on this device.
+              </p>
+
+              <button onclick="goOnboardingStep2()"
+                class="min-h-[48px] w-full rounded-xl font-bold text-sm transition active:scale-[0.99] flex items-center justify-center gap-2"
+                style="background-color: var(--color-accent); color: var(--color-accent-ink);">
+                <span>Next: appearance</span>
+                <span>→</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      if (state.onboardingStep === 2) {
+        return `
+          <div class="min-h-full flex items-center justify-center py-4">
+            <div class="w-full rounded-2xl border p-5 sm:p-6 space-y-4 shadow-lg"
+              style="background-color: var(--bg-card); border-color: var(--border-color);">
+              <p class="text-[11px] font-bold tracking-widest text-center uppercase" style="color: var(--color-primary);">
+                STEP 2 OF 2
+              </p>
+              <h1 class="ethiopic-heading text-2xl sm:text-3xl font-bold text-center">
+                Customize your reading experience
+              </h1>
+              <p class="text-xs sm:text-sm text-center leading-relaxed" style="color: var(--text-muted);">
+                Choose the appearance that feels comfortable. You can change these preferences later from Settings.
+              </p>
+
+              <div class="rounded-2xl border p-4 space-y-4" style="background-color: var(--bg-page); border-color: var(--border-color);">
+                <p class="text-xs font-bold flex items-center gap-1.5">
+                  <span>🎨</span>
+                  <span>Appearance and reading</span>
+                </p>
+
+                <div>
+                  <span class="block text-xs font-semibold mb-1.5">የቀለም ሁኔታ</span>
+                  <div class="grid grid-cols-3 gap-2">
+                    ${[
+                      { id: "light", icon: "☀️", label: "ብርሃን" },
+                      { id: "dark", icon: "🌙", label: "ጨለማ" },
+                      { id: "system", icon: "🖥️", label: "ስርዓት" }
+                    ].map(opt => {
+                      const active = state.themeMode === opt.id;
+                      return `
+                        <button onclick="applyTheme('${opt.id}'); renderCurrentScreen();"
+                          class="min-h-[60px] flex flex-col items-center justify-center gap-1 rounded-xl border text-xs font-bold transition"
+                          style="background-color: ${active ? "var(--color-accent)" : "var(--bg-card)"}; color: ${active ? "var(--color-accent-ink)" : "var(--text-main)"}; border-color: ${active ? "var(--color-accent)" : "var(--border-color)"};">
+                          <span>${opt.icon}</span>
+                          <span>${opt.label}</span>
+                        </button>
+                      `;
+                    }).join("")}
+                  </div>
+                </div>
+
+                <div>
+                  <span class="block text-xs font-semibold mb-1.5">የፊደል መጠን</span>
+                  <div class="min-h-[48px] flex items-center justify-between rounded-xl border px-4 py-2"
+                    style="background-color: var(--bg-card); border-color: var(--border-color);">
+                    <button onclick="stepFontSize(-1); renderCurrentScreen();" class="min-h-[38px] min-w-[44px] font-bold text-lg">−</button>
+                    <span class="text-sm font-bold tabular-nums">${state.fontSize}</span>
+                    <button onclick="stepFontSize(1); renderCurrentScreen();" class="min-h-[38px] min-w-[44px] font-bold text-lg">+</button>
+                  </div>
+                </div>
+
+                <div>
+                  <span class="block text-xs font-semibold mb-1.5">የፊደል አይነት</span>
+                  <div class="grid grid-cols-2 gap-2">
+                    <button onclick="setFontStylePref('serif'); renderCurrentScreen();"
+                      class="min-h-[62px] flex items-center justify-center gap-2 rounded-xl border px-3 py-2 text-xs font-bold transition"
+                      style="background-color: ${state.fontStyle === "serif" ? "var(--color-accent)" : "var(--bg-card)"}; color: ${state.fontStyle === "serif" ? "var(--color-accent-ink)" : "var(--text-main)"}; border-color: ${state.fontStyle === "serif" ? "var(--color-accent)" : "var(--border-color)"};">
+                      <span class="font-serif text-base">T</span>
+                      <span>የመጽሐፍ ፊደል</span>
+                    </button>
+                    <button onclick="setFontStylePref('sans'); renderCurrentScreen();"
+                      class="min-h-[62px] flex items-center justify-center gap-2 rounded-xl border px-3 py-2 text-xs font-bold transition"
+                      style="background-color: ${state.fontStyle === "sans" ? "var(--color-accent)" : "var(--bg-card)"}; color: ${state.fontStyle === "sans" ? "var(--color-accent-ink)" : "var(--text-main)"}; border-color: ${state.fontStyle === "sans" ? "var(--color-accent)" : "var(--border-color)"};">
+                      <span class="font-sans text-base">T</span>
+                      <span>ቀላል ፊደል</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <button onclick="state.onboardingStep = 3; renderCurrentScreen();"
+                class="min-h-[48px] w-full rounded-xl font-bold text-sm transition active:scale-[0.99] flex items-center justify-center gap-2"
+                style="background-color: var(--color-accent); color: var(--color-accent-ink);">
+                <span>Continue</span>
+                <span>→</span>
+              </button>
+
+              <div class="text-center">
+                <button onclick="state.onboardingStep = 1; renderCurrentScreen();"
+                  class="min-h-[40px] px-3 text-xs underline" style="color: var(--text-muted);">
+                  Back to personal information
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="min-h-full flex items-center justify-center py-4">
+          <div class="w-full rounded-2xl border p-6 space-y-4 shadow-lg text-center"
+            style="background-color: var(--bg-card); border-color: var(--border-color);">
+            <div class="mx-auto w-11 h-11 rounded-full border-2 flex items-center justify-center text-lg font-bold"
+              style="border-color: var(--color-accent); color: var(--color-accent);">
+              ✓
+            </div>
+            <h1 class="ethiopic-heading text-2xl sm:text-3xl font-bold">
+              Your learning space is ready
+            </h1>
+            <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-muted);">
+              Your personal information and appearance preferences are set.<br/>
+              Continue to enter the learning catalog.
+            </p>
+
+            <button onclick="finishOnboarding()"
+              class="min-h-[48px] w-full rounded-xl font-bold text-sm transition active:scale-[0.99] flex items-center justify-center gap-2"
+              style="background-color: var(--color-accent); color: var(--color-accent-ink);">
+              <span>Enter learning app</span>
+              <span>→</span>
+            </button>
+
+            <div>
+              <button onclick="state.onboardingStep = 2; renderCurrentScreen();"
+                class="min-h-[40px] px-3 text-xs underline" style="color: var(--text-muted);">
+                Review appearance
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function goOnboardingStep2() {
+      const inp = document.getElementById("onboard-name");
+      if (inp) state.profile.name = inp.value.trim();
+      persistAll();
+      state.onboardingStep = 2;
+      renderCurrentScreen();
+    }
+
+    function finishOnboarding() {
+      state.profile.onboarded = true;
+      recordStudyActivity();
+      persistAll();
+      navigateScreen("home");
+      showToast("እንኳን ደህና መጡ!");
+    }
+
+    function reopenOnboardingWizard() {
+      state.onboardingStep = 1;
+      navigateScreen("onboarding");
+    }
+
+    // =========================================================================
+    // 6. HOME SCREEN (መነሻ)
+    // =========================================================================
+    function renderHomeScreen() {
+      const q = state.searchQuery.trim().toLowerCase();
+      const displayName = (state.profile.name || "").trim() || "እንግዳ";
+      const studyGoal = Number(state.profile.dailyTarget) || 20;
+
+      const dayIdx = Math.floor(Date.now() / 86400000);
+      const dailyComp = COMPETENCIES[dayIdx % COMPETENCIES.length];
+
+      const readCount = state.readIds.length;
+      const totalItems = COMPETENCIES.length;
+      const pct = Math.round((readCount / totalItems) * 100);
+
+      const searchMatches = q
+        ? COMPETENCIES.filter(c =>
+            c.name.toLowerCase().includes(q) ||
+            c.enName.toLowerCase().includes(q) ||
+            c.definition.toLowerCase().includes(q) ||
+            c.subCompetencies.some(s => s.toLowerCase().includes(q))
+          )
+        : [];
+
+      const introItems = [
+        { id: "overview", title: "መግቢያ — የባህርያዊ ብቃት ማዕቀፍ ዓላማዎች", action: "navigateScreen('dashboard')" },
+        { id: "principles", title: "የብቃት ምዘና 8 መርሆችና የሰው ሀብት ተዛምዶ", action: "navigateScreen('dashboard')" },
+        { id: "glossary", title: "መዝገበ ቃላት (27 የቁልፍ ቃላት ትርጉም)", action: "openGlossaryModal()" }
+      ];
+
+      function getSectionComps(secId) {
+        if (secId === "part1") return COMPETENCIES.filter(c => c.sectionGroup === "ክፍል አንድ");
+        if (secId === "part2") return COMPETENCIES.filter(c => c.sectionGroup === "ክፍል ሁለት");
+        if (secId === "part3") return COMPETENCIES.filter(c => c.sectionGroup === "ክፍል ሶስት");
+        if (secId === "part4") return COMPETENCIES.filter(c => c.sectionGroup === "ክፍል አራት");
+        return [];
+      }
+
+      return `
+        <!-- Centered Emblem, Greeting & Title -->
+        <section class="pt-4 pb-2 text-center space-y-2">
+          <!-- Circular Civil Service Emblem SVG -->
+          <div class="mx-auto w-24 h-24 rounded-full bg-white p-1.5 shadow-md border-2 flex items-center justify-center"
+            style="border-color: var(--color-accent);">
+            <svg viewBox="0 0 120 120" class="w-full h-full">
+              <circle cx="60" cy="60" r="56" fill="#FFFFFF" stroke="#1E40AF" stroke-width="4" />
+              <path d="M24 72 A42 42 0 0 0 96 72" fill="none" stroke="#1E40AF" stroke-width="6" stroke-linecap="round" />
+              <path d="M32 62 C36 52, 48 52, 54 62 C48 68, 38 68, 32 62 Z" fill="#F97316" />
+              <path d="M88 58 C84 48, 72 48, 66 58 C72 64, 82 64, 88 58 Z" fill="#F97316" />
+              <circle cx="60" cy="60" r="9" fill="#E0F2FE" stroke="#0284C7" stroke-width="2" />
+              <text x="60" y="24" text-anchor="middle" font-size="8" font-weight="bold" fill="#1E3A8A">CIVIL SERVICE</text>
+              <text x="60" y="106" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#1E3A8A">SINCE 1907</text>
+            </svg>
+          </div>
+
+          <p class="text-xs sm:text-sm font-semibold" style="color: var(--color-accent);">
+            Welcome, ${escapeHtml(displayName)}
+          </p>
+          <p class="text-xs" style="color: var(--text-muted);">
+            Daily study goal: ${studyGoal} minutes
+          </p>
+
+          <h1 class="ethiopic-heading text-2xl sm:text-3xl font-bold pt-1" style="color: var(--text-main);">
+            የመንግስት ሠራተኞች<br/>የባህርያዊ ብቃት ማዕቀፍ
+          </h1>
+          <p class="text-xs sm:text-sm" style="color: var(--text-muted);">
+            የኢፌዴሪ የሲቪል ሰርቪስ ኮሚሽን · መስከረም 2017
+          </p>
+          <div class="mx-auto mt-3 h-px w-24" style="background-color: var(--color-accent);"></div>
+        </section>
+
+        <!-- Search Input Bar -->
+        <div class="relative flex items-center rounded-xl border px-3.5 py-2.5"
+          style="background-color: var(--bg-card); border-color: var(--border-color);">
+          <svg class="w-4 h-4 mr-2.5 shrink-0" style="color: var(--text-muted);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+          </svg>
+          <input id="home-search-input" type="search" value="${escapeHtml(state.searchQuery)}"
+            oninput="handleHomeSearch(this.value)"
+            placeholder="በመላው ማዕቀፍ ፈልግ…"
+            class="min-h-[36px] w-full bg-transparent text-xs sm:text-sm outline-none" style="color: var(--text-main);" />
+          ${state.searchQuery ? `
+            <button onclick="state.searchQuery=''; renderCurrentScreen();" class="min-h-[34px] px-2 text-xs font-bold">✕</button>
+          ` : ""}
+        </div>
+
+        ${q ? `
+          <div class="rounded-2xl border p-3.5 space-y-2" style="background-color: var(--bg-card); border-color: var(--border-color);">
+            <p class="text-xs font-bold" style="color: var(--color-primary);">የፍለጋ ውጤቶች (${searchMatches.length})</p>
+            ${searchMatches.length === 0 ? `
+              <p class="text-xs py-2" style="color: var(--text-muted);">ምንም ተዛማጅ ብቃት አልተገኘም።</p>
+            ` : searchMatches.map(c => `
+              <button onclick="openCompetencyDrawer('${c.id}')"
+                class="min-h-[44px] w-full rounded-xl border p-3 text-left flex items-center justify-between gap-2"
+                style="background-color: var(--bg-page); border-color: var(--border-color);">
+                <div>
+                  <span class="ethiopic-heading text-xs sm:text-sm font-bold">${c.number}. ${escapeHtml(c.name)}</span>
+                  <span class="block text-[11px]" style="color: var(--text-muted);">${escapeHtml(c.enName)}</span>
+                </div>
+                <span class="text-sm" style="color: var(--text-muted);">›</span>
+              </button>
+            `).join("")}
+          </div>
+        ` : ""}
+
+        <!-- የዛሬ ንባብ Card -->
+        <button onclick="openCompetencyDrawer('${dailyComp.id}')"
+          class="min-h-[66px] w-full rounded-2xl border p-4 text-left transition active:scale-[0.99]"
+          style="background-color: var(--bg-card); border-color: var(--border-color);">
+          <span class="block text-[11px] font-semibold" style="color: var(--text-muted);">የዛሬ ንባብ</span>
+          <div class="mt-1 flex items-center justify-between gap-2">
+            <span class="ethiopic-heading text-sm sm:text-base font-bold truncate">${dailyComp.number}. ${escapeHtml(dailyComp.name)}</span>
+            <span class="text-base" style="color: var(--text-muted);">›</span>
+          </div>
+        </button>
+
+        <!-- የንባብ እድገት Card -->
+        <section class="rounded-2xl border p-4 space-y-2.5"
+          style="background-color: var(--bg-card); border-color: var(--border-color);">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-semibold" style="color: var(--text-muted);">የንባብ እድገት</span>
+            <span class="font-semibold tabular-nums" style="color: var(--text-muted);">${readCount} / ${totalItems} · ${pct}%</span>
+          </div>
+          <div class="h-1.5 w-full rounded-full overflow-hidden" style="background-color: var(--bg-secondary);">
+            <div class="h-full rounded-full transition-all duration-300"
+              style="width: ${Math.max(2, pct)}%; background-color: var(--color-accent);"></div>
+          </div>
+        </section>
+
+        <!-- Collapsible Section Cards -->
+        <div class="space-y-3">
+          ${SECTIONS_ACCORDION.map(sec => {
+            const isOpen = state.openAccordion === sec.id;
+            const comps = getSectionComps(sec.id);
+            return `
+              <div class="rounded-2xl border overflow-hidden"
+                style="background-color: var(--bg-card); border-color: var(--border-color);">
+                <button onclick="toggleAccordion('${sec.id}')" aria-expanded="${isOpen}"
+                  class="min-h-[68px] w-full px-4 py-3.5 flex items-center justify-between gap-3 text-left transition">
+                  <div>
+                    <span class="ethiopic-heading block text-lg font-bold" style="color: var(--text-main);">${escapeHtml(sec.title)}</span>
+                    <span class="block text-xs mt-0.5" style="color: var(--text-muted);">${escapeHtml(sec.subtitle)}</span>
+                  </div>
+                  <span class="text-sm transition-transform ${isOpen ? "rotate-180" : ""}" style="color: var(--text-muted);">⌄</span>
+                </button>
+
+                ${isOpen ? `
+                  <div class="border-t divide-y" style="border-color: var(--border-color);">
+                    ${sec.id === "intro" ? introItems.map(item => `
+                      <button onclick="${item.action}"
+                        class="min-h-[48px] w-full px-4 py-3 text-left text-xs sm:text-sm flex items-center justify-between gap-2 hover:opacity-85">
+                        <span>${escapeHtml(item.title)}</span>
+                        <span style="color: var(--text-muted);">›</span>
+                      </button>
+                    `).join("") : comps.map(comp => {
+                      const cl = CLUSTERS[comp.cluster];
+                      const isRead = state.readIds.includes(comp.id);
+                      return `
+                        <button onclick="openCompetencyDrawer('${comp.id}')"
+                          class="min-h-[52px] w-full px-4 py-3 text-left flex items-center justify-between gap-2 hover:opacity-90">
+                          <div class="min-w-0 flex-1">
+                            <div class="flex items-center gap-2">
+                              <span class="text-xs font-bold tabular-nums" style="color: var(--color-accent);">${comp.number}.</span>
+                              <span class="ethiopic-heading text-xs sm:text-sm font-bold truncate">${escapeHtml(comp.name)}</span>
+                            </div>
+                            <span class="block text-[11px] mt-0.5" style="color: var(--text-muted);">${escapeHtml(cl.name)} · ${escapeHtml(comp.enName)}</span>
+                          </div>
+                          <span class="text-xs font-bold shrink-0" style="color: ${isRead ? "var(--color-accent)" : "var(--text-muted)"};">
+                            ${isRead ? "✓" : "›"}
+                          </span>
+                        </button>
+                      `;
+                    }).join("")}
+                  </div>
+                ` : ""}
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    function handleHomeSearch(val) {
+      state.searchQuery = val;
+      renderCurrentScreen();
+      const inp = document.getElementById("home-search-input");
+      if (inp && document.activeElement !== inp) {
+        inp.focus();
+        try { inp.setSelectionRange(inp.value.length, inp.value.length); } catch (e) {}
+      }
+    }
+
+    function focusSearchBar() {
+      setTimeout(() => {
+        const inp = document.getElementById("home-search-input");
+        if (inp) inp.focus();
+      }, 60);
+    }
+
+    function toggleAccordion(id) {
+      state.openAccordion = state.openAccordion === id ? null : id;
+      renderCurrentScreen();
+    }
+
+    // =========================================================================
+    // 7. DASHBOARD SCREEN (ዳሽቦርድ)
+    // =========================================================================
+    function renderDashboardScreen() {
+      const readCount = state.readIds.length;
+      const totalComps = COMPETENCIES.length;
+      const overallPct = Math.round((readCount / totalComps) * 100);
+      const ratedCount = Object.values(state.scores).filter(v => Number(v) > 0).length;
+      const avgScore = ratedCount > 0
+        ? (Object.values(state.scores).reduce((acc, v) => acc + (Number(v) || 0), 0) / ratedCount).toFixed(1)
+        : "—";
+      const notesCount = Object.values(state.notes).filter(n => String(n || "").trim().length > 0).length;
+
+      return `
+        <header class="pt-2 pb-1">
+          <h1 class="ethiopic-heading text-2xl font-bold">ዳሽቦርድ</h1>
+          <p class="text-xs mt-0.5" style="color: var(--text-muted);">የመንግስት ሠራተኞች የባህርያዊ ብቃት ማዕቀፍ</p>
+        </header>
+
+        <!-- Gold Overall Progress Banner -->
+        <section class="rounded-2xl p-4 sm:p-5 space-y-3 shadow-sm"
+          style="background-color: var(--color-accent); color: var(--color-accent-ink);">
+          <span class="block text-xs font-bold">አጠቃላይ ሂደት</span>
+          <div class="text-3xl font-extrabold tabular-nums">${overallPct}%</div>
+          <div class="h-1.5 w-full rounded-full overflow-hidden bg-black/15">
+            <div class="h-full rounded-full bg-black/55 transition-all duration-300" style="width: ${overallPct}%;"></div>
+          </div>
+        </section>
+
+        <!-- 6 Stat Tiles Grid matching screenshot -->
+        <section class="grid grid-cols-2 gap-3">
+          <div class="rounded-2xl border p-4 space-y-2" style="background-color: var(--bg-card); border-color: var(--border-color);">
+            <div class="text-base" style="color: var(--color-accent);">📖</div>
+            <div class="text-2xl font-extrabold tabular-nums">${readCount}/${totalComps}</div>
+            <div class="text-xs" style="color: var(--text-muted);">የተነበቡ ብቃቶች</div>
+          </div>
+
+          <div class="rounded-2xl border p-4 space-y-2" style="background-color: var(--bg-card); border-color: var(--border-color);">
+            <div class="text-base" style="color: var(--color-accent);">📋</div>
+            <div class="text-2xl font-extrabold tabular-nums">${ratedCount}</div>
+            <div class="text-xs" style="color: var(--text-muted);">የተመዘኑ ብቃቶች</div>
+          </div>
+
+          <div class="rounded-2xl border p-4 space-y-2" style="background-color: var(--bg-card); border-color: var(--border-color);">
+            <div class="text-base" style="color: var(--color-accent);">🎓</div>
+            <div class="text-2xl font-extrabold tabular-nums">${avgScore}</div>
+            <div class="text-xs" style="color: var(--text-muted);">የግምገማ አማካይ</div>
+          </div>
+
+          <div class="rounded-2xl border p-4 space-y-2" style="background-color: var(--bg-card); border-color: var(--border-color);">
+            <div class="text-base" style="color: var(--color-accent);">🔥</div>
+            <div class="text-2xl font-extrabold tabular-nums">${state.streak.count || 0}</div>
+            <div class="text-xs" style="color: var(--text-muted);">ተከታታይ ቀናት</div>
+          </div>
+
+          <div class="rounded-2xl border p-4 space-y-2" style="background-color: var(--bg-card); border-color: var(--border-color);">
+            <div class="text-base" style="color: var(--color-accent);">🔖</div>
+            <div class="text-2xl font-extrabold tabular-nums">${state.bookmarks.length}</div>
+            <div class="text-xs" style="color: var(--text-muted);">ምልክቶች</div>
+          </div>
+
+          <div class="rounded-2xl border p-4 space-y-2" style="background-color: var(--bg-card); border-color: var(--border-color);">
+            <div class="text-base" style="color: var(--color-accent);">📝</div>
+            <div class="text-2xl font-extrabold tabular-nums">${notesCount}</div>
+            <div class="text-xs" style="color: var(--text-muted);">ማስታወሻዎች</div>
+          </div>
+        </section>
+
+        <!-- ክፍሎች (Clusters & All 15 Competencies) -->
+        <section class="rounded-2xl border p-4 space-y-3" style="background-color: var(--bg-card); border-color: var(--border-color);">
+          <h2 class="ethiopic-heading text-lg font-bold">ክፍሎች</h2>
+          <p class="text-xs leading-relaxed" style="color: var(--text-muted);">
+            ማዕቀፉ በሶስት ዋና ጥቅል ምድቦች (<strong>ሥራ</strong>፣ <strong>ሰው</strong>፣ <strong>ውጤት</strong>) የተደራጁ 15 ባህርያዊ ብቃቶችን ይዟል።
+          </p>
+
+          <div class="grid grid-cols-1 gap-2">
+            ${Object.values(CLUSTERS).map(cl => {
+              const count = COMPETENCIES.filter(c => c.cluster === cl.id).length;
+              return `
+                <div class="p-3 rounded-xl border text-xs space-y-1" style="background-color: var(--bg-page); border-color: var(--border-color);">
+                  <div class="flex items-center justify-between">
+                    <span class="font-bold" style="color: var(--color-primary);">${escapeHtml(cl.name)} (${escapeHtml(cl.en)})</span>
+                    <span class="px-2 py-0.5 rounded-full text-[11px] font-bold border" style="${cl.badgeStyle}">${count} ብቃቶች</span>
+                  </div>
+                  <p style="color: var(--text-muted);">${escapeHtml(cl.description)}</p>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </section>
+
+        <!-- 8 Principles -->
+        <section class="rounded-2xl border p-4 space-y-3" style="background-color: var(--bg-card); border-color: var(--border-color);">
+          <h2 class="ethiopic-heading text-base font-bold">የባህርያዊ ብቃት ምዘና 8 መርሆች</h2>
+          <div class="space-y-2">
+            ${ASSESSMENT_PRINCIPLES.map(p => `
+              <div class="p-3 rounded-xl border flex items-start gap-2.5 text-xs" style="background-color: var(--bg-page); border-color: var(--border-color);">
+                <span class="w-6 h-6 rounded-lg font-extrabold flex items-center justify-center shrink-0 tabular-nums"
+                  style="background-color: var(--color-primary); color: var(--color-primary-fg);">${p.num}</span>
+                <div>
+                  <p class="font-bold">${escapeHtml(p.title)}</p>
+                  <p class="mt-0.5 leading-relaxed" style="color: var(--text-muted);">${escapeHtml(p.desc)}</p>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </section>
+
+        <!-- HR Integration -->
+        <section class="rounded-2xl border p-4 space-y-2.5" style="background-color: var(--bg-card); border-color: var(--border-color);">
+          <h2 class="ethiopic-heading text-base font-bold">የሰው ሀብት ሥራ አመራር ተዛምዶ</h2>
+          ${HR_INTEGRATION.map(hr => `
+            <div class="p-3 rounded-xl border text-xs space-y-1" style="background-color: var(--bg-page); border-color: var(--border-color);">
+              <p class="font-bold" style="color: var(--color-primary);">${hr.icon} ${escapeHtml(hr.area)}</p>
+              <p class="leading-relaxed" style="color: var(--text-muted);">${escapeHtml(hr.desc)}</p>
+            </div>
+          `).join("")}
+        </section>
+
+        <!-- 15-Competency Job Family Matrix -->
+        <section class="rounded-2xl border p-4 space-y-2.5" style="background-color: var(--bg-card); border-color: var(--border-color);">
+          <h2 class="ethiopic-heading text-base font-bold">የ15ቱ ብቃቶች የሥራ ፈርጅ ስርጭት</h2>
+          <div class="overflow-x-auto rounded-xl border" style="border-color: var(--border-color);">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr style="background-color: var(--color-primary); color: var(--color-primary-fg);">
+                  <th class="py-2.5 px-2.5 font-bold">ብቃት</th>
+                  <th class="py-2 px-1 text-center font-bold">ቴክኒሽያን</th>
+                  <th class="py-2 px-1 text-center font-bold">ፕሮፌሽናል</th>
+                  <th class="py-2 px-1 text-center font-bold">ሥራ መሪ</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y" style="border-color: var(--border-color);">
+                ${MATRIX_ROWS.map((r, i) => `
+                  <tr onclick="openCompetencyDrawer('${r.id}')" class="cursor-pointer"
+                    style="background-color: ${i % 2 === 0 ? "var(--bg-card)" : "var(--bg-page)"};">
+                    <td class="py-2 px-2.5 font-semibold">${i + 1}. ${escapeHtml(r.name)}</td>
+                    <td class="py-2 px-1 text-center">${r.tech ? "✓" : "—"}</td>
+                    <td class="py-2 px-1 text-center">${r.prof ? "✓" : "—"}</td>
+                    <td class="py-2 px-1 text-center">${r.leader ? "✓" : "—"}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      `;
+    }
+
+    // =========================================================================
+    // 8. COMPETENCY & SELF-ASSESSMENT SCREEN (ብቃት / የብቃት ግምገማ)
+    // =========================================================================
+    function renderCompetencyScreen() {
+      const famLabels = { leader: "ሥራ መሪ", prof: "ፕሮፌሽናል", tech: "ቴክኒሽያን" };
+      const targetLabel = famLabels[state.assessFamily] || "ሥራ መሪ";
+      const applicable = COMPETENCIES.filter(c => c.families.includes(targetLabel));
+      const levelKey = state.assessFamily === "tech" ? "prof" : state.assessFamily;
+
+      let total = 0;
+      let rated = 0;
+      const gaps = [];
+
+      applicable.forEach(c => {
+        const k = `${state.assessFamily}_${state.assessLevel}_${c.id}`;
+        const v = Number(state.scores[k] || 0);
+        if (v > 0) {
+          total += v;
+          rated++;
+          if (v <= 3) gaps.push({ comp: c, score: v });
+        }
+      });
+
+      const readinessPct = rated > 0 ? Math.round((total / (rated * 5)) * 100) : 0;
+
+      return `
+        <header class="pt-2 pb-1">
+          <h1 class="ethiopic-heading text-2xl font-bold">የብቃት ግምገማ</h1>
+        </header>
+
+        <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-muted);">
+          ይህ ሁለንተናዊ ምዘና ከመላው የብቃት ማዕቀፍ የተወጣጡ ጥያቄዎችን ይሸፍናል። ጥያቄዎችና የመልስ አማራጮች በዘፈቀደ ይቀያየራሉ።
+        </p>
+
+        <!-- Featured Assessment Card matching screenshot -->
+        <div class="rounded-2xl border p-4 flex items-center justify-between gap-3"
+          style="background-color: var(--bg-card); border-color: var(--border-color);">
+          <div>
+            <h2 class="ethiopic-heading text-base font-bold">የብቃት ግምገማ</h2>
+            <p class="text-xs mt-0.5 tabular-nums" style="color: var(--text-muted);">
+              ${COMPETENCIES.length} ዋና ብቃቶች በባንኩ · ዝግጁነት ${readinessPct}%
+            </p>
+          </div>
+          <button onclick="scrollToAssessmentList()"
+            class="min-h-[42px] px-4 py-2 rounded-xl text-xs font-bold shrink-0 transition"
+            style="background-color: var(--color-secondary); color: var(--text-main);">
+            ጀምር
+          </button>
+        </div>
+
+        <!-- Job Family & Proficiency Level Selector -->
+        <div id="assessment-controls" class="rounded-2xl border p-4 space-y-3"
+          style="background-color: var(--bg-card); border-color: var(--border-color);">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold">የሥራ ፈርጅና የብቃት ደረጃ</span>
+            <button onclick="resetSelfAssessment()" class="min-h-[36px] px-2.5 rounded-lg border text-[11px] font-bold"
+              style="background-color: var(--bg-page); border-color: var(--border-color); color: var(--color-primary);">
+              ዳግም አስጀምር
+            </button>
+          </div>
+
+          <div class="grid grid-cols-3 gap-1.5">
+            ${[
+              { id: "leader", label: "ሥራ መሪ (15)" },
+              { id: "prof", label: "ፕሮፌሽናል (14)" },
+              { id: "tech", label: "ቴክኒሽያን (11)" }
+            ].map(f => {
+              const active = state.assessFamily === f.id;
+              return `
+                <button onclick="state.assessFamily='${f.id}'; renderCurrentScreen();"
+                  class="min-h-[42px] rounded-xl text-xs font-bold border transition"
+                  style="background-color: ${active ? "var(--color-primary)" : "var(--bg-page)"}; color: ${active ? "var(--color-primary-fg)" : "var(--text-main)"}; border-color: ${active ? "var(--color-primary)" : "var(--border-color)"};">
+                  ${f.label}
+                </button>
+              `;
+            }).join("")}
+          </div>
+
+          <div class="grid grid-cols-3 gap-1.5">
+            ${["I", "II", "III"].map(lvl => {
+              const active = state.assessLevel === lvl;
+              return `
+                <button onclick="state.assessLevel='${lvl}'; renderCurrentScreen();"
+                  class="min-h-[42px] rounded-xl text-xs font-extrabold border transition"
+                  style="background-color: ${active ? "var(--color-accent)" : "var(--bg-page)"}; color: ${active ? "var(--color-accent-ink)" : "var(--text-main)"}; border-color: ${active ? "var(--color-accent)" : "var(--border-color)"};">
+                  ደረጃ ${lvl}
+                </button>
+              `;
+            }).join("")}
+          </div>
+
+          ${gaps.length > 0 ? `
+            <div class="p-3 rounded-xl border text-xs space-y-1.5" style="background-color: var(--bg-page); border-color: var(--color-primary);">
+              <p class="font-bold" style="color: var(--color-primary);">⚠️ የብቃት ክፍተት (${gaps.length} ብቃቶች - ነጥብ ≤ 3)</p>
+              <div class="flex flex-wrap gap-1.5">
+                ${gaps.map(g => `
+                  <button onclick="openCompetencyDrawer('${g.comp.id}')" class="px-2 py-1 rounded-lg border text-[11px] font-semibold tabular-nums"
+                    style="background-color: var(--bg-secondary); border-color: var(--border-color);">
+                    ${escapeHtml(g.comp.name)} (${g.score}/5)
+                  </button>
+                `).join("")}
+              </div>
+            </div>
+          ` : ""}
+        </div>
+
+        <!-- Competency Self-Rating & Indicator Checklist -->
+        <div class="space-y-3">
+          ${applicable.map((comp, idx) => {
+            const cl = CLUSTERS[comp.cluster];
+            const lvlObj = comp.levels[levelKey][state.assessLevel];
+            const scoreKey = `${state.assessFamily}_${state.assessLevel}_${comp.id}`;
+            const curScore = Number(state.scores[scoreKey] || 0);
+
+            return `
+              <div class="rounded-2xl border p-4 space-y-3"
+                style="background-color: var(--bg-card); border-color: var(--border-color);">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <div class="flex items-center gap-1.5">
+                      <span class="text-xs font-extrabold tabular-nums" style="color: var(--color-primary);">${idx + 1}.</span>
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border" style="${cl.badgeStyle}">${escapeHtml(cl.name)}</span>
+                    </div>
+                    <h3 class="ethiopic-heading text-sm sm:text-base font-bold mt-1">${escapeHtml(comp.name)}</h3>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-xl text-xs font-extrabold tabular-nums border"
+                    style="background-color: var(--bg-secondary); border-color: var(--border-color);">
+                    ${curScore > 0 ? `${curScore}/5` : "—"}
+                  </span>
+                </div>
+
+                <p class="ethiopic-prose text-xs p-3 rounded-xl border" style="background-color: var(--bg-page); border-color: var(--border-color); color: var(--text-muted);">
+                  <strong style="color: var(--text-main);">ደረጃ ${state.assessLevel}፡</strong> ${escapeHtml(lvlObj.descriptor)}
+                </p>
+
+                <!-- Effective Indicators -->
+                <div class="space-y-1.5">
+                  <span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
+                    ✓ ውጤታማ ባህሪ
+                  </span>
+                  ${lvlObj.effective.map((beh, bIdx) => {
+                    const chkKey = `${scoreKey}_pos_${bIdx}`;
+                    const checked = !!state.posChecks[chkKey];
+                    return `
+                      <label class="min-h-[44px] flex items-start gap-2.5 p-2.5 rounded-xl border cursor-pointer text-xs"
+                        style="background-color: var(--bg-page); border-color: var(--border-color);">
+                        <input type="checkbox" ${checked ? "checked" : ""}
+                          onchange="toggleIndicatorCheck('pos', '${chkKey}', '${scoreKey}', ${lvlObj.effective.length}, ${lvlObj.ineffective.length})"
+                          class="mt-0.5 w-4 h-4 rounded shrink-0" />
+                        <span class="leading-relaxed">${escapeHtml(beh)}</span>
+                      </label>
+                    `;
+                  }).join("")}
+                </div>
+
+                <!-- Ineffective Indicators -->
+                <div class="space-y-1.5">
+                  <span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-bold"
+                    style="background-color: color-mix(in srgb, var(--color-primary) 15%, transparent); color: var(--color-primary);">
+                    ! ውጤታማ ያልሆነ ባህሪ
+                  </span>
+                  ${lvlObj.ineffective.map((beh, bIdx) => {
+                    const chkKey = `${scoreKey}_neg_${bIdx}`;
+                    const checked = !!state.negChecks[chkKey];
+                    return `
+                      <label class="min-h-[44px] flex items-start gap-2.5 p-2.5 rounded-xl border cursor-pointer text-xs"
+                        style="background-color: var(--bg-page); border-color: var(--border-color);">
+                        <input type="checkbox" ${checked ? "checked" : ""}
+                          onchange="toggleIndicatorCheck('neg', '${chkKey}', '${scoreKey}', ${lvlObj.effective.length}, ${lvlObj.ineffective.length})"
+                          class="mt-0.5 w-4 h-4 rounded shrink-0" />
+                        <span class="leading-relaxed">${escapeHtml(beh)}</span>
+                      </label>
+                    `;
+                  }).join("")}
+                </div>
+
+                <!-- 1-5 Rating Buttons -->
+                <div class="pt-2 border-t space-y-2" style="border-color: var(--border-color);">
+                  <span class="block text-[11px] font-bold">የራስ-ምዘና ደረጃ (1–5)</span>
+                  <div class="grid grid-cols-5 gap-1.5 tabular-nums">
+                    ${[1, 2, 3, 4, 5].map(num => {
+                      const active = curScore === num;
+                      return `
+                        <button onclick="setCompScore('${scoreKey}', ${num})"
+                          class="min-h-[44px] rounded-xl text-xs font-extrabold border transition"
+                          style="background-color: ${active ? "var(--color-primary)" : "var(--bg-page)"}; color: ${active ? "var(--color-primary-fg)" : "var(--text-main)"}; border-color: ${active ? "var(--color-primary)" : "var(--border-color)"};">
+                          ${num}
+                        </button>
+                      `;
+                    }).join("")}
+                  </div>
+
+                  ${curScore >= 4 ? `
+                    <div class="p-2.5 rounded-xl border text-[11px] font-semibold bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 border-emerald-500/30">
+                      ✓ የተቀመጠውን የብቃት ደረጃ አሟልተዋል (ደረጃ ${curScore}/5) — የብቃት ክፍተት አልተገኘም።
+                    </div>
+                  ` : ""}
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    function scrollToAssessmentList() {
+      const el = document.getElementById("assessment-controls");
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function setCompScore(key, val) {
+      state.scores[key] = val;
+      recordStudyActivity();
+      persistAll();
+      renderCurrentScreen();
+    }
+
+    function toggleIndicatorCheck(kind, chkKey, scoreKey, posTotal, negTotal) {
+      if (kind === "pos") {
+        state.posChecks[chkKey] = !state.posChecks[chkKey];
+      } else {
+        state.negChecks[chkKey] = !state.negChecks[chkKey];
+      }
+
+      let posCount = 0;
+      for (let i = 0; i < posTotal; i++) {
+        if (state.posChecks[`${scoreKey}_pos_${i}`]) posCount++;
+      }
+      let negCount = 0;
+      for (let i = 0; i < negTotal; i++) {
+        if (state.negChecks[`${scoreKey}_neg_${i}`]) negCount++;
+      }
+
+      if (posCount > 0 || negCount > 0) {
+        const estimated = Math.max(1, Math.min(5, Math.round((posCount / Math.max(1, posTotal)) * 5) - negCount));
+        state.scores[scoreKey] = estimated;
+      }
+
+      recordStudyActivity();
+      persistAll();
+      renderCurrentScreen();
+    }
+
+    function resetSelfAssessment() {
+      state.scores = {};
+      state.posChecks = {};
+      state.negChecks = {};
+      persistAll();
+      renderCurrentScreen();
+      showToast("የምዘና ውጤቶች ዳግም ተጀምረዋል");
+    }
+
+    // =========================================================================
+    // 9. MY SPACE SCREEN (የእኔ ቦታ — የተቀመጡ)
+    // =========================================================================
+    function renderMySpaceScreen() {
+      const savedCount = state.bookmarks.length;
+      const notesEntries = Object.entries(state.notes).filter(([, txt]) => String(txt || "").trim().length > 0);
+      const notesCount = notesEntries.length;
+      const readCount = state.readIds.length;
+
+      let bodyHtml = "";
+      if (state.mySpaceSubTab === "saved") {
+        if (savedCount === 0) {
+          bodyHtml = `
+            <p class="py-12 text-center text-xs sm:text-sm" style="color: var(--text-muted);">
+              ገጽ ሲያነቡ የማስቀምጫ አዶውን ይጫኑ።
+            </p>
+          `;
+        } else {
+          bodyHtml = `<div class="space-y-2.5 pt-2">` + state.bookmarks.map(id => {
+            const comp = COMPETENCIES.find(c => c.id === id);
+            if (!comp) return "";
+            return `
+              <div class="rounded-2xl border p-3.5 flex items-center justify-between gap-2"
+                style="background-color: var(--bg-card); border-color: var(--border-color);">
+                <button onclick="openCompetencyDrawer('${comp.id}')" class="text-left flex-1 min-w-0">
+                  <span class="ethiopic-heading text-sm font-bold block truncate">${comp.number}. ${escapeHtml(comp.name)}</span>
+                  <span class="text-[11px]" style="color: var(--text-muted);">${escapeHtml(comp.enName)}</span>
+                </button>
+                <button onclick="toggleBookmark('${comp.id}')" class="min-h-[38px] px-2.5 rounded-lg border text-xs font-bold"
+                  style="background-color: var(--bg-page); border-color: var(--border-color); color: var(--color-primary);">
+                  አስወግድ
+                </button>
+              </div>
+            `;
+          }).join("") + `</div>`;
+        }
+      } else if (state.mySpaceSubTab === "notes") {
+        if (notesCount === 0) {
+          bodyHtml = `
+            <p class="py-12 text-center text-xs sm:text-sm" style="color: var(--text-muted);">
+              እስካሁን የተጻፈ ማስታወሻ የለም። በማንኛውም ብቃት ውስጥ ማስታወሻ መጻፍ ይችላሉ።
+            </p>
+          `;
+        } else {
+          bodyHtml = `<div class="space-y-2.5 pt-2">` + notesEntries.map(([id, txt]) => {
+            const comp = COMPETENCIES.find(c => c.id === id);
+            return `
+              <div class="rounded-2xl border p-3.5 space-y-1.5"
+                style="background-color: var(--bg-card); border-color: var(--border-color);">
+                <div class="flex items-center justify-between">
+                  <span class="ethiopic-heading text-xs font-bold" style="color: var(--color-primary);">
+                    ${comp ? `${comp.number}. ${escapeHtml(comp.name)}` : escapeHtml(id)}
+                  </span>
+                  ${comp ? `<button onclick="openCompetencyDrawer('${comp.id}')" class="text-[11px] underline">ክፈት</button>` : ""}
+                </div>
+                <p class="text-xs leading-relaxed" style="color: var(--text-main);">${escapeHtml(txt)}</p>
+              </div>
+            `;
+          }).join("") + `</div>`;
+        }
+      } else {
+        if (readCount === 0) {
+          bodyHtml = `
+            <p class="py-12 text-center text-xs sm:text-sm" style="color: var(--text-muted);">
+              ገጽ ሲያነቡ የማስቀምጫ አዶውን ይጫኑ።
+            </p>
+          `;
+        } else {
+          bodyHtml = `<div class="space-y-2 pt-2">` + state.readIds.map(id => {
+            const comp = COMPETENCIES.find(c => c.id === id);
+            if (!comp) return "";
+            return `
+              <button onclick="openCompetencyDrawer('${comp.id}')"
+                class="min-h-[48px] w-full rounded-2xl border p-3.5 text-left flex items-center justify-between"
+                style="background-color: var(--bg-card); border-color: var(--border-color);">
+                <span class="ethiopic-heading text-xs sm:text-sm font-bold">✓ ${comp.number}. ${escapeHtml(comp.name)}</span>
+                <span style="color: var(--text-muted);">›</span>
+              </button>
+            `;
+          }).join("") + `</div>`;
+        }
+      }
+
+      return `
+        <header class="pt-2 pb-1">
+          <h1 class="ethiopic-heading text-2xl font-bold">የእኔ ቦታ</h1>
+        </header>
+
+        <!-- 3 Segmented Tabs matching screenshot -->
+        <div class="grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl border"
+          style="background-color: var(--bg-card); border-color: var(--border-color);">
+          <button onclick="state.mySpaceSubTab='saved'; renderCurrentScreen();"
+            class="min-h-[52px] rounded-xl px-2 py-2 text-xs font-bold flex flex-col items-center justify-center transition tabular-nums"
+            style="background-color: ${state.mySpaceSubTab === "saved" ? "var(--bg-secondary)" : "transparent"}; color: ${state.mySpaceSubTab === "saved" ? "var(--text-main)" : "var(--text-muted)"};">
+            <span>🔖 የቀመጡ</span>
+            <span>(${savedCount})</span>
+          </button>
+
+          <button onclick="state.mySpaceSubTab='notes'; renderCurrentScreen();"
+            class="min-h-[52px] rounded-xl px-2 py-2 text-xs font-bold flex flex-col items-center justify-center transition tabular-nums"
+            style="background-color: ${state.mySpaceSubTab === "notes" ? "var(--bg-secondary)" : "transparent"}; color: ${state.mySpaceSubTab === "notes" ? "var(--text-main)" : "var(--text-muted)"};">
+            <span>📝 ማስታወሻ</span>
+            <span>(${notesCount})</span>
+          </button>
+
+          <button onclick="state.mySpaceSubTab='read'; renderCurrentScreen();"
+            class="min-h-[52px] rounded-xl px-2 py-2 text-xs font-bold flex flex-col items-center justify-center transition tabular-nums"
+            style="background-color: ${state.mySpaceSubTab === "read" ? "var(--bg-secondary)" : "transparent"}; color: ${state.mySpaceSubTab === "read" ? "var(--text-main)" : "var(--text-muted)"};">
+            <span>✓ የተነበቡ</span>
+            <span>(${readCount})</span>
+          </button>
+        </div>
+
+        ${bodyHtml}
+      `;
+    }
+
+    // =========================================================================
+    // 10. COMPETENCY DETAIL DRAWER & NOTES
+    // =========================================================================
+    function openCompetencyDrawer(compId) {
+      const comp = COMPETENCIES.find(c => c.id === compId);
+      if (!comp) return;
+
+      state.drawerCompId = compId;
+      state.drawerFamily = comp.families.includes("ሥራ መሪ") ? "leader" : "prof";
+      state.drawerLevel = "I";
+
+      if (!state.readIds.includes(compId)) {
+        state.readIds.push(compId);
+      }
+      recordStudyActivity();
+      persistAll();
+      if (state.screen === "home" || state.screen === "dashboard") {
+        renderCurrentScreen();
+      }
+
+      renderDrawerBody();
+      document.getElementById("competency-drawer").classList.remove("hidden");
+    }
+
+    function closeCompetencyDrawer() {
+      document.getElementById("competency-drawer").classList.add("hidden");
+      state.drawerCompId = null;
+    }
+
+    function toggleBookmark(compId) {
+      const idx = state.bookmarks.indexOf(compId);
+      if (idx >= 0) {
+        state.bookmarks.splice(idx, 1);
+        showToast("ከተቀመጡ ተወግዷል");
+      } else {
+        state.bookmarks.push(compId);
+        showToast("በተቀመጡ ተቀምጧል");
+      }
+      persistAll();
+      renderCurrentScreen();
+      if (state.drawerCompId === compId) renderDrawerBody();
+    }
+
+    function toggleCurrentDrawerBookmark() {
+      if (state.drawerCompId) toggleBookmark(state.drawerCompId);
+    }
+
+    function saveCompNote(compId, text) {
+      state.notes[compId] = text;
+      persistAll();
+    }
+
+    function renderDrawerBody() {
+      const comp = COMPETENCIES.find(c => c.id === state.drawerCompId);
+      if (!comp) return;
+
+      const cl = CLUSTERS[comp.cluster];
+      const isSaved = state.bookmarks.includes(comp.id);
+      document.getElementById("drawer-cluster-pill").textContent = `${cl.name} • ${cl.en}`;
+      const bmIcon = document.getElementById("drawer-bookmark-icon");
+      bmIcon.setAttribute("fill", isSaved ? "currentColor" : "none");
+      bmIcon.style.color = isSaved ? "var(--color-primary)" : "var(--text-main)";
+
+      const lvlData = comp.levels[state.drawerFamily][state.drawerLevel];
+      const noteVal = state.notes[comp.id] || "";
+
+      const body = document.getElementById("drawer-body");
+      body.scrollTop = 0;
+      body.innerHTML = `
+        <div class="rounded-2xl border p-4 space-y-3" style="background-color: var(--bg-card); border-color: var(--border-color);">
+          <div class="flex items-center justify-between flex-wrap gap-1.5">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border" style="${cl.badgeStyle}">
+              ብቃት #${comp.number} • ${escapeHtml(cl.name)}
+            </span>
+            <div class="flex gap-1 flex-wrap">
+              ${comp.families.map(f => `
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-bold border"
+                  style="background-color: var(--bg-secondary); color: var(--color-primary); border-color: var(--border-color);">
+                  ${escapeHtml(f)}
+                </span>
+              `).join("")}
+            </div>
+          </div>
+
+          <div>
+            <h2 class="ethiopic-heading text-xl font-bold">${escapeHtml(comp.name)}</h2>
+            <p class="text-xs font-semibold" style="color: var(--text-muted);">${escapeHtml(comp.enName)}</p>
+          </div>
+
+          <div class="p-3 rounded-xl border space-y-1" style="background-color: var(--bg-page); border-color: var(--border-color);">
+            <span class="text-xs font-bold block">📖 የብቃቱ መግለጫ</span>
+            <p class="ethiopic-prose text-xs sm:text-sm" style="color: var(--text-muted);">${escapeHtml(comp.definition)}</p>
+          </div>
+
+          <div class="p-3 rounded-xl border space-y-1" style="background-color: var(--bg-secondary); border-color: var(--border-color);">
+            <span class="text-xs font-bold block" style="color: var(--color-primary);">💡 አስፈላጊነት</span>
+            <p class="ethiopic-prose text-xs sm:text-sm">${escapeHtml(comp.importance)}</p>
+          </div>
+
+          <div>
+            <span class="text-xs font-bold block mb-1.5">🔹 ንዑስ ብቃቶች</span>
+            <div class="flex flex-wrap gap-1.5">
+              ${comp.subCompetencies.map(s => `
+                <span class="px-2.5 py-1 rounded-lg border text-[11px] font-semibold"
+                  style="background-color: var(--bg-page); border-color: var(--border-color);">${escapeHtml(s)}</span>
+              `).join("")}
+            </div>
+          </div>
+        </div>
+
+        <!-- Level & Indicator Switcher -->
+        <div class="rounded-2xl border p-4 space-y-3" style="background-color: var(--bg-card); border-color: var(--border-color);">
+          <h3 class="ethiopic-heading text-sm font-bold">የብቃት ደረጃዎችና ባህርያዊ አመልካቾች</h3>
+
+          <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl" style="background-color: var(--bg-secondary);">
+            <button onclick="state.drawerFamily='leader'; renderDrawerBody();"
+              class="min-h-[40px] rounded-lg text-xs font-bold transition"
+              style="background-color: ${state.drawerFamily === "leader" ? "var(--color-primary)" : "transparent"}; color: ${state.drawerFamily === "leader" ? "var(--color-primary-fg)" : "var(--text-main)"};">
+              ሥራ መሪ
+            </button>
+            <button onclick="state.drawerFamily='prof'; renderDrawerBody();"
+              class="min-h-[40px] rounded-lg text-xs font-bold transition"
+              style="background-color: ${state.drawerFamily === "prof" ? "var(--color-primary)" : "transparent"}; color: ${state.drawerFamily === "prof" ? "var(--color-primary-fg)" : "var(--text-main)"};">
+              ፕሮፌሽናል
+            </button>
+          </div>
+
+          <div class="grid grid-cols-3 gap-1.5">
+            ${["I", "II", "III"].map(lvl => {
+              const active = state.drawerLevel === lvl;
+              return `
+                <button onclick="state.drawerLevel='${lvl}'; renderDrawerBody();"
+                  class="min-h-[40px] rounded-xl text-xs font-extrabold border transition"
+                  style="background-color: ${active ? "var(--color-accent)" : "var(--bg-page)"}; color: ${active ? "var(--color-accent-ink)" : "var(--text-main)"}; border-color: ${active ? "var(--color-accent)" : "var(--border-color)"};">
+                  ደረጃ ${lvl}
+                </button>
+              `;
+            }).join("")}
+          </div>
+
+          <p class="ethiopic-prose text-xs p-3 rounded-xl border" style="background-color: var(--bg-secondary); border-color: var(--border-color);">
+            ${escapeHtml(lvlData.descriptor)}
+          </p>
+
+          <div class="space-y-1.5">
+            <span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
+              ✓ ውጤታማ ባህሪ
+            </span>
+            ${lvlData.effective.map(item => `
+              <div class="ethiopic-prose p-2.5 rounded-xl border text-xs" style="background-color: var(--bg-page); border-color: var(--border-color);">
+                • ${escapeHtml(item)}
+              </div>
+            `).join("")}
+          </div>
+
+          <div class="space-y-1.5">
+            <span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-bold"
+              style="background-color: color-mix(in srgb, var(--color-primary) 15%, transparent); color: var(--color-primary);">
+              ! ውጤታማ ያልሆነ ባህሪ
+            </span>
+            ${lvlData.ineffective.map(item => `
+              <div class="ethiopic-prose p-2.5 rounded-xl border text-xs" style="background-color: var(--bg-page); border-color: var(--border-color);">
+                • ${escapeHtml(item)}
+              </div>
+            `).join("")}
+          </div>
+        </div>
+
+        <!-- Personal Note Box -->
+        <div class="rounded-2xl border p-4 space-y-2" style="background-color: var(--bg-card); border-color: var(--border-color);">
+          <label for="drawer-note-input" class="text-xs font-bold block">📝 የግል ማስታወሻ</label>
+          <textarea id="drawer-note-input" rows="3"
+            oninput="saveCompNote('${comp.id}', this.value)"
+            placeholder="ስለዚህ ብቃት የግል ማስታወሻ ይጻፉ..."
+            class="w-full p-3 rounded-xl border text-xs outline-none"
+            style="background-color: var(--bg-page); border-color: var(--border-color); color: var(--text-main);">${escapeHtml(noteVal)}</textarea>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 11. MODALS, BACKUP / RESTORE & INITIALIZATION
+    // =========================================================================
+    function openMenuSheet() {
+      updateThemeButtons();
+      applyFontSettings();
+      document.getElementById("menu-sheet").classList.remove("hidden");
+    }
+
+    function closeMenuSheet() {
+      document.getElementById("menu-sheet").classList.add("hidden");
+    }
+
+    function openGlossaryModal() {
+      document.getElementById("glossary-filter-input").value = "";
+      renderGlossaryModalList("");
+      document.getElementById("glossary-modal").classList.remove("hidden");
+    }
+
+    function closeGlossaryModal() {
+      document.getElementById("glossary-modal").classList.add("hidden");
+    }
+
+    function renderGlossaryModalList(q) {
+      const term = (q || "").trim().toLowerCase();
+      const el = document.getElementById("glossary-modal-list");
+      const matches = GLOSSARY_TERMS.filter(g =>
+        !term || g.term.toLowerCase().includes(term) || g.def.toLowerCase().includes(term)
+      );
+      el.innerHTML = matches.length === 0
+        ? `<p class="text-center text-xs py-8" style="color: var(--text-muted);">ተዛማጅ ቃል አልተገኘም</p>`
+        : matches.map((g, i) => `
+          <div class="p-3 rounded-xl border space-y-1" style="background-color: var(--bg-page); border-color: var(--border-color);">
+            <p class="text-xs font-bold" style="color: var(--color-primary);">${i + 1}. ${escapeHtml(g.term)}</p>
+            <p class="ethiopic-prose text-xs" style="color: var(--text-muted);">${escapeHtml(g.def)}</p>
+          </div>
+        `).join("");
+    }
+
+    function openProfileModal() {
+      document.getElementById("modal-profile-name").value = state.profile.name || "";
+      document.getElementById("modal-profile-role").value = state.profile.role || "Both / exploring";
+      document.getElementById("modal-profile-target").value = String(state.profile.dailyTarget || 20);
+      document.getElementById("profile-modal").classList.remove("hidden");
+    }
+
+    function closeProfileModal() {
+      document.getElementById("profile-modal").classList.add("hidden");
+    }
+
+    function saveProfileFromModal() {
+      state.profile.name = (document.getElementById("modal-profile-name").value || "").trim();
+      state.profile.role = document.getElementById("modal-profile-role").value;
+      state.profile.dailyTarget = Number(document.getElementById("modal-profile-target").value) || 20;
+      state.profile.onboarded = true;
+      persistAll();
+      closeProfileModal();
+      renderCurrentScreen();
+      showToast("የግል መረጃ ተቀምጧል");
+    }
+
+    function openAboutModal() {
+      document.getElementById("about-modal").classList.remove("hidden");
+    }
+
+    function closeAboutModal() {
+      document.getElementById("about-modal").classList.add("hidden");
+    }
+
+    function exportUserDataJson() {
+      try {
+        const payload = {
+          app: "ethio-civil-service-competency-framework",
+          exportedAt: new Date().toISOString(),
+          profile: state.profile,
+          preferences: {
+            themeMode: state.themeMode,
+            fontSize: state.fontSize,
+            fontStyle: state.fontStyle
+          },
+          bookmarks: state.bookmarks,
+          notes: state.notes,
+          readIds: state.readIds,
+          scores: state.scores,
+          posChecks: state.posChecks,
+          negChecks: state.negChecks,
+          streak: state.streak
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `ethio-civil-service-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast("የውሂብ ምትኬ ተወርዷል (JSON)");
+      } catch (e) {
+        showToast("ምትኬ ማውረድ አልተቻለም");
+      }
+    }
+
+    function importUserDataJson(event) {
+      const file = event && event.target && event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const parsed = JSON.parse(String(e.target && e.target.result ? e.target.result : "{}"));
+          if (parsed.profile && typeof parsed.profile === "object") {
+            state.profile = Object.assign({}, defaultProfile, parsed.profile, { onboarded: true });
+          }
+          if (parsed.preferences) {
+            if (parsed.preferences.themeMode) state.themeMode = parsed.preferences.themeMode;
+            if (parsed.preferences.fontSize) state.fontSize = Number(parsed.preferences.fontSize) || 18;
+            if (parsed.preferences.fontStyle) state.fontStyle = parsed.preferences.fontStyle;
+          }
+          if (Array.isArray(parsed.bookmarks)) state.bookmarks = parsed.bookmarks;
+          if (parsed.notes && typeof parsed.notes === "object") state.notes = parsed.notes;
+          if (Array.isArray(parsed.readIds)) state.readIds = parsed.readIds;
+          if (parsed.scores && typeof parsed.scores === "object") state.scores = parsed.scores;
+          if (parsed.posChecks && typeof parsed.posChecks === "object") state.posChecks = parsed.posChecks;
+          if (parsed.negChecks && typeof parsed.negChecks === "object") state.negChecks = parsed.negChecks;
+          if (parsed.streak && typeof parsed.streak === "object") state.streak = parsed.streak;
+
+          applyTheme(state.themeMode);
+          applyFontSettings();
+          persistAll();
+          closeAboutModal();
+          navigateScreen("home");
+          showToast("ምትኬ በተሳካ ሁኔታ ተመልሷል");
+        } catch (err) {
+          showToast("የፋይሉ ቅርጸት ትክክል አይደለም");
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    }
+
+    function copyCapacitorCmd() {
+      const pre = document.getElementById("capacitor-cmd");
+      const text = pre ? pre.innerText : "";
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("ትዕዛዙ ተቀድቷል");
+      } catch (e) {
+        showToast("መቅዳት አልተቻለም");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function renderCurrentScreen() {
+      const vp = document.getElementById("main-viewport");
+      if (!vp) return;
+      updateNavActive();
+      updateSavedBadge();
+
+      if (state.screen === "onboarding") {
+        vp.innerHTML = renderOnboarding();
+      } else if (state.screen === "home") {
+        vp.innerHTML = renderHomeScreen();
+      } else if (state.screen === "dashboard") {
+        vp.innerHTML = renderDashboardScreen();
+      } else if (state.screen === "competency") {
+        vp.innerHTML = renderCompetencyScreen();
+      } else if (state.screen === "myspace") {
+        vp.innerHTML = renderMySpaceScreen();
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      applyTheme(state.themeMode);
+      applyFontSettings();
+      updateSavedBadge();
+      if (!state.profile || !state.profile.onboarded) {
+        state.screen = "onboarding";
+        state.onboardingStep = 1;
+      }
+      navigateScreen(state.screen);
+    });
+  </script>
+</body>
+</html>
