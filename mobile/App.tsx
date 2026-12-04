@@ -32,7 +32,7 @@ export default function App() {
  const [cluster,setCluster]=useState<string>("All");
  const title:Record<Screen,string>={home:"Home",framework:"Competency Framework",study:"Study Sections",practice:"Practice Assessment",progress:"My Learning Progress"};
  const goFramework=()=>{setCluster("All");setScreen("framework");};
- return <SafeAreaView style={s.safe}><StatusBar barStyle="dark-content" backgroundColor={C.paper}/><ScrollView contentContainerStyle={s.container}>
+ return <SafeAreaView style={s.safe}><StatusBar barStyle="dark-content"/><ScrollView contentContainerStyle={s.container}>
   <View style={s.brand}><View style={s.logo}><Text style={s.logoText}>EC</Text></View><View><Text style={s.brandName}>EthioCompetence</Text><Text style={s.brandCaption}>CIVIL SERVICE • LEARNING</Text></View></View>
   {screen!=="home"&&<Pressable onPress={()=>setScreen("home")} style={s.back}><Text style={s.backText}>‹  Back to Home</Text></Pressable>}
   {screen==="home"?<>
