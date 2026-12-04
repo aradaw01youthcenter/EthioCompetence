@@ -1,20 +1,8 @@
 {
-  "expo": {
-    "name": "EthioCompetence",
-    "slug": "ethiocompetence",
-    "version": "0.1.0",
-    "orientation": "portrait",
-    "userInterfaceStyle": "light",
-    "android": {
-      "package": "org.ethiocompetence.app",
-      "versionCode": 1,
-      "adaptiveIcon": {
-        "backgroundColor": "#F4F1E8"
-      }
-    },
-    "plugins": [],
-    "experiments": {
-      "typedRoutes": true
-    }
+  "expo":{
+    "name":"EthioCompetence","slug":"ethiocompetence","version":"0.1.0","orientation":"portrait","userInterfaceStyle":"light",
+    "android":{"package":"org.ethiocompetence.app","versionCode":2,"minSdkVersion":29,"adaptiveIcon":{"backgroundColor":"#F4F1E8"}},
+    "plugins":[["expo-build-properties",{"android":{"minSdkVersion":29,"enableProguardInReleaseBuilds":true,"enableShrinkResourcesInReleaseBuilds":true}}]],
+    "experiments":{"typedRoutes":true}
   }
 }
