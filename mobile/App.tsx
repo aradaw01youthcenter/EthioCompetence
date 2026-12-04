@@ -37,7 +37,7 @@ export default function App() {
   <View style={s.brand}><View style={s.logo}><Text style={s.logoText}>EC</Text></View><View><Text style={s.brandName}>EthioCompetence</Text><Text style={s.brandCaption}>CIVIL SERVICE • LEARNING</Text></View></View>
   {screen!=="home"&&<Pressable onPress={()=>setScreen("home")} style={s.back}><Text style={s.backText}>‹  Back to Home</Text></Pressable>}
   {screen==="home"?<>
-   <View style={s.hero}><Text style={s.eyebrow}>YOUR PROFESSIONAL GROWTH</Text><Text style={s.headline}>Build competence.{"\n"}Serve with confidence.</Text><Text style={s.heroBody}>A structured learning companion for Ethiopia’s civil servants.</Text><View style={s.pill}><Text style={s.pillText}>PHASE 4 • FRAMEWORK LEARNING</Text></View></View>
+   <View style={s.hero}><Text style={s.eyebrow}>ETHIOPIAN PUBLIC SERVICE</Text><Text style={s.headline}>Build competence.{"\n"}Serve with confidence.</Text><Text style={s.heroBody}>A practical companion for growing your professional skills, one competency at a time.</Text><View style={s.pill}><Text style={s.pillText}>YOUR LEARNING JOURNEY</Text></View></View>
    <View style={s.sectionHead}><Text style={s.section}>LEARNING</Text><Text style={s.sectionNote}>Choose where to begin</Text></View>
    <Card icon="▤" title="Competency Framework" subtitle="Browse 15 competency units in Work, People and Results" onPress={goFramework}/>
    <Card icon="◉" title="Study Sections" subtitle="Explore structured competency learning" onPress={()=>setScreen("study")}/>
