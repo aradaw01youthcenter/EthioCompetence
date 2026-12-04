@@ -22,6 +22,6 @@ jobs:
       - name: Format check
         run: deno fmt --check supabase/functions/submit-section-quiz
       - name: Unit tests
-        run: deno test --no-check supabase/functions/submit-section-quiz/validation.test.ts
+        run: deno test supabase/functions/submit-section-quiz/validation.test.ts
       - name: Type check
         run: deno check supabase/functions/submit-section-quiz/index.ts
