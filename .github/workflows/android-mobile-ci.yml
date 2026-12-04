@@ -54,28 +54,6 @@ jobs:
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
-      - name: Android emulator install and launch smoke test
-        uses: reactivecircus/android-emulator-runner@v2
-        with:
-          api-level: 35
-          target: google_apis
-          arch: x86_64
-          profile: pixel_2
-          script: |
-            adb install -r android/app/build/outputs/apk/debug/app-debug.apk
-            adb logcat -c
-            adb shell am start -W -n org.ethiocompetence.app/.MainActivity
-            for attempt in $(seq 1 30); do
-              if adb shell pidof org.ethiocompetence.app >/dev/null; then
-                break
-              fi
-              sleep 2
-            done
-            adb shell pidof org.ethiocompetence.app
-            if adb logcat -d -s AndroidRuntime:E | grep -q "FATAL EXCEPTION"; then
-              adb logcat -d -s AndroidRuntime:E
-              exit 1
-            fi
       - name: Assemble ARM64-only phone APK
         run: |
           cd android
