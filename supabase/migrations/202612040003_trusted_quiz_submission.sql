@@ -55,6 +55,10 @@ begin
 
   v_hash := encode(digest(p_section_id::text || ':' || p_answers::text, 'sha256'),'hex');
 
+  -- Serialize submissions per learner so idempotency and the rolling rate limit
+  -- remain correct under concurrent requests.
+  perform pg_advisory_xact_lock(hashtextextended(p_user_id::text, 0));
+
   select * into v_existing
   from public.section_quiz_attempts
   where user_id=p_user_id and submission_key=p_submission_key;
@@ -105,6 +109,9 @@ begin
       raise exception 'empty_answer' using errcode='22023';
     end if;
 
+    if jsonb_typeof(v_question.choices) <> 'array' then
+      raise exception 'question_choices_invalid' using errcode='22023';
+    end if;
     select array_agg(distinct coalesce(c->>'id',c->>'choice_id',c #>> '{}') order by coalesce(c->>'id',c->>'choice_id',c #>> '{}'))
       into v_valid_ids from jsonb_array_elements(v_question.choices) c;
 
