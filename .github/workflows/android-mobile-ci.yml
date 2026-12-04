@@ -49,11 +49,19 @@ jobs:
           yes | "$SDKMANAGER" --licenses >/dev/null
       - name: Install Android SDK packages
         run: sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0"
-      - name: Assemble ARM64-only phone APK
+      - name: Assemble standalone ARM64 release APK
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug -PreactNativeArchitectures=arm64-v8a --no-daemon
+          ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a --no-daemon
+          APK="app/build/outputs/apk/release/app-release.apk"
+          test -s "$APK"
+          unzip -l "$APK" | grep -q 'assets/index.android.bundle'
+          unzip -l "$APK" | grep -q 'lib/arm64-v8a/'
+          if unzip -l "$APK" | grep -Eq 'lib/(armeabi-v7a|x86|x86_64)/'; then
+            echo "Unexpected non-ARM64 native libraries in phone APK"
+            exit 1
+          fi
       - name: Upload dependency diagnostics
         if: always()
         uses: actions/upload-artifact@v4
@@ -64,9 +72,9 @@ jobs:
             mobile/npm-audit.json
           if-no-files-found: warn
           retention-days: 7
-      - name: Upload debug APK
+      - name: Upload standalone phone APK
         uses: actions/upload-artifact@v4
         with:
-          name: ethiocompetence-arm64-debug-apk
-          path: mobile/android/app/build/outputs/apk/debug/app-debug.apk
+          name: ethiocompetence-arm64-standalone-apk
+          path: mobile/android/app/build/outputs/apk/release/app-release.apk
           retention-days: 7
