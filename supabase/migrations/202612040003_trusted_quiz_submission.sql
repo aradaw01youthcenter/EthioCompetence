@@ -25,7 +25,7 @@ create or replace function public.submit_section_quiz_trusted(
 ) returns jsonb
 language plpgsql
 security definer
-set search_path = public, pg_temp
+set search_path = public, extensions, pg_temp
 as $$
 declare
   v_hash text;
