@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Pressable, ScrollView, StatusBar, StyleSheet, Text, View } from "react-native";
-import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaView } from "react-native";
 
 const C = { ink:"#203247", gold:"#A9823D", paper:"#F5F2EA", muted:"#6B737B", white:"#FFFFFF", pale:"#EAE3D4", line:"#DCD7CD", green:"#536B5B", soft:"#ECE8DF" };
 type Screen = "home" | "framework" | "study" | "practice" | "progress";
@@ -33,7 +33,7 @@ export default function App() {
  const [cluster,setCluster]=useState<string>("All");
  const title:Record<Screen,string>={home:"Home",framework:"Competency Framework",study:"Study Sections",practice:"Practice Assessment",progress:"My Learning Progress"};
  const goFramework=()=>{setCluster("All");setScreen("framework");};
- return <SafeAreaProvider><SafeAreaView style={s.safe} edges={["top","bottom"]}><StatusBar barStyle="dark-content"/><ScrollView contentContainerStyle={s.container}>
+ return <SafeAreaView style={s.safe}><StatusBar barStyle="dark-content"/><ScrollView contentContainerStyle={s.container}>
   <View style={s.brand}><View style={s.logo}><Text style={s.logoText}>EC</Text></View><View><Text style={s.brandName}>EthioCompetence</Text><Text style={s.brandCaption}>CIVIL SERVICE • LEARNING</Text></View></View>
   {screen!=="home"&&<Pressable onPress={()=>setScreen("home")} style={s.back}><Text style={s.backText}>‹  Back to Home</Text></Pressable>}
   {screen==="home"?<>
@@ -59,7 +59,7 @@ export default function App() {
    <Text style={s.pageTitle}>{title[screen]}</Text><View style={s.note}><Text style={s.noteTitle}>Progress tracking is a later milestone</Text><Text style={s.noteBody}>This release does not persist learner completion, streaks or scores. Local-first progress storage and privacy-safe migration will be implemented only after the content and data model are validated.</Text></View><Pressable onPress={goFramework} style={s.primary}><Text style={s.primaryText}>Browse competencies</Text></Pressable>
   </>}
   <Text style={s.footer}>EthioCompetence · Android learning companion</Text>
- </ScrollView></SafeAreaView></SafeAreaProvider>;
+ </ScrollView></SafeAreaView>;
 }
 const s=StyleSheet.create({
  safe:{flex:1,backgroundColor:C.paper},
@@ -92,7 +92,7 @@ const s=StyleSheet.create({
  footer:{textAlign:"center",fontSize:11,color:C.muted,marginTop:28},
  back:{marginBottom:12,alignSelf:"flex-start",paddingVertical:5},
  backText:{color:C.green,fontWeight:"700",fontSize:14},
- pageTitle:{fontSize:25,fontWeight:"750",color:C.ink,marginBottom:8},
+ pageTitle:{fontSize:25,fontWeight:"700",color:C.ink,marginBottom:8},
  intro:{fontSize:14,color:C.muted,lineHeight:21,marginBottom:16},
  filters:{flexDirection:"row",flexWrap:"wrap",gap:8,marginBottom:14},
  filter:{borderWidth:1,borderColor:"#CFC9BD",borderRadius:8,paddingVertical:8,paddingHorizontal:15,backgroundColor:"#FAF8F3"},
