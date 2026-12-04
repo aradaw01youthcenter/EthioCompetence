@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { Pressable, ScrollView, StatusBar, StyleSheet, Text, View } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 
-const C = { ink:"#172B4D", gold:"#B58A35", paper:"#F7F5EF", muted:"#64748B", white:"#FFFFFF", pale:"#F4EBD6", line:"#E7E5DF" };
+const C = { ink:"#203247", gold:"#A9823D", paper:"#F5F2EA", muted:"#6B737B", white:"#FFFFFF", pale:"#EAE3D4", line:"#DCD7CD", green:"#536B5B", soft:"#ECE8DF" };
 type Screen = "home" | "framework" | "study" | "practice" | "progress";
 const units = [
  {n:1,cluster:"Work",name:"Strategic Thinking",desc:"Align work with institutional mission, goals and longer-term priorities; analyze context and use evidence."},
@@ -38,17 +38,17 @@ export default function App() {
   {screen!=="home"&&<Pressable onPress={()=>setScreen("home")} style={s.back}><Text style={s.backText}>‹  Back to Home</Text></Pressable>}
   {screen==="home"?<>
    <View style={s.hero}><Text style={s.eyebrow}>YOUR PROFESSIONAL GROWTH</Text><Text style={s.headline}>Build competence.{"\n"}Serve with confidence.</Text><Text style={s.heroBody}>A structured learning companion for Ethiopia’s civil servants.</Text><View style={s.pill}><Text style={s.pillText}>PHASE 4 • FRAMEWORK LEARNING</Text></View></View>
-   <Text style={s.section}>LEARNING SPACE</Text>
+   <View style={s.sectionHead}><Text style={s.section}>LEARNING</Text><Text style={s.sectionNote}>Choose where to begin</Text></View>
    <Card icon="▤" title="Competency Framework" subtitle="Browse 15 competency units in Work, People and Results" onPress={goFramework}/>
    <Card icon="◉" title="Study Sections" subtitle="Explore structured competency learning" onPress={()=>setScreen("study")}/>
    <Card icon="✓" title="Practice Assessment" subtitle="Scenario-based practice is planned for the next phase" onPress={()=>setScreen("practice")}/>
    <Card icon="▧" title="My Learning Progress" subtitle="Progress persistence is not yet enabled" onPress={()=>setScreen("progress")}/>
-   <View style={s.note}><Text style={s.noteTitle}>Content integrity</Text><Text style={s.noteBody}>Framework overview is mapped from the uploaded Ethiopian Civil Service Commission Behavioral Competency Framework (Meskerem 2017). Full indicator-level content is being structured and reviewed before publication.</Text></View>
+   <Text style={s.homeFoot}>Built around the Ethiopian Civil Service competency framework.</Text>
   </>:screen==="framework"?<>
-   <Text style={s.pageTitle}>{title[screen]}</Text><Text style={s.intro}>15 behavioral competency units grouped into three broad clusters. Select a cluster to filter.</Text>
+   <Text style={s.pageTitle}>{title[screen]}</Text><Text style={s.intro}>Explore the framework’s 15 competency areas. Filter by cluster to focus your reading.</Text>
    <View style={s.filters}>{["All",...clusters].map(x=><Pressable key={x} onPress={()=>setCluster(x)} style={[s.filter,cluster===x&&s.filterActive]}><Text style={[s.filterText,cluster===x&&s.filterTextActive]}>{x}</Text></Pressable>)}</View>
    {clusters.filter(x=>cluster==="All"||cluster===x).map(x=><View key={x}><Text style={s.cluster}>{x.toUpperCase()} · {units.filter(u=>u.cluster===x).length} UNITS</Text>{units.filter(u=>u.cluster===x).map(item=><Unit key={item.n} item={item}/>)}</View>)}
-   <Text style={s.source}>Source: Federal Civil Service Commission, Behavioral Competency Framework, Meskerem 2017. This is a concise app summary, not a verbatim reproduction of the full framework.</Text>
+   <Text style={s.source}>Source: Federal Civil Service Commission, Behavioral Competency Framework, Meskerem 2017. A concise learning summary of the framework.</Text>
   </>:screen==="study"?<>
    <Text style={s.pageTitle}>{title[screen]}</Text><Text style={s.intro}>The learning catalogue is organized by the framework clusters. Detailed lesson text, observable indicators and role-specific levels are being built as structured content in Phase 4.</Text>
    {clusters.map(x=><Card key={x} icon="▤" title={x} subtitle={units.filter(u=>u.cluster===x).length+" competency units"} onPress={()=>{setCluster(x);setScreen("framework");}}/>)}
@@ -61,4 +61,50 @@ export default function App() {
   <Text style={s.footer}>EthioCompetence · Android learning companion</Text>
  </ScrollView></SafeAreaView></SafeAreaProvider>;
 }
-const s=StyleSheet.create({safe:{flex:1,backgroundColor:C.paper},container:{paddingHorizontal:20,paddingTop:8,paddingBottom:48},brand:{flexDirection:"row",alignItems:"center",gap:12,marginBottom:22},logo:{width:48,height:48,borderRadius:15,backgroundColor:C.ink,alignItems:"center",justifyContent:"center",borderWidth:1.5,borderColor:C.gold},logoText:{color:C.white,fontWeight:"800",fontSize:18},brandName:{fontSize:19,fontWeight:"800",color:C.ink},brandCaption:{fontSize:10,letterSpacing:1.4,color:C.muted,marginTop:3},hero:{backgroundColor:C.ink,borderRadius:24,padding:24,marginBottom:26},eyebrow:{color:"#E8C777",fontSize:10,fontWeight:"700",letterSpacing:1.5},headline:{color:C.white,fontSize:30,fontWeight:"800",lineHeight:36,marginTop:12},heroBody:{color:"#D5DFEA",fontSize:14,lineHeight:21,marginTop:12},pill:{alignSelf:"flex-start",marginTop:18,borderColor:"#7C8CA4",borderWidth:1,borderRadius:20,paddingVertical:7,paddingHorizontal:10},pillText:{color:"#E8C777",fontSize:9,fontWeight:"700",letterSpacing:1},section:{fontSize:11,fontWeight:"800",letterSpacing:1.5,color:C.muted,marginBottom:12},card:{backgroundColor:C.white,borderRadius:17,padding:16,marginBottom:11,flexDirection:"row",alignItems:"center",gap:13,borderWidth:1,borderColor:C.line,minHeight:82},pressed:{opacity:0.75},icon:{width:42,height:42,borderRadius:13,backgroundColor:C.pale,alignItems:"center",justifyContent:"center"},iconText:{color:C.ink,fontSize:20},cardTitle:{fontSize:15,fontWeight:"700",color:C.ink},cardSub:{fontSize:12,color:C.muted,marginTop:5,lineHeight:17},chev:{fontSize:26,color:C.gold},note:{backgroundColor:"#EEEAE0",borderRadius:16,padding:17,marginTop:13},noteTitle:{fontWeight:"800",fontSize:13,color:C.ink},noteBody:{fontSize:12,color:"#536174",lineHeight:18,marginTop:6},footer:{textAlign:"center",fontSize:11,color:C.muted,marginTop:24},back:{marginBottom:12,alignSelf:"flex-start"},backText:{color:C.gold,fontWeight:"700"},pageTitle:{fontSize:25,fontWeight:"800",color:C.ink,marginBottom:8},intro:{fontSize:14,color:C.muted,lineHeight:21,marginBottom:16},filters:{flexDirection:"row",flexWrap:"wrap",gap:8,marginBottom:14},filter:{borderWidth:1,borderColor:"#D9D5CB",borderRadius:22,paddingVertical:8,paddingHorizontal:15},filterActive:{backgroundColor:C.ink,borderColor:C.ink},filterText:{fontSize:12,color:C.ink,fontWeight:"600"},filterTextActive:{color:C.white},cluster:{fontSize:11,letterSpacing:1.3,fontWeight:"800",color:C.gold,marginTop:12,marginBottom:8},unit:{backgroundColor:C.white,borderRadius:14,padding:14,marginBottom:9,flexDirection:"row",gap:12,borderWidth:1,borderColor:C.line},unitNo:{color:C.gold,fontSize:14,fontWeight:"800",width:25},unitTitle:{fontSize:14,fontWeight:"700",color:C.ink},unitDesc:{fontSize:12,lineHeight:18,color:C.muted,marginTop:5},source:{fontSize:10,lineHeight:15,color:C.muted,marginTop:15},primary:{backgroundColor:C.ink,padding:15,borderRadius:14,alignItems:"center",marginTop:16},primaryText:{color:C.white,fontWeight:"700"}});
+const s=StyleSheet.create({
+ safe:{flex:1,backgroundColor:C.paper},
+ container:{paddingHorizontal:22,paddingTop:12,paddingBottom:32},
+ brand:{flexDirection:"row",alignItems:"center",gap:12,marginBottom:24},
+ logo:{width:42,height:42,borderRadius:8,backgroundColor:C.ink,alignItems:"center",justifyContent:"center",borderWidth:1,borderColor:C.gold},
+ logoText:{color:C.white,fontWeight:"800",fontSize:16},
+ brandName:{fontSize:18,fontWeight:"700",color:C.ink,letterSpacing:-0.3},
+ brandCaption:{fontSize:10,letterSpacing:1,color:C.muted,marginTop:3},
+ welcome:{backgroundColor:C.ink,padding:23,borderRadius:12,marginBottom:28},
+ welcomeKicker:{fontSize:10,fontWeight:"700",letterSpacing:1.4,color:"#D8BD82"},
+ headline:{color:C.white,fontSize:27,fontWeight:"700",lineHeight:34,marginTop:13,letterSpacing:-0.6},
+ heroBody:{color:"#E1E4E5",fontSize:15,lineHeight:23,marginTop:12},
+ rule:{height:1,backgroundColor:"#536174",marginTop:22,marginBottom:13},
+ welcomeFoot:{fontSize:10,letterSpacing:1.2,fontWeight:"700",color:"#D8BD82"},
+ sectionHead:{marginBottom:13},
+ section:{fontSize:11,fontWeight:"800",letterSpacing:1.5,color:C.green},
+ sectionNote:{fontSize:14,color:C.muted,marginTop:5},
+ card:{backgroundColor:C.white,borderRadius:10,padding:15,marginBottom:10,flexDirection:"row",alignItems:"center",gap:13,borderWidth:1,borderColor:C.line,minHeight:78},
+ pressed:{backgroundColor:C.soft},
+ icon:{width:38,height:38,borderRadius:8,backgroundColor:C.soft,alignItems:"center",justifyContent:"center"},
+ iconText:{color:C.green,fontSize:19,fontWeight:"600"},
+ cardTitle:{fontSize:15,fontWeight:"700",color:C.ink},
+ cardSub:{fontSize:13,color:C.muted,marginTop:4,lineHeight:19},
+ chev:{fontSize:24,color:C.gold},
+ note:{backgroundColor:C.soft,borderRadius:10,padding:16,marginTop:12},
+ noteTitle:{fontWeight:"700",fontSize:13,color:C.ink},
+ noteBody:{fontSize:13,color:"#536174",lineHeight:19,marginTop:6},
+ homeFoot:{fontSize:12,color:C.muted,lineHeight:18,marginTop:18},
+ footer:{textAlign:"center",fontSize:11,color:C.muted,marginTop:28},
+ back:{marginBottom:12,alignSelf:"flex-start",paddingVertical:5},
+ backText:{color:C.green,fontWeight:"700",fontSize:14},
+ pageTitle:{fontSize:25,fontWeight:"750",color:C.ink,marginBottom:8},
+ intro:{fontSize:14,color:C.muted,lineHeight:21,marginBottom:16},
+ filters:{flexDirection:"row",flexWrap:"wrap",gap:8,marginBottom:14},
+ filter:{borderWidth:1,borderColor:"#CFC9BD",borderRadius:8,paddingVertical:8,paddingHorizontal:15,backgroundColor:"#FAF8F3"},
+ filterActive:{backgroundColor:C.ink,borderColor:C.ink},
+ filterText:{fontSize:13,color:C.ink,fontWeight:"600"},
+ filterTextActive:{color:C.white},
+ cluster:{fontSize:11,letterSpacing:1.1,fontWeight:"800",color:C.green,marginTop:15,marginBottom:9},
+ unit:{backgroundColor:C.white,borderRadius:9,padding:15,marginBottom:9,flexDirection:"row",gap:12,borderWidth:1,borderColor:C.line},
+ unitNo:{color:C.gold,fontSize:13,fontWeight:"800",width:25},
+ unitTitle:{fontSize:15,fontWeight:"700",color:C.ink,lineHeight:21},
+ unitDesc:{fontSize:13,lineHeight:20,color:C.muted,marginTop:5},
+ source:{fontSize:11,lineHeight:16,color:C.muted,marginTop:15},
+ primary:{backgroundColor:C.green,padding:15,borderRadius:9,alignItems:"center",marginTop:16},
+ primaryText:{color:C.white,fontWeight:"700"},
+});
