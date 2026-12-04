@@ -23,3 +23,10 @@ Cache only published framework data and prompt/choice payloads in SQLite. Queue 
 
 ## Honest status
 Foundation files are committed to this feature branch. This is not an end-to-end runnable Android app yet: inspected root paths did not reveal README, package.json, app.json or app.config.ts; no Supabase migration has been applied and no Android build has run. Do not merge until integration and CI verification are complete.
+
+
+## Post-merge security follow-up (2026-12-04)
+- Migration `202612040002_lock_progress_client_writes.sql` drops authenticated client INSERT/UPDATE policies on `user_section_progress`. Learners can still read their own progress; clients cannot forge `quiz_unlocked`, `section_completed`, or completion block state through direct table writes.
+- Trusted server-side functions must own progress writes and unlock decisions. Keep service-role credentials server-only; do not expose them in mobile bundles.
+- This migration is additive and uses `DROP POLICY IF EXISTS`; review migration history/schema and apply it once through the normal Supabase migration pipeline. It has not been applied to a live project by this change.
+- Still required: implement authenticated, rate-limited, idempotent server grading/submission and transactional unlock; add cross-user/RLS integration tests and Android build CI. This follow-up closes the direct client-write path but is not a complete grading backend.
