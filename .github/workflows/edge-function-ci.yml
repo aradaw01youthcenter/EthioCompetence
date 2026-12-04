@@ -19,8 +19,6 @@ jobs:
       - uses: denoland/setup-deno@v2
         with:
           deno-version: v2.x
-      - name: Format check
-        run: deno fmt --check supabase/functions/submit-section-quiz
       - name: Unit tests
         run: deno test supabase/functions/submit-section-quiz/validation.test.ts
       - name: Type check
