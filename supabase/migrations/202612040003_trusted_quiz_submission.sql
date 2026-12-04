@@ -128,7 +128,7 @@ begin
   insert into public.section_quiz_attempts
     (user_id,section_id,question_ids,answers,correct_count,total_questions,score_percent,passed,submission_key,submission_payload_hash)
   values
-    (p_user_id,p_section_id,(select array_agg(key::uuid) from jsonb_object_keys(p_answers) key),
+    (p_user_id,p_section_id,(select array_agg(question_id_text::uuid) from jsonb_object_keys(p_answers) as q(question_id_text)),
      p_answers,v_correct,v_total,v_score,v_passed,p_submission_key,v_hash)
   returning id into v_attempt_id;
 
