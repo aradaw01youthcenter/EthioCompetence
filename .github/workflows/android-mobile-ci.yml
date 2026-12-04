@@ -22,8 +22,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Install dependencies
-        run: npm install --package-lock-only && npm ci
+      - name: Generate dependency lock and install
+        run: |
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+          npm ci --no-audit --no-fund
+      - name: Capture dependency audit report
+        if: always()
+        run: npm audit --json > npm-audit.json || true
       - name: TypeScript validation
         run: npm run typecheck
       - name: Export Android JS bundle
@@ -49,6 +54,16 @@ jobs:
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
+      - name: Upload dependency diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-dependency-diagnostics
+          path: |
+            mobile/package-lock.json
+            mobile/npm-audit.json
+          if-no-files-found: error
+          retention-days: 7
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
