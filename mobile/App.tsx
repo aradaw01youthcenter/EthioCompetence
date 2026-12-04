@@ -8,7 +8,7 @@ function Feature({ title, subtitle, icon }: { title: string; subtitle: string; i
 }
 
 export default function App() {
-  return <SafeAreaView style={styles.safe}><StatusBar barStyle="dark-content" backgroundColor={colors.paper}/><ScrollView contentContainerStyle={styles.container}>
+  return <SafeAreaView style={styles.safe}><StatusBar barStyle="dark-content"/><ScrollView contentContainerStyle={styles.container}>
     <View style={styles.brand}><View style={styles.logo}><Text style={styles.logoText}>EC</Text></View><View><Text style={styles.brandName}>EthioCompetence</Text><Text style={styles.brandCaption}>CIVIL SERVICE • LEARNING</Text></View></View>
     <View style={styles.hero}><Text style={styles.eyebrow}>YOUR PROFESSIONAL GROWTH</Text><Text style={styles.headline}>Build competence.{ "\n" }Serve with confidence.</Text><Text style={styles.heroBody}>A structured learning companion for Ethiopia’s civil servants.</Text><View style={styles.pill}><Text style={styles.pillText}>ANDROID FOUNDATION • PREVIEW</Text></View></View>
     <Text style={styles.sectionLabel}>LEARNING SPACE</Text>
