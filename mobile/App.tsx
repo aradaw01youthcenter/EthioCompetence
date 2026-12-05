@@ -109,3 +109,5 @@ const s=StyleSheet.create({
  primaryText:{color:C.white,fontWeight:"700"},
 });
 // CI refresh: validate this PR against the merged Android lockfile/audit baseline (PR #6).
+
+// CI trigger after syncing the exact committed npm lockfile from the merged base.
