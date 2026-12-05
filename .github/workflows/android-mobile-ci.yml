@@ -4,12 +4,14 @@ on:
   pull_request:
     paths:
       - "mobile/**"
+      - "supabase/migrations/**"
       - ".github/workflows/android-mobile-ci.yml"
   push:
     # The active integration branch is the PR base; main is not yet the delivery branch.
     branches: [main, feat/android-mobile-foundation]
     paths:
       - "mobile/**"
+      - "supabase/migrations/**"
       - ".github/workflows/android-mobile-ci.yml"
 permissions:
   contents: read
