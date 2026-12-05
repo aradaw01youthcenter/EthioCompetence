@@ -6,7 +6,8 @@ on:
       - "mobile/**"
       - ".github/workflows/android-mobile-ci.yml"
   push:
-    branches: [main]
+    # The active integration branch is the PR base; main is not yet the delivery branch.
+    branches: [main, feat/android-mobile-foundation]
     paths:
       - "mobile/**"
       - ".github/workflows/android-mobile-ci.yml"
@@ -100,7 +101,8 @@ jobs:
             echo "Unexpected non-ARM64 native libraries in phone APK"
             exit 1
           fi
-      - name: Sign and verify standalone APK
+      - name: Sign and verify release APK with persistent identity
+        if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/feat/android-mobile-foundation')
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
@@ -109,35 +111,24 @@ jobs:
         run: |
           set -euo pipefail
           APK="android/app/build/outputs/apk/release/app-release.apk"
-          UNSIGNED="${APK%.apk}-unsigned.apk"
-          mv "$APK" "$UNSIGNED"
-          if [ "${GITHUB_EVENT_NAME}" = "push" ] && [ "${GITHUB_REF}" = "refs/heads/main" ]; then
-            : "${ANDROID_KEYSTORE_BASE64:?Configure protected Android signing secrets before main-branch release builds}"
-            : "${ANDROID_KEYSTORE_PASSWORD:?Missing keystore password}"
-            : "${ANDROID_KEY_ALIAS:?Missing key alias}"
-            : "${ANDROID_KEY_PASSWORD:?Missing key password}"
-            KEYSTORE="$RUNNER_TEMP/ethiocompetence-release.jks"
-            printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE"
-            test -s "$KEYSTORE"
-            KS_PASS="$ANDROID_KEYSTORE_PASSWORD"
-            KEY_ALIAS="$ANDROID_KEY_ALIAS"
-            KEY_PASS="$ANDROID_KEY_PASSWORD"
-          else
-            # PR artifacts are explicitly disposable test builds. Never distribute
-            # them as update-compatible releases; their key is not retained.
-            KEYSTORE="$RUNNER_TEMP/ethiocompetence-pr-test.jks"
-            KS_PASS="$(openssl rand -hex 24)"
-            KEY_ALIAS="ethiocompetence-pr"
-            KEY_PASS="$KS_PASS"
-            keytool -genkeypair -keystore "$KEYSTORE" -storepass "$KS_PASS" -keypass "$KEY_PASS" -alias "$KEY_ALIAS" -keyalg RSA -keysize 3072 -validity 10000 -dname "CN=EthioCompetence Test, OU=Android, O=EthioCompetence, C=ET"
-          fi
-          zipalign -f -v 4 "$UNSIGNED" "$APK"
-          SIGNED="${APK%.apk}-signed.apk"
-          apksigner sign --ks "$KEYSTORE" --ks-key-alias "$KEY_ALIAS" --ks-pass "pass:$KS_PASS" --key-pass "pass:$KEY_PASS" --out "$SIGNED" "$APK"
-          apksigner verify --verbose --print-certs "$SIGNED"
-          apksigner verify "$SIGNED"
-          mv "$SIGNED" "$APK"
+          : "${ANDROID_KEYSTORE_BASE64:?Configure protected Android signing secrets before release-branch builds}"
+          : "${ANDROID_KEYSTORE_PASSWORD:?Missing keystore password}"
+          : "${ANDROID_KEY_ALIAS:?Missing key alias}"
+          : "${ANDROID_KEY_PASSWORD:?Missing key password}"
+          KEYSTORE="$RUNNER_TEMP/ethiocompetence-release.jks"
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE"
+          test -s "$KEYSTORE"
+          zipalign -f -v 4 "$APK" "$RUNNER_TEMP/aligned.apk"
+          apksigner sign --ks "$KEYSTORE" --ks-key-alias "$ANDROID_KEY_ALIAS" --ks-pass "pass:$ANDROID_KEYSTORE_PASSWORD" --key-pass "pass:$ANDROID_KEY_PASSWORD" --out "$RUNNER_TEMP/signed.apk" "$RUNNER_TEMP/aligned.apk"
+          apksigner verify --verbose --print-certs "$RUNNER_TEMP/signed.apk"
+          apksigner verify "$RUNNER_TEMP/signed.apk"
+          mv "$RUNNER_TEMP/signed.apk" "$APK"
           test -s "$APK"
+      - name: Validate PR APK structure without creating a misleading install artifact
+        if: github.event_name == 'pull_request'
+        run: |
+          test -s android/app/build/outputs/apk/release/app-release.apk
+          echo "PR build is validation-only. No disposable-key APK is uploaded; installable APKs are emitted only from protected push builds."
       - name: Upload dependency diagnostics
         if: always()
         uses: actions/upload-artifact@v4
@@ -148,13 +139,10 @@ jobs:
             mobile/npm-audit.json
           if-no-files-found: warn
           retention-days: 7
-      - name: Upload standalone phone APK
+      - name: Upload stable-signed installable APK
+        if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/feat/android-mobile-foundation')
         uses: actions/upload-artifact@v4
         with:
-          name: ethiocompetence-arm64-standalone-apk
+          name: ethiocompetence-stable-signed-arm64-apk
           path: mobile/android/app/build/outputs/apk/release/app-release.apk
-          retention-days: 7
-
-# CI rerun after Phase 4 squash integration and PR base retarget.
-
-# Conflict resolution: retain the fail-closed audit gate and branch-specific signing safeguards.
+          retention-days: 30
