@@ -1,0 +1,25 @@
+name: Supabase Edge Function CI
+on:
+  pull_request:
+    paths:
+      - "supabase/functions/submit-section-quiz/**"
+      - ".github/workflows/edge-function-ci.yml"
+  push:
+    branches: [main]
+    paths:
+      - "supabase/functions/submit-section-quiz/**"
+      - ".github/workflows/edge-function-ci.yml"
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - name: Unit tests
+        run: deno test supabase/functions/submit-section-quiz
+      - name: Type check
+        run: deno check supabase/functions/submit-section-quiz/index.ts

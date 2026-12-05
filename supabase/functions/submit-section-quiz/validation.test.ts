@@ -1,0 +1,8 @@
+import { assert, assertEquals } from "jsr:@std/assert@1";
+import { MAX_BODY_BYTES, validateSubmission } from "./validation.ts";
+const section="11111111-1111-4111-8111-111111111111", submission="22222222-2222-4222-8222-222222222222";
+const q=(n:number)=>`33333333-3333-4333-8333-${String(n).padStart(12,"0")}`;
+Deno.test("accepts 3-5 questions, string IDs and multi-select",()=>assert(validateSubmission({section_id:section,submission_id:submission,answers:{[q(1)]:"A",[q(2)]:["B","C"],[q(3)]:"D"}})));
+Deno.test("rejects invalid UUID, count bounds, blank or excessive choice IDs",()=>{assertEquals(validateSubmission({section_id:"bad",submission_id:submission,answers:{[q(1)]:"A",[q(2)]:"A",[q(3)]:"A"}}),false);assertEquals(validateSubmission({section_id:section,submission_id:submission,answers:{[q(1)]:"A",[q(2)]:"A"}}),false);assertEquals(validateSubmission({section_id:section,submission_id:submission,answers:{[q(1)]:"A",[q(2)]:"A",[q(3)]:"A",[q(4)]:"A",[q(5)]:"A",[q(6)]:"A"}}),false);assertEquals(validateSubmission({section_id:section,submission_id:submission,answers:{[q(1)]:"",[q(2)]:"A",[q(3)]:"A"}}),false);assertEquals(validateSubmission({section_id:section,submission_id:submission,answers:{[q(1)]:Array(9).fill("x"),[q(2)]:"A",[q(3)]:"A"}}),false);});
+Deno.test("rejects null, arrays and whitespace-padded choice ids",()=>{assertEquals(validateSubmission(null),false);assertEquals(validateSubmission([]),false);assertEquals(validateSubmission({section_id:section,submission_id:submission,answers:{[q(1)]:" A ",[q(2)]:"B",[q(3)]:"C"}}),false);});
+Deno.test("caps request body at 16 KiB",()=>assertEquals(MAX_BODY_BYTES,16384));
