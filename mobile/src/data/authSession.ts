@@ -26,7 +26,7 @@ type AuthPayload = {
   msg?: unknown;
 };
 
-let currentSession: LearnerSession | null = null;
+let currentSession: LearnerSession | null = null;\nlet refreshInFlight: Promise<LearnerSession> | null = null;
 
 function parseSession(payload: AuthPayload): LearnerSession {
   if (typeof payload.access_token !== "string" ||
@@ -82,17 +82,31 @@ export async function signUpLearner(email: string, password: string): Promise<Le
 }
 
 export async function refreshLearnerSession(): Promise<LearnerSession> {
-  if (!currentSession) throw new Error("No active in-memory learner session.");
-  const payload = await authRequest("token?grant_type=refresh_token", {
-    refresh_token: currentSession.refreshToken,
-  });
-  currentSession = parseSession(payload);
-  return { ...currentSession };
+  if (!currentSession) throw new Error("No active learner session.");
+  if (refreshInFlight) return refreshInFlight;
+  const refreshToken = currentSession.refreshToken;
+  refreshInFlight = (async () => {
+    try {
+      const payload = await authRequest("token?grant_type=refresh_token", { refresh_token: refreshToken });
+      const next = parseSession(payload);
+      // Do not overwrite a newer session if the user signed out during refresh.
+      if (currentSession && currentSession.refreshToken === refreshToken) currentSession = next;
+      if (!currentSession) throw new Error("Session was cleared while refreshing.");
+      return { ...currentSession };
+    } catch (error) {
+      if (currentSession?.refreshToken === refreshToken) currentSession = null;
+      throw error;
+    } finally {
+      refreshInFlight = null;
+    }
+  })();
+  return refreshInFlight;
 }
 
 export function getLearnerSession(): LearnerSession | null {
-  if (currentSession && currentSession.expiresAt <= Date.now()) currentSession = null;
-  return currentSession ? { ...currentSession } : null;
+  // Keep an expired session's refresh token in memory so callers can renew it.
+  return currentSession && currentSession.expiresAt > Date.now()
+    ? { ...currentSession } : null;
 }
 
 export function clearLearnerSession(): void {
@@ -112,7 +126,7 @@ export async function authenticatedFetch(input: string, init: RequestInit = {}):
       (target.protocol !== "https:" && !(localDevelopment && target.protocol === "http:"))) {
     throw new Error("Authenticated requests are restricted to the configured Supabase origin.");
   }
-  let session = getLearnerSession();
+  let session = currentSession;
   if (!session) throw new Error("Sign in is required.");
   if (session.expiresAt - Date.now() < 60_000) session = await refreshLearnerSession();
   const headers = new Headers(init.headers);
