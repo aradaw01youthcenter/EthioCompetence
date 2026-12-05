@@ -122,6 +122,14 @@ jobs:
           apksigner sign --ks "$KEYSTORE" --ks-key-alias "$ANDROID_KEY_ALIAS" --ks-pass "pass:$ANDROID_KEYSTORE_PASSWORD" --key-pass "pass:$ANDROID_KEY_PASSWORD" --out "$RUNNER_TEMP/signed.apk" "$RUNNER_TEMP/aligned.apk"
           apksigner verify --verbose --print-certs "$RUNNER_TEMP/signed.apk"
           apksigner verify "$RUNNER_TEMP/signed.apk"
+          CERT_SHA256="$(apksigner verify --print-certs "$RUNNER_TEMP/signed.apk" | awk -F": " '/Signer #1 certificate SHA-256 digest:/ {print tolower($2); exit}')"
+          EXPECTED_CERT_SHA256="2533a1fce28ef71fc9d9cb73e54d9c935dc2bedd3e71d7488a8cc38da6be40f8"
+          if [ "$CERT_SHA256" != "$EXPECTED_CERT_SHA256" ]; then
+            echo "Signing identity changed unexpectedly; refusing to publish an installable APK."
+            echo "Update the pinned certificate fingerprint only through an explicit signing-key rotation review."
+            exit 1
+          fi
+          node -e 'const p=require("./app.json").expo.android.package; if(p!=="org.ethiocompetence.app"){console.error("Unexpected Android applicationId:",p);process.exit(1)}'
           mv "$RUNNER_TEMP/signed.apk" "$APK"
           test -s "$APK"
       - name: Validate PR APK structure without creating a misleading install artifact
