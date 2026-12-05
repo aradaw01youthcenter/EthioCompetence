@@ -22,10 +22,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Generate dependency lock and install
-        run: |
-          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
-          npm ci --no-audit --no-fund
+      - name: Install exactly from committed lockfile
+        run: npm ci --no-audit --no-fund
       - name: Capture dependency audit report
         if: always()
         run: npm audit --json > npm-audit.json || true
