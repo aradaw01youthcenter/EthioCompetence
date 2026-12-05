@@ -1,28 +1,48 @@
 # Android release signing
 
-The Android application ID remains `org.ethiocompetence.app`. Every installable update must be signed with the same private key. Never generate a fresh release keystore for each build.
+## Application identity
 
-## One-time key creation (owner-controlled workstation)
+- Android application ID: `org.ethiocompetence.app`
+- Installable release artifacts must use the single owner-controlled release keystore.
+- CI validates the application ID and pins the signing certificate SHA-256 fingerprint. Unexpected identity changes fail closed and cannot publish an installable APK.
+- Never change the package ID or signing certificate casually. A package ID change creates a different app; a signing-certificate change normally prevents in-place updates and can cause Android's package/signature conflict.
 
-Keep this file offline and backed up securely. Do not commit it or share it in chat.
+## Signing-key custody
+
+The private keystore, keystore password, key password, and encoded keystore contents are secrets. Store them only in protected GitHub Actions repository secrets and a secure offline backup. Never place their values in source files, documentation, issues, pull requests, logs, artifacts, or chat.
+
+Required GitHub Actions secrets:
+- `ANDROID_KEYSTORE_BASE64`
+- `ANDROID_KEYSTORE_PASSWORD`
+- `ANDROID_KEY_ALIAS` (currently `ethiocompetence`)
+- `ANDROID_KEY_PASSWORD`
+
+## Credential exposure / rotation warning
+
+A previous version of this document in the public repository contained signing-key material and passwords. Treat that signing identity as compromised. Deleting the values from the current file does not erase them from Git history.
+
+Before public distribution, generate a new release key on an owner-controlled machine, securely back it up, replace all four GitHub Actions secrets, and update the pinned certificate fingerprint in the CI workflow in a reviewed change. Because this project targets Android API 24+, assume a clean reinstall may be required to move from the compromised signer to the replacement signer; back up any app data first. Do not promise seamless upgrade across all supported Android versions during this migration.
+
+## Build policy
+
+- Pull-request builds are validation-only and must not upload installable APKs signed with temporary or disposable keys.
+- Protected push builds sign with the configured persistent key, verify the APK, check the expected certificate fingerprint and package ID, then publish the stable artifact.
+- Never generate a fresh release keystore per build.
+- If the signer fingerprint changes unexpectedly, CI must fail before uploading the installable artifact.
+
+## One-time key creation (owner workstation)
+
+Keep the generated keystore offline and backed up securely. Do not commit it.
 
 ```bash
 keytool -genkeypair -v -keystore ethiocompetence-release.jks -alias ethiocompetence -keyalg RSA -keysize 3072 -validity 10000 -dname "CN=EthioCompetence, OU=Mobile, O=EthioCompetence, C=ET"
 base64 -w 0 ethiocompetence-release.jks
 ```
 
-Create these GitHub Actions repository secrets under Settings → Secrets and variables → Actions:
-- `ANDROID_KEYSTORE_BASE64`: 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
-- `ANDROID_KEYSTORE_PASSWORD`:574465
-- `ANDROID_KEY_ALIAS`: `ethiocompetence`
-- `ANDROID_KEY_PASSWORD`:574465
+## Migration from ephemeral CI artifacts
 
-The current integration/release branch is `feat/android-mobile-foundation`; pushes there and to `main` are configured to use the persistent signing secrets and publish the stable-signed APK artifact. Configure secrets before the first push-triggered release build. PR builds validate and assemble but do not publish an installable APK, avoiding the prior misleading disposable-key artifacts.
+Earlier PR builds used disposable signing keys. Their private keys cannot be recovered. A stable-signed release cannot update an app signed with a different disposable identity. For that one-time transition, back up app data, uninstall the old build, and install the stable-signed release. Do not uninstall after migration unless intentionally clearing local data.
 
-## Migration from earlier CI artifacts
+## Artifact retention
 
-Earlier CI runs signed APKs with newly generated ephemeral keys and discarded those keys. Their private signing identity cannot be recovered from the APK. A permanent-key release therefore cannot update an installation signed by one of those temporary keys. For the one-time transition, back up any local app data, uninstall the disposable-key build, and install the first stable-signed release. After that, stable-key releases can update in place. Do not uninstall after migration unless you intentionally want to erase local app data.
-
-## Artifact policy
-
-Only the stable-signed APK emitted by a protected push build is intended for installation/distribution. CI artifacts are temporary downloads; the signing key itself remains owner-controlled and is stored only in GitHub Actions secrets plus a secure offline backup.
+The stable APK is a temporary GitHub Actions artifact, not permanent distribution storage. Keep the private signing key separately and securely.
