@@ -108,3 +108,4 @@ const s=StyleSheet.create({
  primary:{backgroundColor:C.green,padding:15,borderRadius:9,alignItems:"center",marginTop:16},
  primaryText:{color:C.white,fontWeight:"700"},
 });
+// CI refresh: validate this PR against the merged Android lockfile/audit baseline (PR #6).
