@@ -26,7 +26,8 @@ type AuthPayload = {
   msg?: unknown;
 };
 
-let currentSession: LearnerSession | null = null;\nlet refreshInFlight: Promise<LearnerSession> | null = null;
+let currentSession: LearnerSession | null = null;
+let refreshInFlight: Promise<LearnerSession> | null = null;
 
 function parseSession(payload: AuthPayload): LearnerSession {
   if (typeof payload.access_token !== "string" ||
