@@ -101,8 +101,9 @@ jobs:
             echo "Unexpected non-ARM64 native libraries in phone APK"
             exit 1
           fi
-      - name: Sign and verify release APK with persistent identity
-        if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/feat/android-mobile-foundation')
+      # SECURITY HOLD: legacy signer is compromised. Keep signing and installable artifact publication disabled until key rotation is completed and the new fingerprint is reviewed.
+      - name: Sign and verify release APK with persistent identity (disabled pending key rotation)
+        if: false
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
@@ -147,8 +148,8 @@ jobs:
             mobile/npm-audit.json
           if-no-files-found: warn
           retention-days: 7
-      - name: Upload stable-signed installable APK
-        if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/feat/android-mobile-foundation')
+      - name: Upload stable-signed installable APK (disabled pending key rotation)
+        if: false
         uses: actions/upload-artifact@v4
         with:
           name: ethiocompetence-stable-signed-arm64-apk
