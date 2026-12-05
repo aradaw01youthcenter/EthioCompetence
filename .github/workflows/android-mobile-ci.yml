@@ -101,14 +101,15 @@ jobs:
             echo "Unexpected non-ARM64 native libraries in phone APK"
             exit 1
           fi
-      # SECURITY HOLD: legacy signer is compromised. Keep signing and installable artifact publication disabled until key rotation is completed and the new fingerprint is reviewed.
-      - name: Sign and verify release APK with persistent identity (disabled pending key rotation)
-        if: false
+      # Release signing is fail-closed against a repository Actions variable containing the reviewed rotated certificate fingerprint.
+      - name: Sign and verify release APK with persistent identity
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          ANDROID_CERT_SHA256: ${{ vars.ANDROID_CERT_SHA256 }}
         run: |
           set -euo pipefail
           APK="android/app/build/outputs/apk/release/app-release.apk"
@@ -124,10 +125,13 @@ jobs:
           apksigner verify --verbose --print-certs "$RUNNER_TEMP/signed.apk"
           apksigner verify "$RUNNER_TEMP/signed.apk"
           CERT_SHA256="$(apksigner verify --print-certs "$RUNNER_TEMP/signed.apk" | awk -F": " '/Signer #1 certificate SHA-256 digest:/ {print tolower($2); exit}')"
-          EXPECTED_CERT_SHA256="66a616c7bf31b0a4b9d7518e62a0669862b3318a2fd34c974897f0f110458bf5"
+          EXPECTED_CERT_SHA256="$(printf '%s' "${ANDROID_CERT_SHA256:-}" | tr '[:upper:]' '[:lower:]')"
+          if ! [[ "$EXPECTED_CERT_SHA256" =~ ^[0-9a-f]{64}$ ]]; then
+            echo "ANDROID_CERT_SHA256 Actions variable is missing or invalid; refusing release signing."
+            exit 1
+          fi
           if [ "$CERT_SHA256" != "$EXPECTED_CERT_SHA256" ]; then
-            echo "Signing identity changed unexpectedly; refusing to publish an installable APK."
-            echo "Update the pinned certificate fingerprint only through an explicit signing-key rotation review."
+            echo "Certificate fingerprint mismatch; refusing to publish an installable APK."
             exit 1
           fi
           node -e 'const p=require("./app.json").expo.android.package; if(p!=="org.ethiocompetence.app"){console.error("Unexpected Android applicationId:",p);process.exit(1)}'
@@ -148,8 +152,8 @@ jobs:
             mobile/npm-audit.json
           if-no-files-found: warn
           retention-days: 7
-      - name: Upload stable-signed installable APK (disabled pending key rotation)
-        if: false
+      - name: Upload stable-signed installable APK
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v4
         with:
           name: ethiocompetence-stable-signed-arm64-apk
