@@ -1,6 +1,7 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Pressable, ScrollView, StatusBar, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native";
+import { fetchPublishedFrameworkSections, FrameworkContentError, PublishedSection } from "./src/data/frameworkRepository";
 
 const C = { ink:"#203247", gold:"#A9823D", paper:"#F5F2EA", muted:"#6B737B", white:"#FFFFFF", pale:"#EAE3D4", line:"#DCD7CD", green:"#536B5B", soft:"#ECE8DF" };
 type Screen = "home" | "framework" | "study" | "unit" | "practice" | "progress";
@@ -33,6 +34,15 @@ export default function App() {
  const [cluster,setCluster]=useState<string>("All");
  const [selectedUnit,setSelectedUnit]=useState<typeof units[number]|null>(null);
  const [lang,setLang]=useState<"en"|"am">("am");
+ const [publishedSections,setPublishedSections]=useState<PublishedSection[]>([]);
+ const [contentState,setContentState]=useState<"loading"|"ready"|"error">("loading");
+ const [contentError,setContentError]=useState("");
+ const loadPublishedContent=async()=>{
+  setContentState("loading");setContentError("");
+  try { const sections=await fetchPublishedFrameworkSections({frameworkVersion:"Meskerem 2017"});setPublishedSections(sections);setContentState("ready"); }
+  catch(error){setContentError(error instanceof FrameworkContentError?error.message:"Unable to load published learning content.");setContentState("error");}
+ };
+ useEffect(()=>{void loadPublishedContent();},[]);
  const am=lang==="am";
  const title:Record<Screen,string>={home:am?"መነሻ":"Home",framework:am?"የብቃት ማዕቀፍ":"Competency Framework",study:am?"የጥናት ክፍሎች":"Study Sections",practice:am?"የልምምድ ምዘና":"Practice Assessment",progress:am?"የደረስኩበት ደረጃ":"My Learning Progress",unit:am?"የብቃት ማጠናከሪያ":"Competency Study"};
  const goFramework=()=>{setCluster("All");setScreen("framework");};
@@ -59,8 +69,22 @@ export default function App() {
    <Text style={s.cluster}>{am?"በራስዎ ላይ ያስቡ":"REFLECTION"}</Text><View style={s.note}><Text style={s.noteBody}>{am?"በዚህ ብቃት የሚጠይቅ የሥራ ሁኔታ ያስቡ። ምን እርምጃ ወሰዱ? ምን ማስረጃ ውጤቱን ያሳያል? በቀጣይ ጊዜ ምን ያሻሽላሉ?":"Think of a real work situation requiring this competency. What action did you take? What evidence showed the result? What would you improve next time?"}</Text></View>
    <Text style={s.source}>{am?"ይህ የአሁኑ ስሪት የአጭር ማጠናከሪያ ማጠቃለያ ነው፤ የኮሚሽኑን ሙሉ ይፋዊ የትምህርት ጽሑፍ አይደለም።":"This is a concise learning summary, not the Commission’s full authoritative instructional text."}</Text><Pressable onPress={()=>setScreen("framework")} style={s.primary}><Text style={s.primaryText}>{am?"ወደ የብቃት ዝርዝር":"Back to competency list"}</Text></Pressable>
   </>:screen==="study"?<>
-   <Text style={s.pageTitle}>{title[screen]}</Text><Text style={s.intro}>{am?"የትምህርት ዝርዝሩ በማዕቀፉ ቡድኖች ተደራጅቷል። ዝርዝር ትምህርቶች፣ የሚታዩ መለኪያዎችና በሚና የተለዩ ደረጃዎች በPhase 4 እየተዘጋጁ ናቸው።":"The learning catalogue is organized by the framework clusters. Detailed lesson text, observable indicators and role-specific levels are being built as structured content in Phase 4."}</Text>
-   {clusters.map(x=><Card key={x} icon="▤" title={am?({Work:"ሥራ",People:"ሰዎች",Results:"ውጤቶች"} as Record<string,string>)[x]:x} subtitle={units.filter(u=>u.cluster===x).length+(am?" የብቃት ክፍሎች":" competency units")} onPress={()=>{setCluster(x);setScreen("framework");}}/>)}
+   <Text style={s.pageTitle}>{title[screen]}</Text>
+   <Text style={s.intro}>{am?"የተፈቀደና የታተመ የትምህርት ይዘት ከደህንነቱ የተጠበቀ የይዘት ማከማቻ ይጫናል።":"Published, editorially approved learning material is retrieved securely from the content repository."}</Text>
+   {contentState==="loading"?<View style={s.note}><Text style={s.noteTitle}>{am?"ይዘት በመጫን ላይ…":"Loading published lessons…"}</Text><Text style={s.noteBody}>{am?"እባክዎ ይጠብቁ።":"Please wait while the app checks for published sections."}</Text></View>:null}
+   {contentState==="error"?<View style={s.note}><Text style={s.noteTitle}>{am?"የይዘት አገልግሎት አልተገኘም":"Learning content unavailable"}</Text><Text style={s.noteBody}>{contentError}</Text><Pressable accessibilityRole="button" onPress={()=>void loadPublishedContent()} style={s.primary}><Text style={s.primaryText}>{am?"እንደገና ይሞክሩ":"Retry"}</Text></Pressable></View>:null}
+   {contentState==="ready"&&publishedSections.length===0?<View style={s.note}><Text style={s.noteTitle}>{am?"ገና የታተመ ትምህርት የለም":"No published lessons yet"}</Text><Text style={s.noteBody}>{am?"የተረጋገጠ ይዘት እስኪጸድቅና እስኪታተም ድረስ ይህ ክፍል ባዶ ይቆያል።":"Verified material appears here only after editorial approval and publication."}</Text></View>:null}
+   {contentState==="ready"&&publishedSections.map(section=><View key={section.id} style={s.note}>
+    <Text style={s.cluster}>{section.sectionCode} · {section.frameworkVersion}</Text><Text style={s.noteTitle}>{am?section.titleAm:(section.titleEn||section.titleAm)}</Text>
+    {section.contentBlocks.map((block,index)=><View key={block.id||String(index)} style={{marginTop:12}}>
+     {(block.type==="heading"||block.type==="callout"||block.type==="reflection")&&(am?block.titleAm:block.titleEn)?<Text style={s.noteTitle}>{am?block.titleAm:block.titleEn}</Text>:null}
+     {(am?block.bodyAm:block.bodyEn)||(am?block.bodyEn:block.bodyAm)?<Text style={s.noteBody}>{(am?block.bodyAm:block.bodyEn)||(am?block.bodyEn:block.bodyAm)}</Text>:null}
+     {block.type==="bullet_list"?((am?block.bulletsAm:block.bulletsEn)||(am?block.bulletsEn:block.bulletsAm)||[]).map((bullet,j)=><Text key={j} style={s.noteBody}>• {bullet}</Text>):null}
+    </View>)}
+   </View>)}
+   <Text style={s.cluster}>{am?"የብቃት ማጠናከሪያዎች":"COMPETENCY SUMMARY FALLBACK"}</Text>
+   <Text style={s.intro}>{am?"ይህ የአጭር ማጠናከሪያ ማጠቃለያ ነው፤ የተሟላ ይፋዊ የትምህርት ጽሑፍ አይደለም።":"These locally bundled concise summaries are distinct from full authoritative instructional content."}</Text>
+   {clusters.map(x=><Card key={x} icon="▤" title={am?({Work:"ሥራ",People:"ሰዎች",Results:"ውጤቶች"} as Record<string,string>)[x]:x} subtitle={units.filter(u=>u.cluster===x).length+(am?" የብቃት ክፍሎች":" competency units")} onPress={()=>{setCluster(x);setScreen("framework");}}/> )}
    <Pressable onPress={goFramework} style={s.primary}><Text style={s.primaryText}>{am?"ሁሉንም የብቃት ክፍሎች ይመልከቱ":"Browse all competency units"}</Text></Pressable>
   </>:screen==="practice"?<>
    <Text style={s.pageTitle}>{title[screen]}</Text><View style={s.note}><Text style={s.noteTitle}>{am?"ገና አልተነቃም":"Not enabled yet"}</Text><Text style={s.noteBody}>{am?"የምዘና ሞተር፣ የጥያቄዎች ምንጭ፣ የመልስ ግብረመልስና የውጤት ጥበቃዎች የይዘት ሞዴሉ ከተረጋገጠ በኋላ ይተገበራሉ። በዚህ ስሪት ሐሰተኛ ውጤት አይታይም።":"The assessment engine, question provenance, answer feedback and scoring safeguards are scheduled after the framework content model. No mock score or unsupported exam claims are shown in this build."}</Text></View><Pressable onPress={goFramework} style={s.primary}><Text style={s.primaryText}>{am?"መጀመሪያ ማዕቀፉን ያጥኑ":"Study the framework first"}</Text></Pressable>
