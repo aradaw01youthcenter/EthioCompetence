@@ -55,10 +55,10 @@ async function authRequest(path: string, body: Record<string, unknown>): Promise
   try { payload = await response.json() as AuthPayload; }
   catch { throw new Error("Authentication service returned an invalid response."); }
   if (!response.ok) {
-    // Do not include raw provider response (may contain sensitive diagnostics).
-    const message = typeof payload.error_description === "string" ? payload.error_description
-      : typeof payload.msg === "string" ? payload.msg : "Authentication request failed.";
-    throw new Error(message.slice(0, 180));
+    // Avoid provider diagnostics and account-enumeration details in client errors.
+    throw new Error(response.status === 400 || response.status === 401
+      ? "Email or password was not accepted. Check your details and try again."
+      : "Authentication service is temporarily unavailable. Please try again.");
   }
   return payload;
 }
@@ -100,11 +100,23 @@ export function clearLearnerSession(): void {
 }
 
 export async function authenticatedFetch(input: string, init: RequestInit = {}): Promise<Response> {
+  // Never attach a bearer token to an arbitrary caller-controlled origin.
+  let target: URL;
+  try { target = new URL(input, SUPABASE_URL + "/"); }
+  catch { throw new Error("Invalid authenticated request URL."); }
+  let configured: URL;
+  try { configured = new URL(SUPABASE_URL); }
+  catch { throw new Error("Supabase URL configuration is invalid."); }
+  const localDevelopment = configured.hostname === "localhost" || configured.hostname === "127.0.0.1";
+  if (target.origin !== configured.origin || target.username || target.password ||
+      (target.protocol !== "https:" && !(localDevelopment && target.protocol === "http:"))) {
+    throw new Error("Authenticated requests are restricted to the configured Supabase origin.");
+  }
   let session = getLearnerSession();
   if (!session) throw new Error("Sign in is required.");
   if (session.expiresAt - Date.now() < 60_000) session = await refreshLearnerSession();
   const headers = new Headers(init.headers);
   headers.set("apikey", SUPABASE_KEY);
   headers.set("Authorization", `Bearer ${session.accessToken}`);
-  return fetch(input, { ...init, headers });
+  return fetch(target.toString(), { ...init, headers });
 }
