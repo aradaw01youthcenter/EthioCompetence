@@ -114,3 +114,5 @@ const s=StyleSheet.create({
 // CI refresh: rerun validation after PR #7 was squash-merged and PR #8 retargeted to the integrated foundation.
 
 // Conflict resolution: preserve Amharic-first localization and English switching atop the foundation UI.
+
+// CI refresh: validate rebased PR #8 against the Phase 4 base.
