@@ -22,8 +22,50 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Install dependencies
-        run: npm install --package-lock-only && npm ci
+      - name: Install exactly from committed lockfile
+        run: npm ci --no-audit --no-fund
+      - name: Enforce dependency audit policy (fail closed)
+        env:
+          AUDIT_MAX_HIGH: "0"
+          AUDIT_MAX_CRITICAL: "0"
+        run: |
+          set -euo pipefail
+          # npm audit exits non-zero for findings as well as service errors.
+          # Preserve its JSON, then distinguish a valid report from an audit outage.
+          set +e
+          npm audit --json > npm-audit.json
+          audit_exit=$?
+          set -e
+          node <<'NODE'
+          const fs = require('node:fs');
+          let report;
+          try {
+            report = JSON.parse(fs.readFileSync('npm-audit.json', 'utf8'));
+          } catch (error) {
+            console.error('FAIL CLOSED: npm audit did not produce valid JSON:', error.message);
+            process.exit(2);
+          }
+          if (!report || report.error || !report.metadata || !report.metadata.vulnerabilities) {
+            console.error('FAIL CLOSED: audit response is an error or lacks vulnerability metadata.');
+            if (report?.error) console.error(JSON.stringify(report.error));
+            process.exit(2);
+          }
+          const counts = report.metadata.vulnerabilities;
+          for (const severity of ['info', 'low', 'moderate', 'high', 'critical']) {
+            if (!Number.isInteger(counts[severity]) || counts[severity] < 0) {
+              console.error('FAIL CLOSED: invalid/missing severity count:', severity);
+              process.exit(2);
+            }
+          }
+          console.log('npm audit severity counts:', JSON.stringify(counts));
+          const maxHigh = Number(process.env.AUDIT_MAX_HIGH);
+          const maxCritical = Number(process.env.AUDIT_MAX_CRITICAL);
+          if (counts.high > maxHigh || counts.critical > maxCritical) {
+            console.error(`POLICY FAIL: high <= ${maxHigh}, critical <= ${maxCritical}`);
+            process.exit(1);
+          }
+          console.log('Audit policy passed: zero high and critical vulnerabilities. Low/moderate findings are reported but do not block.');
+          NODE
       - name: TypeScript validation
         run: npm run typecheck
       - name: Export Android JS bundle
@@ -43,15 +85,61 @@ jobs:
           echo "$(dirname "$SDKMANAGER")" >> "$GITHUB_PATH"
           yes | "$SDKMANAGER" --licenses >/dev/null
       - name: Install Android SDK packages
-        run: sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0"
-      - name: Assemble debug APK
+        run: |
+          sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0"
+          echo "$ANDROID_HOME/build-tools/36.0.0" >> "$GITHUB_PATH"
+      - name: Assemble standalone ARM64 release APK
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
-      - name: Upload debug APK
+          ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a --no-daemon
+          APK="app/build/outputs/apk/release/app-release.apk"
+          test -s "$APK"
+          unzip -l "$APK" | grep -q 'assets/index.android.bundle'
+          unzip -l "$APK" | grep -q 'lib/arm64-v8a/'
+          if unzip -l "$APK" | grep -Eq 'lib/(armeabi-v7a|x86|x86_64)/'; then
+            echo "Unexpected non-ARM64 native libraries in phone APK"
+            exit 1
+          fi
+      - name: Sign and verify standalone APK
+        run: |
+          set -euo pipefail
+          APK="android/app/build/outputs/apk/release/app-release.apk"
+          UNSIGNED="${APK%.apk}-unsigned.apk"
+          mv "$APK" "$UNSIGNED"
+          KEYSTORE_PASSWORD="$(openssl rand -hex 24)"
+          keytool -genkeypair -v \
+            -keystore "$RUNNER_TEMP/ethiocompetence-test.jks" \
+            -storepass "$KEYSTORE_PASSWORD" \
+            -keypass "$KEYSTORE_PASSWORD" \
+            -alias ethiocompetence-test \
+            -keyalg RSA -keysize 2048 -validity 3650 \
+            -dname "CN=EthioCompetence Test, OU=Android, O=EthioCompetence, C=ET"
+          zipalign -f -v 4 "$UNSIGNED" "$APK"
+          SIGNED="${APK%.apk}-signed.apk"
+          apksigner sign \
+            --ks "$RUNNER_TEMP/ethiocompetence-test.jks" \
+            --ks-key-alias ethiocompetence-test \
+            --ks-pass "pass:$KEYSTORE_PASSWORD" \
+            --key-pass "pass:$KEYSTORE_PASSWORD" \
+            --out "$SIGNED" "$APK"
+          apksigner verify --verbose --print-certs "$SIGNED"
+          apksigner verify "$SIGNED"
+          mv "$SIGNED" "$APK"
+          test -s "$APK"
+      - name: Upload dependency diagnostics
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ethiocompetence-debug-apk
-          path: mobile/android/app/build/outputs/apk/debug/app-debug.apk
+          name: android-dependency-diagnostics
+          path: |
+            mobile/package-lock.json
+            mobile/npm-audit.json
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Upload standalone phone APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: ethiocompetence-arm64-standalone-apk
+          path: mobile/android/app/build/outputs/apk/release/app-release.apk
           retention-days: 7
