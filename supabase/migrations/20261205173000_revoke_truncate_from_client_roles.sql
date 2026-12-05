@@ -7,3 +7,12 @@ REVOKE TRUNCATE ON TABLE
   public.section_quiz_attempts,
   public.user_section_progress
 FROM anon, authenticated;
+
+-- These administrative table privileges are not needed by the mobile client roles.
+REVOKE REFERENCES, TRIGGER, MAINTAIN ON TABLE
+  public.framework_sections,
+  public.quiz_questions,
+  public.reader_annotations,
+  public.section_quiz_attempts,
+  public.user_section_progress
+FROM anon, authenticated;
