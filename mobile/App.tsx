@@ -33,7 +33,7 @@ export default function App() {
  const [cluster,setCluster]=useState<string>("All");
  const [lang,setLang]=useState<"en"|"am">("am");
  const am=lang==="am";
- const title:Record<Screen,string>={home:am?"መነሻ":"Home",framework:am?"የብቃት ማዕቀፍ":"Competency Framework",study:am?"የጥናት ክፍሎች":"Study Sections",practice:am?"የልምምድ ምዘና":"Practice Assessment",progress:am?"የትምህርት እድገቴ":"My Learning Progress"};
+ const title:Record<Screen,string>={home:am?"መነሻ":"Home",framework:am?"የብቃት ማዕቀፍ":"Competency Framework",study:am?"የጥናት ክፍሎች":"Study Sections",practice:am?"የልምምድ ምዘና":"Practice Assessment",progress:am?"የደረስኩበት ደረጃ":"My Learning Progress"};
  const goFramework=()=>{setCluster("All");setScreen("framework");};
  return <SafeAreaView style={s.safe}><StatusBar barStyle="dark-content"/><ScrollView contentContainerStyle={s.container}>
   <View style={s.brand}><View style={s.logo}><Text style={s.logoText}>EC</Text></View><View><Text style={s.brandName}>EthioCompetence</Text><Text style={s.brandCaption}>CIVIL SERVICE • LEARNING</Text></View></View>
@@ -45,7 +45,7 @@ export default function App() {
    <Card icon="▤" title={am?"የብቃት ማዕቀፍ":"Competency Framework"} subtitle={am?"በሥራ፣ በሰዎችና በውጤት 15 የብቃት ክፍሎችን ይመልከቱ":"Browse 15 competency units in Work, People and Results"} onPress={goFramework}/>
    <Card icon="◉" title={am?"የጥናት ክፍሎች":"Study Sections"} subtitle={am?"የተደራጀ የብቃት ትምህርትን ይመልከቱ":"Explore structured competency learning"} onPress={()=>setScreen("study")}/>
    <Card icon="✓" title={am?"የልምምድ ምዘና":"Practice Assessment"} subtitle={am?"በሁኔታዎች ላይ የተመሠረተ ልምምድ በቀጣይ ደረጃ ይዘጋጃል":"Scenario-based practice is planned for the next phase"} onPress={()=>setScreen("practice")}/>
-   <Card icon="▧" title={am?"የትምህርት እድገቴ":"My Learning Progress"} subtitle={am?"የእድገት መዝገብ ገና አልተነቃም":"Progress persistence is not yet enabled"} onPress={()=>setScreen("progress")}/>
+   <Card icon="▧" title={am?"የደረስኩበት ደረጃ":"My Learning Progress"} subtitle={am?"የእድገት መዝገብ ገና አልተነቃም":"Progress persistence is not yet enabled"} onPress={()=>setScreen("progress")}/>
    <Text style={s.homeFoot}>{am?"በኢትዮጵያ የሲቪል ሰርቪስ የብቃት ማዕቀፍ ላይ የተመሠረተ።":"Built around the Ethiopian Civil Service competency framework."}</Text>
   </>:screen==="framework"?<>
    <Text style={s.pageTitle}>{title[screen]}</Text><Text style={s.intro}>{am?"የማዕቀፉን 15 የብቃት ዘርፎች ይመልከቱ። በቡድን በመምረጥ ያተኩሩ።":"Explore the framework’s 15 competency areas. Filter by cluster to focus your reading."}</Text>
