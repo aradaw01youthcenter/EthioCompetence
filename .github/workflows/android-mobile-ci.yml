@@ -123,7 +123,7 @@ jobs:
           apksigner verify --verbose --print-certs "$RUNNER_TEMP/signed.apk"
           apksigner verify "$RUNNER_TEMP/signed.apk"
           CERT_SHA256="$(apksigner verify --print-certs "$RUNNER_TEMP/signed.apk" | awk -F": " '/Signer #1 certificate SHA-256 digest:/ {print tolower($2); exit}')"
-          EXPECTED_CERT_SHA256="2533a1fce28ef71fc9d9cb73e54d9c935dc2bedd3e71d7488a8cc38da6be40f8"
+          EXPECTED_CERT_SHA256="66a616c7bf31b0a4b9d7518e62a0669862b3318a2fd34c974897f0f110458bf5"
           if [ "$CERT_SHA256" != "$EXPECTED_CERT_SHA256" ]; then
             echo "Signing identity changed unexpectedly; refusing to publish an installable APK."
             echo "Update the pinned certificate fingerprint only through an explicit signing-key rotation review."
