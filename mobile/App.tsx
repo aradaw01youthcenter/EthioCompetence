@@ -5,60 +5,63 @@ import { SafeAreaView } from "react-native";
 const C = { ink:"#203247", gold:"#A9823D", paper:"#F5F2EA", muted:"#6B737B", white:"#FFFFFF", pale:"#EAE3D4", line:"#DCD7CD", green:"#536B5B", soft:"#ECE8DF" };
 type Screen = "home" | "framework" | "study" | "practice" | "progress";
 const units = [
- {n:1,cluster:"Work",name:"Strategic Thinking",desc:"Align work with institutional mission, goals and longer-term priorities; analyze context and use evidence."},
- {n:2,cluster:"Work",name:"Innovation and Creativity",desc:"Generate and test context-appropriate improvements, learn from pilots and address operational gaps."},
- {n:3,cluster:"Work",name:"Market Building",desc:"Understand market needs, support economically relevant initiatives and encourage job creation."},
- {n:4,cluster:"Work",name:"Stakeholder / Role-Based Leadership",desc:"Clarify goals and roles, mobilize resources and build productive stakeholder relationships."},
- {n:5,cluster:"People",name:"Communication and Influence",desc:"Communicate clearly, listen actively, exchange feedback and influence constructively."},
- {n:6,cluster:"People",name:"Teamwork",desc:"Coordinate contributions, cooperate, share information and resolve conflict constructively."},
- {n:7,cluster:"People",name:"Emotional Maturity",desc:"Regulate emotions, understand others’ perspectives and maintain constructive relationships under pressure."},
- {n:8,cluster:"People",name:"Ethics and Exemplariness",desc:"Apply public-service values and rules, act impartially, avoid conflicts of interest and model integrity."},
- {n:9,cluster:"People",name:"Diversity and Inclusion",desc:"Respect differences, prevent discrimination and enable fair participation."},
- {n:10,cluster:"People",name:"Empowerment and Motivation",desc:"Coach, recognize contributions, provide supported delegation and encourage development."},
- {n:11,cluster:"Results",name:"Serving Others",desc:"Prioritize service users, provide reliable information, uphold service standards and respond to grievances."},
- {n:12,cluster:"Results",name:"Time Management",desc:"Plan, prioritize, coordinate and deliver responsibilities on time."},
- {n:13,cluster:"Results",name:"Value-Added Work",desc:"Improve the value, quality and effectiveness of work rather than focusing only on activity."},
- {n:14,cluster:"Results",name:"Fulfilling Responsibility",desc:"Own commitments, report accurately, acknowledge mistakes and take corrective action."},
- {n:15,cluster:"Results",name:"Leadership",desc:"Provide direction and support that helps people and teams achieve institutional outcomes."}
+ {n:1,cluster:"Work",name:"Strategic Thinking",nameAm:"ስትራቴጂያዊ አስተሳሰብ",desc:"Align work with institutional mission, goals and longer-term priorities; analyze context and use evidence.",descAm:"ሥራን ከተቋሙ ተልዕኮ፣ ግቦችና የረጅም ጊዜ ቅድሚያዎች ጋር ማጣጣም፤ ሁኔታን መተንተንና ማስረጃን መጠቀም።"},
+ {n:2,cluster:"Work",name:"Innovation and Creativity",nameAm:"ፈጠራና አዲስ ሀሳብ",desc:"Generate and test context-appropriate improvements, learn from pilots and address operational gaps.",descAm:"ለአካባቢው የሚስማሙ ማሻሻያዎችን ማመንጨትና መፈተሽ፤ ከሙከራዎች መማርና የአፈጻጸም ክፍተቶችን መፍታት።"},
+ {n:3,cluster:"Work",name:"Market Building",nameAm:"ገበያን ማሳደግ",desc:"Understand market needs, support economically relevant initiatives and encourage job creation.",descAm:"የገበያ ፍላጎቶችን መረዳት፣ ኢኮኖሚያዊ ጠቀሜታ ያላቸውን እርምጃዎች መደገፍና የሥራ ዕድል ፈጠራን ማበረታታት።"},
+ {n:4,cluster:"Work",name:"Stakeholder / Role-Based Leadership",nameAm:"ባለድርሻ አካላትና በሚና ላይ የተመሠረተ አመራር",desc:"Clarify goals and roles, mobilize resources and build productive stakeholder relationships.",descAm:"ግቦችንና ሚናዎችን ግልጽ ማድረግ፣ ሀብቶችን ማሰባሰብና ውጤታማ የባለድርሻ ግንኙነቶችን መገንባት።"},
+ {n:5,cluster:"People",name:"Communication and Influence",nameAm:"ግንኙነትና ተጽዕኖ",desc:"Communicate clearly, listen actively, exchange feedback and influence constructively.",descAm:"በግልጽ መግባባት፣ በትኩረት ማዳመጥ፣ ግብረመልስ መለዋወጥና በገንቢ መንገድ ተጽዕኖ ማሳደር።"},
+ {n:6,cluster:"People",name:"Teamwork",nameAm:"የቡድን ሥራ",desc:"Coordinate contributions, cooperate, share information and resolve conflict constructively.",descAm:"አስተዋጽኦዎችን ማስተባበር፣ መተባበር፣ መረጃ መጋራትና ግጭቶችን በገንቢ መንገድ መፍታት።"},
+ {n:7,cluster:"People",name:"Emotional Maturity",nameAm:"ስሜታዊ ብስለት",desc:"Regulate emotions, understand others’ perspectives and maintain constructive relationships under pressure.",descAm:"ስሜቶችን መቆጣጠር፣ የሌሎችን አመለካከት መረዳትና በጫና ጊዜም ገንቢ ግንኙነቶችን ማስቀጠል።"},
+ {n:8,cluster:"People",name:"Ethics and Exemplariness",nameAm:"ሥነ-ምግባርና አርአያነት",desc:"Apply public-service values and rules, act impartially, avoid conflicts of interest and model integrity.",descAm:"የሕዝብ አገልግሎት እሴቶችንና ደንቦችን መተግበር፣ ገለልተኛ መሆን፣ የጥቅም ግጭትን ማስወገድና ታማኝነትን በአርአያነት ማሳየት።"},
+ {n:9,cluster:"People",name:"Diversity and Inclusion",nameAm:"ብዝሃነትና አካታችነት",desc:"Respect differences, prevent discrimination and enable fair participation.",descAm:"ልዩነቶችን ማክበር፣ አድሎአዊነትን መከላከልና ፍትሃዊ ተሳትፎን ማስቻል።"},
+ {n:10,cluster:"People",name:"Empowerment and Motivation",nameAm:"ማብቃትና ማበረታታት",desc:"Coach, recognize contributions, provide supported delegation and encourage development.",descAm:"መምራትና ማሠልጠን፣ አስተዋጽኦን ማወቅ፣ በድጋፍ ሥልጣን መወከልና እድገትን ማበረታታት።"},
+ {n:11,cluster:"Results",name:"Serving Others",nameAm:"ሌሎችን ማገልገል",desc:"Prioritize service users, provide reliable information, uphold service standards and respond to grievances.",descAm:"አገልግሎት ተጠቃሚዎችን ቅድሚያ መስጠት፣ ታማኝ መረጃ መስጠት፣ የአገልግሎት መስፈርቶችን ማክበርና ቅሬታዎችን መመለስ።"},
+ {n:12,cluster:"Results",name:"Time Management",nameAm:"የጊዜ አስተዳደር",desc:"Plan, prioritize, coordinate and deliver responsibilities on time.",descAm:"ማቀድ፣ ቅድሚያ መስጠት፣ ማስተባበርና ኃላፊነቶችን በጊዜው ማስፈጸም።"},
+ {n:13,cluster:"Results",name:"Value-Added Work",nameAm:"ተጨማሪ እሴት የሚያመጣ ሥራ",desc:"Improve the value, quality and effectiveness of work rather than focusing only on activity.",descAm:"በተግባር ብቻ ሳይሆን በሥራ እሴት፣ ጥራትና ውጤታማነት ላይ ማሻሻያ ማድረግ።"},
+ {n:14,cluster:"Results",name:"Fulfilling Responsibility",nameAm:"ኃላፊነትን መወጣት",desc:"Own commitments, report accurately, acknowledge mistakes and take corrective action.",descAm:"ቃል የተገባውን መፈጸም፣ በትክክል ሪፖርት ማድረግ፣ ስህተቶችን መቀበልና የማስተካከያ እርምጃ መውሰድ።"},
+ {n:15,cluster:"Results",name:"Leadership",nameAm:"አመራር",desc:"Provide direction and support that helps people and teams achieve institutional outcomes.",descAm:"ሰዎችና ቡድኖች የተቋሙን ውጤቶች እንዲያሳኩ አቅጣጫና ድጋፍ መስጠት።"}
 ];
 const clusters = ["Work","People","Results"] as const;
 function Card({title,subtitle,icon,onPress}:{title:string;subtitle:string;icon:string;onPress:()=>void}) {
  return <Pressable accessibilityRole="button" onPress={onPress} style={({pressed})=>[s.card,pressed&&s.pressed]}><View style={s.icon}><Text style={s.iconText}>{icon}</Text></View><View style={{flex:1}}><Text style={s.cardTitle}>{title}</Text><Text style={s.cardSub}>{subtitle}</Text></View><Text style={s.chev}>›</Text></Pressable>;
 }
-function Unit({item}:{item:typeof units[number]}) {
- return <View style={s.unit}><Text style={s.unitNo}>{String(item.n).padStart(2,"0")}</Text><View style={{flex:1}}><Text style={s.unitTitle}>{item.name}</Text><Text style={s.unitDesc}>{item.desc}</Text></View></View>;
+function Unit({item,lang}:{item:typeof units[number];lang:"en"|"am"}) {
+ return <View style={s.unit}><Text style={s.unitNo}>{String(item.n).padStart(2,"0")}</Text><View style={{flex:1}}><Text style={s.unitTitle}>{lang==="am"?item.nameAm:item.name}</Text><Text style={s.unitDesc}>{lang==="am"?item.descAm:item.desc}</Text></View></View>;
 }
 export default function App() {
  const [screen,setScreen]=useState<Screen>("home");
  const [cluster,setCluster]=useState<string>("All");
- const title:Record<Screen,string>={home:"Home",framework:"Competency Framework",study:"Study Sections",practice:"Practice Assessment",progress:"My Learning Progress"};
+ const [lang,setLang]=useState<"en"|"am">("am");
+ const am=lang==="am";
+ const title:Record<Screen,string>={home:am?"መነሻ":"Home",framework:am?"የብቃት ማዕቀፍ":"Competency Framework",study:am?"የጥናት ክፍሎች":"Study Sections",practice:am?"የልምምድ ምዘና":"Practice Assessment",progress:am?"የትምህርት እድገቴ":"My Learning Progress"};
  const goFramework=()=>{setCluster("All");setScreen("framework");};
  return <SafeAreaView style={s.safe}><StatusBar barStyle="dark-content"/><ScrollView contentContainerStyle={s.container}>
   <View style={s.brand}><View style={s.logo}><Text style={s.logoText}>EC</Text></View><View><Text style={s.brandName}>EthioCompetence</Text><Text style={s.brandCaption}>CIVIL SERVICE • LEARNING</Text></View></View>
-  {screen!=="home"&&<Pressable onPress={()=>setScreen("home")} style={s.back}><Text style={s.backText}>‹  Back to Home</Text></Pressable>}
+  <Pressable onPress={()=>setLang(am?"en":"am")} style={s.lang}><Text style={s.langText}>{am?"English":"አማርኛ"}</Text></Pressable>
+  {screen!=="home"&&<Pressable onPress={()=>setScreen("home")} style={s.back}><Text style={s.backText}>{am?"‹  ወደ መነሻ":"‹  Back to Home"}</Text></Pressable>}
   {screen==="home"?<>
-   <View style={s.welcome}><Text style={s.welcomeKicker}>ETHIOPIAN PUBLIC SERVICE</Text><Text style={s.headline}>Learn your craft. Serve people well.</Text><Text style={s.heroBody}>A practical companion for growing your professional skills, one competency at a time.</Text><View style={s.rule}/><Text style={s.welcomeFoot}>YOUR LEARNING JOURNEY</Text></View>
-   <View style={s.sectionHead}><Text style={s.section}>LEARNING</Text><Text style={s.sectionNote}>Choose where to begin</Text></View>
-   <Card icon="▤" title="Competency Framework" subtitle="Browse 15 competency units in Work, People and Results" onPress={goFramework}/>
-   <Card icon="◉" title="Study Sections" subtitle="Explore structured competency learning" onPress={()=>setScreen("study")}/>
-   <Card icon="✓" title="Practice Assessment" subtitle="Scenario-based practice is planned for the next phase" onPress={()=>setScreen("practice")}/>
-   <Card icon="▧" title="My Learning Progress" subtitle="Progress persistence is not yet enabled" onPress={()=>setScreen("progress")}/>
-   <Text style={s.homeFoot}>Built around the Ethiopian Civil Service competency framework.</Text>
+   <View style={s.welcome}><Text style={s.welcomeKicker}>{am?"የኢትዮጵያ ሕዝብ አገልግሎት":"ETHIOPIAN PUBLIC SERVICE"}</Text><Text style={s.headline}>{am?"በሙያዎ ይዳብሩ፤ ሕዝብን በብቃት ያገልግሉ።":"Learn your craft. Serve people well."}</Text><Text style={s.heroBody}>{am?"የሙያ ብቃትዎን በየደረጃው ለማሳደግ የሚረዳ መመሪያ።":"A practical companion for growing your professional skills, one competency at a time."}</Text><View style={s.rule}/><Text style={s.welcomeFoot}>{am?"የእርስዎ የትምህርት ጉዞ":"YOUR LEARNING JOURNEY"}</Text></View>
+   <View style={s.sectionHead}><Text style={s.section}>{am?"ትምህርት":"LEARNING"}</Text><Text style={s.sectionNote}>{am?"ከየት እንደሚጀምሩ ይምረጡ":"Choose where to begin"}</Text></View>
+   <Card icon="▤" title={am?"የብቃት ማዕቀፍ":"Competency Framework"} subtitle={am?"በሥራ፣ በሰዎችና በውጤት 15 የብቃት ክፍሎችን ይመልከቱ":"Browse 15 competency units in Work, People and Results"} onPress={goFramework}/>
+   <Card icon="◉" title={am?"የጥናት ክፍሎች":"Study Sections"} subtitle={am?"የተደራጀ የብቃት ትምህርትን ይመልከቱ":"Explore structured competency learning"} onPress={()=>setScreen("study")}/>
+   <Card icon="✓" title={am?"የልምምድ ምዘና":"Practice Assessment"} subtitle={am?"በሁኔታዎች ላይ የተመሠረተ ልምምድ በቀጣይ ደረጃ ይዘጋጃል":"Scenario-based practice is planned for the next phase"} onPress={()=>setScreen("practice")}/>
+   <Card icon="▧" title={am?"የትምህርት እድገቴ":"My Learning Progress"} subtitle={am?"የእድገት መዝገብ ገና አልተነቃም":"Progress persistence is not yet enabled"} onPress={()=>setScreen("progress")}/>
+   <Text style={s.homeFoot}>{am?"በኢትዮጵያ የሲቪል ሰርቪስ የብቃት ማዕቀፍ ላይ የተመሠረተ።":"Built around the Ethiopian Civil Service competency framework."}</Text>
   </>:screen==="framework"?<>
-   <Text style={s.pageTitle}>{title[screen]}</Text><Text style={s.intro}>Explore the framework’s 15 competency areas. Filter by cluster to focus your reading.</Text>
-   <View style={s.filters}>{["All",...clusters].map(x=><Pressable key={x} onPress={()=>setCluster(x)} style={[s.filter,cluster===x&&s.filterActive]}><Text style={[s.filterText,cluster===x&&s.filterTextActive]}>{x}</Text></Pressable>)}</View>
-   {clusters.filter(x=>cluster==="All"||cluster===x).map(x=><View key={x}><Text style={s.cluster}>{x.toUpperCase()} · {units.filter(u=>u.cluster===x).length} UNITS</Text>{units.filter(u=>u.cluster===x).map(item=><Unit key={item.n} item={item}/>)}</View>)}
-   <Text style={s.source}>Source: Federal Civil Service Commission, Behavioral Competency Framework, Meskerem 2017. A concise learning summary of the framework.</Text>
+   <Text style={s.pageTitle}>{title[screen]}</Text><Text style={s.intro}>{am?"የማዕቀፉን 15 የብቃት ዘርፎች ይመልከቱ። በቡድን በመምረጥ ያተኩሩ።":"Explore the framework’s 15 competency areas. Filter by cluster to focus your reading."}</Text>
+   <View style={s.filters}>{["All",...clusters].map(x=><Pressable key={x} onPress={()=>setCluster(x)} style={[s.filter,cluster===x&&s.filterActive]}><Text style={[s.filterText,cluster===x&&s.filterTextActive]}>{am?({All:"ሁሉም",Work:"ሥራ",People:"ሰዎች",Results:"ውጤቶች"} as Record<string,string>)[x]:x}</Text></Pressable>)}</View>
+   {clusters.filter(x=>cluster==="All"||cluster===x).map(x=><View key={x}><Text style={s.cluster}>{am?({Work:"ሥራ",People:"ሰዎች",Results:"ውጤቶች"} as Record<string,string>)[x]:x.toUpperCase()} · {units.filter(u=>u.cluster===x).length} {am?"ክፍሎች":"UNITS"}</Text>{units.filter(u=>u.cluster===x).map(item=><Unit key={item.n} item={item} lang={lang}/>)}</View>)}
+   <Text style={s.source}>{am?"ምንጭ፦ የኢፌዴሪ የሲቪል ሰርቪስ ኮሚሽን፣ የባህርያዊ ብቃት ማዕቀፍ፣ መስከረም 2017። ይህ አጭር የጥናት ማጠቃለያ ነው።":"Source: Federal Civil Service Commission, Behavioral Competency Framework, Meskerem 2017. A concise learning summary of the framework."}</Text>
   </>:screen==="study"?<>
-   <Text style={s.pageTitle}>{title[screen]}</Text><Text style={s.intro}>The learning catalogue is organized by the framework clusters. Detailed lesson text, observable indicators and role-specific levels are being built as structured content in Phase 4.</Text>
-   {clusters.map(x=><Card key={x} icon="▤" title={x} subtitle={units.filter(u=>u.cluster===x).length+" competency units"} onPress={()=>{setCluster(x);setScreen("framework");}}/>)}
-   <Pressable onPress={goFramework} style={s.primary}><Text style={s.primaryText}>Browse all competency units</Text></Pressable>
+   <Text style={s.pageTitle}>{title[screen]}</Text><Text style={s.intro}>{am?"የትምህርት ዝርዝሩ በማዕቀፉ ቡድኖች ተደራጅቷል። ዝርዝር ትምህርቶች፣ የሚታዩ መለኪያዎችና በሚና የተለዩ ደረጃዎች በPhase 4 እየተዘጋጁ ናቸው።":"The learning catalogue is organized by the framework clusters. Detailed lesson text, observable indicators and role-specific levels are being built as structured content in Phase 4."}</Text>
+   {clusters.map(x=><Card key={x} icon="▤" title={am?({Work:"ሥራ",People:"ሰዎች",Results:"ውጤቶች"} as Record<string,string>)[x]:x} subtitle={units.filter(u=>u.cluster===x).length+(am?" የብቃት ክፍሎች":" competency units")} onPress={()=>{setCluster(x);setScreen("framework");}}/>)}
+   <Pressable onPress={goFramework} style={s.primary}><Text style={s.primaryText}>{am?"ሁሉንም የብቃት ክፍሎች ይመልከቱ":"Browse all competency units"}</Text></Pressable>
   </>:screen==="practice"?<>
-   <Text style={s.pageTitle}>{title[screen]}</Text><View style={s.note}><Text style={s.noteTitle}>Not enabled yet</Text><Text style={s.noteBody}>The assessment engine, question provenance, answer feedback and scoring safeguards are scheduled after the framework content model. No mock score or unsupported exam claims are shown in this build.</Text></View><Pressable onPress={goFramework} style={s.primary}><Text style={s.primaryText}>Study the framework first</Text></Pressable>
+   <Text style={s.pageTitle}>{title[screen]}</Text><View style={s.note}><Text style={s.noteTitle}>{am?"ገና አልተነቃም":"Not enabled yet"}</Text><Text style={s.noteBody}>{am?"የምዘና ሞተር፣ የጥያቄዎች ምንጭ፣ የመልስ ግብረመልስና የውጤት ጥበቃዎች የይዘት ሞዴሉ ከተረጋገጠ በኋላ ይተገበራሉ። በዚህ ስሪት ሐሰተኛ ውጤት አይታይም።":"The assessment engine, question provenance, answer feedback and scoring safeguards are scheduled after the framework content model. No mock score or unsupported exam claims are shown in this build."}</Text></View><Pressable onPress={goFramework} style={s.primary}><Text style={s.primaryText}>{am?"መጀመሪያ ማዕቀፉን ያጥኑ":"Study the framework first"}</Text></Pressable>
   </>:<>
-   <Text style={s.pageTitle}>{title[screen]}</Text><View style={s.note}><Text style={s.noteTitle}>Progress tracking is a later milestone</Text><Text style={s.noteBody}>This release does not persist learner completion, streaks or scores. Local-first progress storage and privacy-safe migration will be implemented only after the content and data model are validated.</Text></View><Pressable onPress={goFramework} style={s.primary}><Text style={s.primaryText}>Browse competencies</Text></Pressable>
+   <Text style={s.pageTitle}>{title[screen]}</Text><View style={s.note}><Text style={s.noteTitle}>{am?"የእድገት ክትትል በቀጣይ ደረጃ ይመጣል":"Progress tracking is a later milestone"}</Text><Text style={s.noteBody}>{am?"ይህ ስሪት የተጠናቀቁ ትምህርቶችን፣ ተከታታይ ቀናትን ወይም ውጤቶችን አያስቀምጥም። የግላዊነት ጥበቃ ያለው የአካባቢ ማከማቻ የይዘትና የውሂብ ሞዴሉ ከተረጋገጠ በኋላ ይተገበራል።":"This release does not persist learner completion, streaks or scores. Local-first progress storage and privacy-safe migration will be implemented only after the content and data model are validated."}</Text></View><Pressable onPress={goFramework} style={s.primary}><Text style={s.primaryText}>{am?"ብቃቶችን ይመልከቱ":"Browse competencies"}</Text></Pressable>
   </>}
-  <Text style={s.footer}>EthioCompetence · Android learning companion</Text>
+  <Text style={s.footer}>{am?"EthioCompetence · የAndroid የትምህርት መሳሪያ":"EthioCompetence · Android learning companion"}</Text>
  </ScrollView></SafeAreaView>;
 }
 const s=StyleSheet.create({
@@ -90,7 +93,7 @@ const s=StyleSheet.create({
  noteBody:{fontSize:13,color:"#536174",lineHeight:19,marginTop:6},
  homeFoot:{fontSize:12,color:C.muted,lineHeight:18,marginTop:18},
  footer:{textAlign:"center",fontSize:11,color:C.muted,marginTop:28},
- back:{marginBottom:12,alignSelf:"flex-start",paddingVertical:5},
+ back:{marginBottom:12,alignSelf:"flex-start",paddingVertical:5}, lang:{alignSelf:"flex-end",borderWidth:1,borderColor:C.gold,borderRadius:7,paddingHorizontal:12,paddingVertical:7,marginTop:-16,marginBottom:10}, langText:{fontWeight:"700",color:C.ink,fontSize:12},
  backText:{color:C.green,fontWeight:"700",fontSize:14},
  pageTitle:{fontSize:25,fontWeight:"700",color:C.ink,marginBottom:8},
  intro:{fontSize:14,color:C.muted,lineHeight:21,marginBottom:16},
@@ -108,6 +111,6 @@ const s=StyleSheet.create({
  primary:{backgroundColor:C.green,padding:15,borderRadius:9,alignItems:"center",marginTop:16},
  primaryText:{color:C.white,fontWeight:"700"},
 });
-// CI refresh: validate this PR against the merged Android lockfile/audit baseline (PR #6).
+// CI refresh: rerun validation after PR #7 was squash-merged and PR #8 retargeted to the integrated foundation.
 
-// CI trigger after syncing the exact committed npm lockfile from the merged base.
+// Conflict resolution: preserve Amharic-first localization and English switching atop the foundation UI.
