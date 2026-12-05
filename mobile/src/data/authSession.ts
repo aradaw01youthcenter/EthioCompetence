@@ -49,6 +49,7 @@ function parseSession(payload: AuthPayload): LearnerSession {
 async function authRequest(path: string, body: Record<string, unknown>): Promise<AuthPayload> {
   const response = await fetch(`${SUPABASE_URL}/auth/v1/${path}`, {
     method: "POST",
+    redirect: "error",
     headers: { apikey: SUPABASE_KEY, "Content-Type": "application/json" },
     body: JSON.stringify(body),
   });
@@ -136,5 +137,5 @@ export async function authenticatedFetch(input: string, init: RequestInit = {}):
   const headers = new Headers(init.headers);
   headers.set("apikey", SUPABASE_KEY);
   headers.set("Authorization", `Bearer ${session.accessToken}`);
-  return fetch(target.toString(), { ...init, headers });
+  return fetch(target.toString(), { ...init, headers, redirect: "error" });
 }
