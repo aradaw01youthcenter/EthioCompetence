@@ -3,7 +3,7 @@ import { Pressable, ScrollView, StatusBar, StyleSheet, Text, View } from "react-
 import { SafeAreaView } from "react-native";
 
 const C = { ink:"#203247", gold:"#A9823D", paper:"#F5F2EA", muted:"#6B737B", white:"#FFFFFF", pale:"#EAE3D4", line:"#DCD7CD", green:"#536B5B", soft:"#ECE8DF" };
-type Screen = "home" | "framework" | "study" | "practice" | "progress";
+type Screen = "home" | "framework" | "study" | "unit" | "practice" | "progress";
 const units = [
  {n:1,cluster:"Work",name:"Strategic Thinking",nameAm:"ስትራቴጂያዊ አስተሳሰብ",desc:"Align work with institutional mission, goals and longer-term priorities; analyze context and use evidence.",descAm:"ሥራን ከተቋሙ ተልዕኮ፣ ግቦችና የረጅም ጊዜ ቅድሚያዎች ጋር ማጣጣም፤ ሁኔታን መተንተንና ማስረጃን መጠቀም።"},
  {n:2,cluster:"Work",name:"Innovation and Creativity",nameAm:"ፈጠራና አዲስ ሀሳብ",desc:"Generate and test context-appropriate improvements, learn from pilots and address operational gaps.",descAm:"ለአካባቢው የሚስማሙ ማሻሻያዎችን ማመንጨትና መፈተሽ፤ ከሙከራዎች መማርና የአፈጻጸም ክፍተቶችን መፍታት።"},
@@ -25,15 +25,16 @@ const clusters = ["Work","People","Results"] as const;
 function Card({title,subtitle,icon,onPress}:{title:string;subtitle:string;icon:string;onPress:()=>void}) {
  return <Pressable accessibilityRole="button" onPress={onPress} style={({pressed})=>[s.card,pressed&&s.pressed]}><View style={s.icon}><Text style={s.iconText}>{icon}</Text></View><View style={{flex:1}}><Text style={s.cardTitle}>{title}</Text><Text style={s.cardSub}>{subtitle}</Text></View><Text style={s.chev}>›</Text></Pressable>;
 }
-function Unit({item,lang}:{item:typeof units[number];lang:"en"|"am"}) {
- return <View style={s.unit}><Text style={s.unitNo}>{String(item.n).padStart(2,"0")}</Text><View style={{flex:1}}><Text style={s.unitTitle}>{lang==="am"?item.nameAm:item.name}</Text><Text style={s.unitDesc}>{lang==="am"?item.descAm:item.desc}</Text></View></View>;
+function Unit({item,lang,onPress}:{item:typeof units[number];lang:"en"|"am";onPress:()=>void}) {
+ return <Pressable accessibilityRole="button" accessibilityLabel={lang==="am"?item.nameAm:item.name} onPress={onPress} style={({pressed})=>[s.unit,pressed&&s.pressed]}><Text style={s.unitNo}>{String(item.n).padStart(2,"0")}</Text><View style={{flex:1}}><Text style={s.unitTitle}>{lang==="am"?item.nameAm:item.name}</Text><Text style={s.unitDesc}>{lang==="am"?item.descAm:item.desc}</Text><Text style={s.unitOpen}>{lang==="am"?"የጥናት ማጠቃለያ ይክፈቱ ›":"Open learning summary ›"}</Text></View></Pressable>;
 }
 export default function App() {
  const [screen,setScreen]=useState<Screen>("home");
  const [cluster,setCluster]=useState<string>("All");
+ const [selectedUnit,setSelectedUnit]=useState<typeof units[number]|null>(null);
  const [lang,setLang]=useState<"en"|"am">("am");
  const am=lang==="am";
- const title:Record<Screen,string>={home:am?"መነሻ":"Home",framework:am?"የብቃት ማዕቀፍ":"Competency Framework",study:am?"የጥናት ክፍሎች":"Study Sections",practice:am?"የልምምድ ምዘና":"Practice Assessment",progress:am?"የደረስኩበት ደረጃ":"My Learning Progress"};
+ const title:Record<Screen,string>={home:am?"መነሻ":"Home",framework:am?"የብቃት ማዕቀፍ":"Competency Framework",study:am?"የጥናት ክፍሎች":"Study Sections",practice:am?"የልምምድ ምዘና":"Practice Assessment",progress:am?"የደረስኩበት ደረጃ":"My Learning Progress",unit:am?"የብቃት ማጠናከሪያ":"Competency Study"};
  const goFramework=()=>{setCluster("All");setScreen("framework");};
  return <SafeAreaView style={s.safe}><StatusBar barStyle="dark-content"/><ScrollView contentContainerStyle={s.container}>
   <View style={s.brand}><View style={s.logo}><Text style={s.logoText}>EC</Text></View><View><Text style={s.brandName}>EthioCompetence</Text><Text style={s.brandCaption}>CIVIL SERVICE • LEARNING</Text></View></View>
@@ -50,8 +51,13 @@ export default function App() {
   </>:screen==="framework"?<>
    <Text style={s.pageTitle}>{title[screen]}</Text><Text style={s.intro}>{am?"የማዕቀፉን 15 የብቃት ዘርፎች ይመልከቱ። በቡድን በመምረጥ ያተኩሩ።":"Explore the framework’s 15 competency areas. Filter by cluster to focus your reading."}</Text>
    <View style={s.filters}>{["All",...clusters].map(x=><Pressable key={x} onPress={()=>setCluster(x)} style={[s.filter,cluster===x&&s.filterActive]}><Text style={[s.filterText,cluster===x&&s.filterTextActive]}>{am?({All:"ሁሉም",Work:"ሥራ",People:"ሰዎች",Results:"ውጤቶች"} as Record<string,string>)[x]:x}</Text></Pressable>)}</View>
-   {clusters.filter(x=>cluster==="All"||cluster===x).map(x=><View key={x}><Text style={s.cluster}>{am?({Work:"ሥራ",People:"ሰዎች",Results:"ውጤቶች"} as Record<string,string>)[x]:x.toUpperCase()} · {units.filter(u=>u.cluster===x).length} {am?"ክፍሎች":"UNITS"}</Text>{units.filter(u=>u.cluster===x).map(item=><Unit key={item.n} item={item} lang={lang}/>)}</View>)}
+   {clusters.filter(x=>cluster==="All"||cluster===x).map(x=><View key={x}><Text style={s.cluster}>{am?({Work:"ሥራ",People:"ሰዎች",Results:"ውጤቶች"} as Record<string,string>)[x]:x.toUpperCase()} · {units.filter(u=>u.cluster===x).length} {am?"ክፍሎች":"UNITS"}</Text>{units.filter(u=>u.cluster===x).map(item=><Unit key={item.n} item={item} lang={lang} onPress={()=>{setSelectedUnit(item);setScreen("unit");}}/>)}</View>)}
    <Text style={s.source}>{am?"ምንጭ፦ የኢፌዴሪ የሲቪል ሰርቪስ ኮሚሽን፣ የባህርያዊ ብቃት ማዕቀፍ፣ መስከረም 2017። ይህ አጭር የጥናት ማጠቃለያ ነው።":"Source: Federal Civil Service Commission, Behavioral Competency Framework, Meskerem 2017. A concise learning summary of the framework."}</Text>
+  </>:screen==="unit"?<>
+   <Text style={s.pageTitle}>{selectedUnit?(am?selectedUnit.nameAm:selectedUnit.name):title.unit}</Text><Text style={s.cluster}>{selectedUnit?((am?({Work:"ሥራ",People:"ሰዎች",Results:"ውጤቶች"} as Record<string,string>)[selectedUnit.cluster]:selectedUnit.cluster.toUpperCase())+" · "+String(selectedUnit.n).padStart(2,"0")):""}</Text>
+   <View style={s.note}><Text style={s.noteTitle}>{am?"የብቃት ማጠናከሪያ":"Competency in practice"}</Text><Text style={s.noteBody}>{selectedUnit?(am?selectedUnit.descAm:selectedUnit.desc):(am?"ይዘት አልተገኘም":"No content selected")}</Text></View>
+   <Text style={s.cluster}>{am?"በራስዎ ላይ ያስቡ":"REFLECTION"}</Text><View style={s.note}><Text style={s.noteBody}>{am?"በዚህ ብቃት የሚጠይቅ የሥራ ሁኔታ ያስቡ። ምን እርምጃ ወሰዱ? ምን ማስረጃ ውጤቱን ያሳያል? በቀጣይ ጊዜ ምን ያሻሽላሉ?":"Think of a real work situation requiring this competency. What action did you take? What evidence showed the result? What would you improve next time?"}</Text></View>
+   <Text style={s.source}>{am?"ይህ የአሁኑ ስሪት የአጭር ማጠናከሪያ ማጠቃለያ ነው፤ የኮሚሽኑን ሙሉ ይፋዊ የትምህርት ጽሑፍ አይደለም።":"This is a concise learning summary, not the Commission’s full authoritative instructional text."}</Text><Pressable onPress={()=>setScreen("framework")} style={s.primary}><Text style={s.primaryText}>{am?"ወደ የብቃት ዝርዝር":"Back to competency list"}</Text></Pressable>
   </>:screen==="study"?<>
    <Text style={s.pageTitle}>{title[screen]}</Text><Text style={s.intro}>{am?"የትምህርት ዝርዝሩ በማዕቀፉ ቡድኖች ተደራጅቷል። ዝርዝር ትምህርቶች፣ የሚታዩ መለኪያዎችና በሚና የተለዩ ደረጃዎች በPhase 4 እየተዘጋጁ ናቸው።":"The learning catalogue is organized by the framework clusters. Detailed lesson text, observable indicators and role-specific levels are being built as structured content in Phase 4."}</Text>
    {clusters.map(x=><Card key={x} icon="▤" title={am?({Work:"ሥራ",People:"ሰዎች",Results:"ውጤቶች"} as Record<string,string>)[x]:x} subtitle={units.filter(u=>u.cluster===x).length+(am?" የብቃት ክፍሎች":" competency units")} onPress={()=>{setCluster(x);setScreen("framework");}}/>)}
@@ -107,6 +113,7 @@ const s=StyleSheet.create({
  unitNo:{color:C.gold,fontSize:13,fontWeight:"800",width:25},
  unitTitle:{fontSize:15,fontWeight:"700",color:C.ink,lineHeight:21},
  unitDesc:{fontSize:13,lineHeight:20,color:C.muted,marginTop:5},
+ unitOpen:{fontSize:12,fontWeight:"700",color:C.green,marginTop:8},
  source:{fontSize:11,lineHeight:16,color:C.muted,marginTop:15},
  primary:{backgroundColor:C.green,padding:15,borderRadius:9,alignItems:"center",marginTop:16},
  primaryText:{color:C.white,fontWeight:"700"},
