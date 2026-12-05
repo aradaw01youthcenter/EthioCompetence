@@ -90,10 +90,13 @@ export async function refreshLearnerSession(): Promise<LearnerSession> {
     try {
       const payload = await authRequest("token?grant_type=refresh_token", { refresh_token: refreshToken });
       const next = parseSession(payload);
-      // Do not overwrite a newer session if the user signed out during refresh.
-      if (currentSession && currentSession.refreshToken === refreshToken) currentSession = next;
-      if (!currentSession) throw new Error("Session was cleared while refreshing.");
-      return { ...currentSession };
+      // Bind refresh completion to the exact session that initiated it.
+      // A sign-out or account switch must never receive/overwrite another session.
+      if (!currentSession || currentSession.refreshToken !== refreshToken) {
+        throw new Error("Session changed while refreshing. Please retry.");
+      }
+      currentSession = next;
+      return { ...next };
     } catch (error) {
       if (currentSession?.refreshToken === refreshToken) currentSession = null;
       throw error;
