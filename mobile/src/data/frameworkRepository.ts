@@ -39,8 +39,9 @@ type SectionRow = {
   published: unknown;
 };
 
-const SUPABASE_URL = process.env.EXPO_PUBLIC_SUPABASE_URL?.replace(/\/$/, "");
-const SUPABASE_KEY = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY;
+const SUPABASE_URL = (process.env.EXPO_PUBLIC_SUPABASE_URL || "https://hlrfgsgzzuugpvoruijd.supabase.co").replace(/\/$/, "");
+// Supabase publishable key (safe for client distribution; RLS is mandatory).
+const SUPABASE_KEY = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY || "sb_publishable_yLWUvw4e4_5IT57dJZltIQ_OxBB6ZeI";
 
 function requiredString(value: unknown, field: string): string {
   if (typeof value !== "string" || value.trim().length === 0) {
@@ -65,17 +66,18 @@ function parseBlocks(value: unknown): FrameworkBlock[] {
       throw new Error(`Invalid content block at index ${index}`);
     }
     const b = raw as Record<string, unknown>;
+    const normalizedType = b.type === "summary" ? "paragraph" : b.type;
     const allowed = ["paragraph", "heading", "bullet_list", "callout", "reflection"] as const;
-    if (typeof b.type !== "string" || !allowed.includes(b.type as (typeof allowed)[number])) {
+    if (typeof normalizedType !== "string" || !allowed.includes(normalizedType as (typeof allowed)[number])) {
       throw new Error(`Unsupported content block type at index ${index}`);
     }
     return {
-      id: typeof b.id === "string" ? b.id : `block-${index + 1}`,
-      type: b.type as FrameworkBlock["type"],
-      titleAm: optionalString(b.title_am) ?? undefined,
-      titleEn: optionalString(b.title_en) ?? undefined,
-      bodyAm: optionalString(b.body_am) ?? undefined,
-      bodyEn: optionalString(b.body_en) ?? undefined,
+      id: typeof b.block_id === "string" ? b.block_id : (typeof b.id === "string" ? b.id : `block-${index + 1}`),
+      type: normalizedType as FrameworkBlock["type"],
+      titleAm: optionalString(b.heading_am) ?? optionalString(b.title_am) ?? undefined,
+      titleEn: optionalString(b.heading_en) ?? optionalString(b.title_en) ?? undefined,
+      bodyAm: optionalString(b.text_am) ?? optionalString(b.body_am) ?? undefined,
+      bodyEn: optionalString(b.text_en) ?? optionalString(b.body_en) ?? undefined,
       bulletsAm: stringArray(b.bullets_am),
       bulletsEn: stringArray(b.bullets_en),
     };
