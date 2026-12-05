@@ -1,6 +1,6 @@
 # Android release signing
 
-The Android application ID remains `org.ethiocompetence.app`. Every installable update must be signed by the same private key. Do not generate a new release keystore for each main-branch build.
+The Android application ID remains `org.ethiocompetence.app`. Every installable update must be signed with the same private key. Never generate a fresh release keystore for each build.
 
 ## One-time key creation (owner-controlled workstation)
 
@@ -17,8 +17,12 @@ Create these GitHub Actions repository secrets under Settings → Secrets and va
 - `ANDROID_KEY_ALIAS`: `ethiocompetence`
 - `ANDROID_KEY_PASSWORD`: key password
 
-Main-branch push builds use those persistent secrets. Pull-request artifacts are signed with a disposable CI test key and **cannot** be installed as update-compatible releases.
+The current integration/release branch is `feat/android-mobile-foundation`; pushes there and to `main` are configured to use the persistent signing secrets and publish the stable-signed APK artifact. Configure secrets before the first push-triggered release build. PR builds validate and assemble but do not publish an installable APK, avoiding the prior misleading disposable-key artifacts.
 
 ## Migration from earlier CI artifacts
 
-Previous workflow runs generated a random keystore on each runner and discarded it. The private key that signed those APKs is therefore not recoverable from the APK. A release signed with the new permanent key cannot update an installation signed by that old disposable key. Uninstall the disposable-key build once, install the first stable-key release, and subsequent stable-key releases update in place without uninstalling or losing app data. Never uninstall after that migration unless you intentionally want to erase local app data.
+Earlier CI runs signed APKs with newly generated ephemeral keys and discarded those keys. Their private signing identity cannot be recovered from the APK. A permanent-key release therefore cannot update an installation signed by one of those temporary keys. For the one-time transition, back up any local app data, uninstall the disposable-key build, and install the first stable-signed release. After that, stable-key releases can update in place. Do not uninstall after migration unless you intentionally want to erase local app data.
+
+## Artifact policy
+
+Only the stable-signed APK emitted by a protected push build is intended for installation/distribution. CI artifacts are temporary downloads; the signing key itself remains owner-controlled and is stored only in GitHub Actions secrets plus a secure offline backup.
