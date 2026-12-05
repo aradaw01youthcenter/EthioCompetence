@@ -24,9 +24,48 @@ jobs:
           node-version: 22
       - name: Install exactly from committed lockfile
         run: npm ci --no-audit --no-fund
-      - name: Capture dependency audit report
-        if: always()
-        run: npm audit --json > npm-audit.json || true
+      - name: Enforce dependency audit policy (fail closed)
+        env:
+          AUDIT_MAX_HIGH: "0"
+          AUDIT_MAX_CRITICAL: "0"
+        run: |
+          set -euo pipefail
+          # npm audit exits non-zero for findings as well as service errors.
+          # Preserve its JSON, then distinguish a valid report from an audit outage.
+          set +e
+          npm audit --json > npm-audit.json
+          audit_exit=$?
+          set -e
+          node <<'NODE'
+          const fs = require('node:fs');
+          let report;
+          try {
+            report = JSON.parse(fs.readFileSync('npm-audit.json', 'utf8'));
+          } catch (error) {
+            console.error('FAIL CLOSED: npm audit did not produce valid JSON:', error.message);
+            process.exit(2);
+          }
+          if (!report || report.error || !report.metadata || !report.metadata.vulnerabilities) {
+            console.error('FAIL CLOSED: audit response is an error or lacks vulnerability metadata.');
+            if (report?.error) console.error(JSON.stringify(report.error));
+            process.exit(2);
+          }
+          const counts = report.metadata.vulnerabilities;
+          for (const severity of ['info', 'low', 'moderate', 'high', 'critical']) {
+            if (!Number.isInteger(counts[severity]) || counts[severity] < 0) {
+              console.error('FAIL CLOSED: invalid/missing severity count:', severity);
+              process.exit(2);
+            }
+          }
+          console.log('npm audit severity counts:', JSON.stringify(counts));
+          const maxHigh = Number(process.env.AUDIT_MAX_HIGH);
+          const maxCritical = Number(process.env.AUDIT_MAX_CRITICAL);
+          if (counts.high > maxHigh || counts.critical > maxCritical) {
+            console.error(`POLICY FAIL: high <= ${maxHigh}, critical <= ${maxCritical}`);
+            process.exit(1);
+          }
+          console.log('Audit policy passed: zero high and critical vulnerabilities. Low/moderate findings are reported but do not block.');
+          NODE
       - name: TypeScript validation
         run: npm run typecheck
       - name: Export Android JS bundle
