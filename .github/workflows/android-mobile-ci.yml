@@ -1,11 +1,13 @@
 name: Android Mobile Foundation CI
+# Stacked PRs must inherit the committed lockfile and fail-closed audit gate from PR #6.
 on:
   pull_request:
     paths:
       - "mobile/**"
       - ".github/workflows/android-mobile-ci.yml"
   push:
-    branches: [main]
+    # The active integration branch is the PR base; main is not yet the delivery branch.
+    branches: [main, feat/android-mobile-foundation]
     paths:
       - "mobile/**"
       - ".github/workflows/android-mobile-ci.yml"
@@ -22,8 +24,48 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Install dependencies
-        run: npm install --package-lock-only && npm ci
+      - name: Install exactly from committed lockfile
+        run: npm ci --no-audit --no-fund
+      - name: Enforce dependency audit policy (fail closed)
+        env:
+          AUDIT_MAX_HIGH: "0"
+          AUDIT_MAX_CRITICAL: "0"
+        run: |
+          set -euo pipefail
+          set +e
+          npm audit --json > npm-audit.json
+          audit_exit=$?
+          set -e
+          node <<'NODE'
+          const fs = require('node:fs');
+          let report;
+          try {
+            report = JSON.parse(fs.readFileSync('npm-audit.json', 'utf8'));
+          } catch (error) {
+            console.error('FAIL CLOSED: npm audit did not produce valid JSON:', error.message);
+            process.exit(2);
+          }
+          if (!report || report.error || !report.metadata || !report.metadata.vulnerabilities) {
+            console.error('FAIL CLOSED: audit response is an error or lacks vulnerability metadata.');
+            if (report?.error) console.error(JSON.stringify(report.error));
+            process.exit(2);
+          }
+          const counts = report.metadata.vulnerabilities;
+          for (const severity of ['info', 'low', 'moderate', 'high', 'critical']) {
+            if (!Number.isInteger(counts[severity]) || counts[severity] < 0) {
+              console.error('FAIL CLOSED: invalid/missing severity count:', severity);
+              process.exit(2);
+            }
+          }
+          console.log('npm audit severity counts:', JSON.stringify(counts));
+          const maxHigh = Number(process.env.AUDIT_MAX_HIGH);
+          const maxCritical = Number(process.env.AUDIT_MAX_CRITICAL);
+          if (counts.high > maxHigh || counts.critical > maxCritical) {
+            console.error(`POLICY FAIL: high <= ${maxHigh}, critical <= ${maxCritical}`);
+            process.exit(1);
+          }
+          console.log('Audit policy passed: zero high and critical vulnerabilities. Low/moderate findings are reported but do not block.');
+          NODE
       - name: TypeScript validation
         run: npm run typecheck
       - name: Export Android JS bundle
@@ -43,15 +85,72 @@ jobs:
           echo "$(dirname "$SDKMANAGER")" >> "$GITHUB_PATH"
           yes | "$SDKMANAGER" --licenses >/dev/null
       - name: Install Android SDK packages
-        run: sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0"
-      - name: Assemble debug APK
+        run: |
+          sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0"
+          echo "$ANDROID_HOME/build-tools/36.0.0" >> "$GITHUB_PATH"
+      - name: Assemble standalone ARM64 release APK
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
-      - name: Upload debug APK
+          ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a --no-daemon
+          APK="app/build/outputs/apk/release/app-release.apk"
+          test -s "$APK"
+          unzip -l "$APK" | grep -q 'assets/index.android.bundle'
+          unzip -l "$APK" | grep -q 'lib/arm64-v8a/'
+          if unzip -l "$APK" | grep -Eq 'lib/(armeabi-v7a|x86|x86_64)/'; then
+            echo "Unexpected non-ARM64 native libraries in phone APK"
+            exit 1
+          fi
+      - name: Sign and verify release APK with persistent identity
+        if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/feat/android-mobile-foundation')
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          APK="android/app/build/outputs/apk/release/app-release.apk"
+          : "${ANDROID_KEYSTORE_BASE64:?Configure protected Android signing secrets before release-branch builds}"
+          : "${ANDROID_KEYSTORE_PASSWORD:?Missing keystore password}"
+          : "${ANDROID_KEY_ALIAS:?Missing key alias}"
+          : "${ANDROID_KEY_PASSWORD:?Missing key password}"
+          KEYSTORE="$RUNNER_TEMP/ethiocompetence-release.jks"
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE"
+          test -s "$KEYSTORE"
+          zipalign -f -v 4 "$APK" "$RUNNER_TEMP/aligned.apk"
+          apksigner sign --ks "$KEYSTORE" --ks-key-alias "$ANDROID_KEY_ALIAS" --ks-pass "pass:$ANDROID_KEYSTORE_PASSWORD" --key-pass "pass:$ANDROID_KEY_PASSWORD" --out "$RUNNER_TEMP/signed.apk" "$RUNNER_TEMP/aligned.apk"
+          apksigner verify --verbose --print-certs "$RUNNER_TEMP/signed.apk"
+          apksigner verify "$RUNNER_TEMP/signed.apk"
+          CERT_SHA256="$(apksigner verify --print-certs "$RUNNER_TEMP/signed.apk" | awk -F": " '/Signer #1 certificate SHA-256 digest:/ {print tolower($2); exit}')"
+          EXPECTED_CERT_SHA256="66a616c7bf31b0a4b9d7518e62a0669862b3318a2fd34c974897f0f110458bf5"
+          if [ "$CERT_SHA256" != "$EXPECTED_CERT_SHA256" ]; then
+            echo "Signing identity changed unexpectedly; refusing to publish an installable APK."
+            echo "Update the pinned certificate fingerprint only through an explicit signing-key rotation review."
+            exit 1
+          fi
+          node -e 'const p=require("./app.json").expo.android.package; if(p!=="org.ethiocompetence.app"){console.error("Unexpected Android applicationId:",p);process.exit(1)}'
+          mv "$RUNNER_TEMP/signed.apk" "$APK"
+          test -s "$APK"
+      - name: Validate PR APK structure without creating a misleading install artifact
+        if: github.event_name == 'pull_request'
+        run: |
+          test -s android/app/build/outputs/apk/release/app-release.apk
+          echo "PR build is validation-only. No disposable-key APK is uploaded; installable APKs are emitted only from protected push builds."
+      - name: Upload dependency diagnostics
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ethiocompetence-debug-apk
-          path: mobile/android/app/build/outputs/apk/debug/app-debug.apk
+          name: android-dependency-diagnostics
+          path: |
+            mobile/package-lock.json
+            mobile/npm-audit.json
+          if-no-files-found: warn
           retention-days: 7
+      - name: Upload stable-signed installable APK
+        if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/feat/android-mobile-foundation')
+        uses: actions/upload-artifact@v4
+        with:
+          name: ethiocompetence-stable-signed-arm64-apk
+          path: mobile/android/app/build/outputs/apk/release/app-release.apk
+          retention-days: 30
